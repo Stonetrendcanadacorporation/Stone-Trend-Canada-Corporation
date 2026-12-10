@@ -3919,3 +3919,98 @@ body.checkout-modal-open {
   text-align: center;
 }
 
+
+/* =========
+   Catalogue pages: page title and material guide
+   ========= */
+
+.catalogue-title {
+  font-size: var(--text-3xl);
+  line-height: 1.15;
+}
+
+.section-header a:not(.btn),
+.material-guide a:not(.btn) {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.material-guide {
+  max-width: 960px;
+  margin: clamp(2.5rem, 5vw, 3.5rem) auto 0;
+  color: #333;
+}
+
+.material-guide h2 {
+  font-size: var(--text-xl);
+  margin: clamp(1.75rem, 3vw, 2.25rem) 0 var(--space-stack-md);
+  color: #111;
+}
+
+.material-guide p,
+.material-guide li {
+  line-height: 1.7;
+}
+
+.material-guide ul {
+  margin: 0 0 1rem;
+  padding-left: 1.2rem;
+}
+
+.material-guide-grid {
+  margin-bottom: 1rem;
+}
+
+.material-guide .info-card h3 {
+  margin-bottom: 0.4rem;
+}
+
+.material-guide .info-card p {
+  margin: 0;
+  line-height: 1.55;
+}
+
+@media (max-width: 640px) {
+  .material-guide-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Service pages */
+.service-page .slab-breadcrumb {
+  margin-bottom: 1.5rem;
+}
+
+.service-figure {
+  margin: 1.5rem 0 2rem;
+}
+
+.service-figure img {
+  display: block;
+  width: 100%;
+  max-height: 520px;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
+}
+
+.service-steps {
+  margin: 0 0 1rem;
+  padding-left: 1.4rem;
+}
+
+.service-steps li,
+.service-related li {
+  margin-bottom: 0.5rem;
+  line-height: 1.65;
+}
+
+.service-guide .faq-item dd {
+  margin-left: 0;
+}
+
+.service-card-back a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
