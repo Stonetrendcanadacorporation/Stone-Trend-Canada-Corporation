@@ -3,7 +3,7 @@
 import json
 from pathlib import Path
 
-DATA = Path(__file__).parent.parent / "data" / "olympia-granite.json"
+DATA = Path(__file__).parent.parent / "data" / "catalogue-granite.json"
 
 # Slug -> exact display name (slabs only; from canonical list). Variants (lf, sc, fl, 2cmhd) get descriptive names.
 SLAB_NAMES = {

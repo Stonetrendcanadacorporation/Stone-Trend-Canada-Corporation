@@ -12,7 +12,7 @@ except ImportError:
     Image = None
     io = None
 
-DATA = Path(__file__).parent.parent / "data" / "olympia-quartzite.json"
+DATA = Path(__file__).parent.parent / "data" / "catalogue-quartzite.json"
 IMG_DIR = Path(__file__).parent.parent / "images" / "quartzite"
 SIZE = 400  # uniform square side in pixels
 

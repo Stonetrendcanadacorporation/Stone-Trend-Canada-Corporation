@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Expand abbreviated granite names in data/olympia-granite.json to full titles (slugs and images unchanged)."""
+"""Expand abbreviated granite names in data/catalogue-granite.json to full titles (slugs and images unchanged)."""
 import json
 import re
 from pathlib import Path
 
-DATA = Path(__file__).parent.parent / "data" / "olympia-granite.json"
+DATA = Path(__file__).parent.parent / "data" / "catalogue-granite.json"
 
 # Whole-word abbreviation (lowercase) -> full display name
 NAME_EXPANSIONS = {

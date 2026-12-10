@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Add color and category metadata to Olympia quartzite slabs based on names."""
+"""Add color and category metadata to quartzite slabs based on names."""
 import json
 import re
 from pathlib import Path
 
-DATA = Path(__file__).parent.parent / "data" / "olympia-quartzite.json"
+DATA = Path(__file__).parent.parent / "data" / "catalogue-quartzite.json"
 
 COLOR_RULES = [
     (r"\b(white|bianco|blanco|snow|iceberg|ivory|pearl)\b", "white"),

@@ -8,7 +8,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from seo_descriptions import product_description
 
-DATA = Path(__file__).parent.parent / "data" / "olympia-quartz.json"
+DATA = Path(__file__).parent.parent / "data" / "catalogue-quartz.json"
 QUARTZ_DIR = Path(__file__).parent.parent / "quartz"
 
 NAV = '''      <nav class="main-nav">

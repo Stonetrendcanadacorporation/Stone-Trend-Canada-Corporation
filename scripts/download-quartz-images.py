@@ -12,7 +12,7 @@ except ImportError:
     Image = None
     io = None
 
-DATA = Path(__file__).parent.parent / "data" / "olympia-quartz.json"
+DATA = Path(__file__).parent.parent / "data" / "catalogue-quartz.json"
 IMG_DIR = Path(__file__).parent.parent / "images" / "quartz"
 SIZE = 400
 

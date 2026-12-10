@@ -4,7 +4,7 @@ import json
 import html
 from pathlib import Path
 
-DATA = Path(__file__).parent.parent / "data" / "olympia-granite.json"
+DATA = Path(__file__).parent.parent / "data" / "catalogue-granite.json"
 GRANITE_DIR = Path(__file__).parent.parent / "granite"
 
 NAV = '''      <nav class="main-nav">

@@ -4,7 +4,7 @@ import json
 import html
 from pathlib import Path
 
-DATA = Path(__file__).parent.parent / "data" / "olympia-quartzite.json"
+DATA = Path(__file__).parent.parent / "data" / "catalogue-quartzite.json"
 QUARTZITE_DIR = Path(__file__).parent.parent / "quartzite"
 
 NAV = '''      <nav class="main-nav">
