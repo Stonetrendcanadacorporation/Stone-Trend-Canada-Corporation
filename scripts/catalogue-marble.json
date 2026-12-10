@@ -2596,8 +2596,8 @@
     "name": "Grey",
     "code": "GM.ICE.GRY.1224.HN",
     "thickness": null,
-    "img_small": "images/marble/ice-grey-honed-light-veined-marble-tile.jpg",
-    "img_large": "images/marble/ice-grey-honed-light-veined-marble-tile.jpg",
+    "img_small": "images/marble/ice-grey-polished-light-veined-marble-tile.jpg",
+    "img_large": "images/marble/ice-grey-polished-light-veined-marble-tile.jpg",
     "slug": "grey_tile",
     "format": "tile",
     "colors": [
