@@ -1,6 +1,7 @@
 // Sinks catalogue: click a finish swatch to preview that finish on the card.
-// Images follow the pattern images/sinks/<number>.png (stainless) and
-// images/sinks/<number>-gold.png / -black.png for other finishes.
+// Each card image lists its finish photos in data-src-<finish> / data-alt-<finish>
+// attributes. Older markup without them falls back to the original pattern
+// images/sinks/<number>.png (stainless) and <number>-gold.png / -black.png.
 (function () {
   var LABELS = { gold: "Gold finish", silver: "Stainless steel", black: "Black finish", white: "White", brown: "Brown" };
 
@@ -17,14 +18,35 @@
       var spans = box.querySelectorAll(".sink-finish-swatch");
       if (spans.length < 2) return;
 
+      var explicit = {};
+      ["gold", "silver", "black"].forEach(function (f) {
+        var src = img.getAttribute("data-src-" + f);
+        if (src) explicit[f] = { src: src, alt: img.getAttribute("data-alt-" + f) || "" };
+      });
+      var hasExplicit = Object.keys(explicit).length > 0;
+
       var m = img.getAttribute("src").match(/^(.*\/)(\d+)(?:-(gold|black))?\.(png|jpe?g|webp)$/i);
-      if (!m) return;
-      var dir = m[1], num = m[2], ext = m[4];
-      var current = m[3] || "silver";
+      if (!m && !hasExplicit) return;
+      var current = "silver";
+      if (hasExplicit) {
+        Object.keys(explicit).forEach(function (f) {
+          if (explicit[f].src === img.getAttribute("src")) current = f;
+        });
+      } else {
+        current = m[3] || "silver";
+      }
 
       function srcFor(finish, altExt) {
+        if (explicit[finish]) return altExt ? null : explicit[finish].src;
+        if (!m) return null;
+        var ext = m[4];
         var e = altExt ? (ext.toLowerCase() === "png" ? "jpg" : "png") : ext;
-        return dir + num + (finish === "silver" ? "" : "-" + finish) + "." + e;
+        return m[1] + m[2] + (finish === "silver" ? "" : "-" + finish) + "." + e;
+      }
+
+      function altFor(finish) {
+        if (explicit[finish] && explicit[finish].alt) return explicit[finish].alt;
+        return (m ? "#" + m[2] + " — " : "") + (LABELS[finish] || finish).toLowerCase();
       }
 
       box.setAttribute("data-catalogue-swatches", "");
@@ -54,19 +76,22 @@
         btn.addEventListener("click", function (e) {
           e.preventDefault();
           var finish = btn.dataset.finish;
+          var first = srcFor(finish);
+          if (!first) return;
           var previous = img.getAttribute("src");
           var test = new Image();
           test.onload = function () {
             img.setAttribute("src", test.src);
-            img.alt = "#" + num + " — " + (LABELS[finish] || finish).toLowerCase();
+            img.alt = altFor(finish);
             mark(finish);
           };
           var triedAlt = false;
           test.onerror = function () {
-            if (!triedAlt) { triedAlt = true; test.src = srcFor(finish, true); return; }
+            var fallback = srcFor(finish, true);
+            if (!triedAlt && fallback) { triedAlt = true; test.src = fallback; return; }
             img.setAttribute("src", previous);
           };
-          test.src = srcFor(finish);
+          test.src = first;
         });
       });
 
