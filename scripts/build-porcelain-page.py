@@ -6,7 +6,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).parent.parent
-DATA = ROOT / "data" / "olympia-porcelain.json"
+DATA = ROOT / "data" / "catalogue-porcelain.json"
 OUT = ROOT / "porcelain-slabs.html"
 THUMBS = ROOT / "images" / "porcelain" / "thumbs"
 IMAGES = ROOT / "images" / "porcelain"
@@ -53,7 +53,7 @@ def get_description(s):
 
 
 def get_catalogue_description(s):
-    """Short teaser for the listing page. Use product description (reworded from Olympia); keep exact specs."""
+    """Short teaser for the listing page. Use product description (reworded from the supplier's text); keep exact specs."""
     full = (s.get("description") or "").strip()
     if full and "Dot-mounted" in full:
         return (
@@ -97,7 +97,7 @@ def main():
     slabs = list(reversed(slabs))
 
     if not slabs:
-        print("No porcelain slabs in data. Run fetch-olympia-slabs-porcelain.py first.")
+        print("No porcelain slabs in data.")
         return
 
     cards = []

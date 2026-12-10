@@ -5,7 +5,7 @@ import html
 import re
 from pathlib import Path
 
-DATA = Path(__file__).parent.parent / "data" / "olympia-marble.json"
+DATA = Path(__file__).parent.parent / "data" / "catalogue-marble.json"
 OUT = Path(__file__).parent.parent / "marble-slabs.html"
 
 def fix_name(name):
@@ -113,10 +113,9 @@ def main():
     replacement = rf'\1\n{cards_html}\n        \3'
     new_content = re.sub(pattern, replacement, content, flags=re.DOTALL)
 
-    # Update section header (remove any Olympia references)
+    # Update section header
     new_header = "This catalogue illustrates a selection of marble slabs available through Stone Trend. Exact veining, movement, and availability are reviewed with our team during the selection process."
     old_patterns = [
-        "Marble slabs from Olympia Tile's Marble Series. This catalogue illustrates a selection of natural stone options available through Stone Trend. Exact veining, movement, and availability are reviewed with our team during the selection process.",
         "This catalogue illustrates a sampling of marble looks often coordinated on Stone Trend projects. Exact\n            veining, movement, and availability are reviewed with our team during the selection process.",
     ]
     for old in old_patterns:

@@ -5,7 +5,7 @@ import html
 import re
 from pathlib import Path
 
-DATA = Path(__file__).parent.parent / "data" / "olympia-granite.json"
+DATA = Path(__file__).parent.parent / "data" / "catalogue-granite.json"
 OUT = Path(__file__).parent.parent / "granite-slabs.html"
 
 

@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Add color and category metadata to Olympia marble slabs based on names."""
+"""Add color and category metadata to marble slabs based on names."""
 import json
 import re
 from pathlib import Path
 
-DATA = Path(__file__).parent.parent / "data" / "olympia-marble.json"
+DATA = Path(__file__).parent.parent / "data" / "catalogue-marble.json"
 
 # Color keywords -> filter value (lowercase)
 COLOR_RULES = [

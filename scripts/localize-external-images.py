@@ -23,10 +23,10 @@ ROOT = Path(__file__).parent.parent
 SIZE = 400
 
 MATERIAL_CONFIG = [
-    ("data/olympia-marble.json", "images/marble"),
-    ("data/olympia-travertine.json", "images/travertine"),
-    ("data/olympia-granite.json", "images/granite"),
-    ("data/olympia-porcelain.json", "images/porcelain/thumbs"),
+    ("data/catalogue-marble.json", "images/marble"),
+    ("data/catalogue-travertine.json", "images/travertine"),
+    ("data/catalogue-granite.json", "images/granite"),
+    ("data/catalogue-porcelain.json", "images/porcelain/thumbs"),
 ]
 
 MISC_DOWNLOADS = [
@@ -299,7 +299,7 @@ def verify_images() -> tuple[int, int]:
         for url in re.findall(r'(?:src=|url\()["\']?(https?://[^"\')\s]+)', text):
             if "google.com/maps" in url:
                 continue
-            if any(x in url.lower() for x in [".jpg", ".jpeg", ".png", ".webp", ".gif", ".svg", "pexels", "olympiatile", "wikimedia", "azurefd"]):
+            if any(x in url.lower() for x in [".jpg", ".jpeg", ".png", ".webp", ".gif", ".svg", "pexels", "wikimedia", "azurefd"]):
                 external += 1
     return bad_files, external
 

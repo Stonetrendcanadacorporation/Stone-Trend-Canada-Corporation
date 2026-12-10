@@ -4,7 +4,7 @@ import json
 import html
 from pathlib import Path
 
-DATA = Path(__file__).parent.parent / "data" / "olympia-marble.json"
+DATA = Path(__file__).parent.parent / "data" / "catalogue-marble.json"
 MARBLE_DIR = Path(__file__).parent.parent / "marble"
 
 NAV = '''      <nav class="main-nav">

@@ -4,7 +4,7 @@ import json
 import html
 from pathlib import Path
 
-DATA = Path(__file__).parent.parent / "data" / "olympia-porcelain.json"
+DATA = Path(__file__).parent.parent / "data" / "catalogue-porcelain.json"
 PORCELAIN_DIR = Path(__file__).parent.parent / "porcelain"
 
 NAV = '''      <nav class="main-nav">
@@ -113,7 +113,7 @@ def get_description(s):
 
 
 def get_material(slug):
-    """Material per series (from Olympia site)."""
+    """Material per series (from the supplier's site)."""
     if not slug:
         return "Porcelain"
     if slug.startswith("aequa"):
@@ -124,7 +124,7 @@ def get_material(slug):
 
 
 def get_tech_specs(slug):
-    """Technical standards per series (exact refs from Olympia)."""
+    """Technical standards per series (exact refs from the supplier)."""
     if slug and slug.startswith("aequa"):
         return [
             ("Water Absorption", "ISO 10545-3"),
@@ -192,7 +192,7 @@ def render_page(s):
     if s.get("colour"):
         specs.append(("Colour", s.get("colour")))
     specs.append(("Material", get_material(slug)))
-    # Quebec: sheet and stock sizes per Olympia
+    # Quebec: sheet and stock sizes per the supplier
     if slug and slug.startswith("quebec"):
         specs.append(("Stock sizes", '1" x 1", 2" x 2"'))
         specs.append(("Sheet size", '11.93" x 19.88"'))
@@ -221,7 +221,7 @@ def render_page(s):
         feldspar_note = '''
             <p class="slab-detail-note">Quebec Collection colours contain feldspar, a mineral that aids in tile maintenance by making cleaning easier. Sheet size 11.93" × 19.88".</p>'''
 
-    # Technical standards – per series (exact refs from Olympia)
+    # Technical standards – per series (exact refs from the supplier)
     tech_specs = get_tech_specs(slug)
     tech_rows = "\n".join(
         f'                <tr><th>{html.escape(k)}</th><td>{html.escape(v)}</td></tr>'

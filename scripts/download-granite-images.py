@@ -12,7 +12,7 @@ except ImportError:
     Image = None
     io = None
 
-DATA = Path(__file__).parent.parent / "data" / "olympia-granite.json"
+DATA = Path(__file__).parent.parent / "data" / "catalogue-granite.json"
 IMG_DIR = Path(__file__).parent.parent / "images" / "granite"
 SIZE = 400  # uniform square side in pixels
 

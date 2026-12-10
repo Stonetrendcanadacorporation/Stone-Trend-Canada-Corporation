@@ -3,7 +3,7 @@
 import json
 from pathlib import Path
 
-DATA = Path(__file__).parent.parent / "data" / "olympia-quartz.json"
+DATA = Path(__file__).parent.parent / "data" / "catalogue-quartz.json"
 
 # Slug -> correct display name (from site/product names)
 SLUG_TO_NAME = {

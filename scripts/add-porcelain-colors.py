@@ -4,7 +4,7 @@ import json
 import re
 from pathlib import Path
 
-DATA = Path(__file__).parent.parent / "data" / "olympia-porcelain.json"
+DATA = Path(__file__).parent.parent / "data" / "catalogue-porcelain.json"
 
 # Match product name and variant colour; order can matter (more specific first)
 COLOR_RULES = [
