@@ -35,6 +35,7 @@
       sections.forEach(function (section) {
         var on = section.dataset.materialSection === active;
         section.classList.toggle("is-material-active", on);
+        section.hidden = !on;
         if (!on) return;
         var count = 0;
         section.querySelectorAll(".sink-slab-card").forEach(function (card) {
@@ -62,8 +63,8 @@
     if (colourSel) colourSel.addEventListener("change", apply);
     if (bowlSel) bowlSel.addEventListener("change", apply);
 
-    // Open a tab from the URL hash, e.g. sinks.html#granite
-    var hash = (location.hash || "").replace("#", "");
+    // Open a tab from the URL hash, e.g. sinks.html#granite or #granite-sinks
+    var hash = (location.hash || "").replace("#", "").replace(/-sinks$/, "");
     tabs.forEach(function (t) { if (t.dataset.material === hash) active = hash; });
 
     apply();
