@@ -1725,8 +1725,8 @@
     "name": "Nero Marquina",
     "code": "GM.SB.NERO.MARQ.2CM",
     "thickness": "2 cm",
-    "img_small": "images/marble/nero_marquina.jpg",
-    "img_large": "images/marble/nero_marquina.jpg",
+    "img_small": "images/marble/nero-marquina-marble-slab.jpg",
+    "img_large": "images/marble/nero-marquina-marble-slab.jpg",
     "slug": "nero_marquina",
     "url": "http://www.olympiatile-slabs.com/nero_marquina.asp",
     "colors": [
