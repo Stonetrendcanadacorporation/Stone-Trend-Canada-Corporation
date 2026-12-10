@@ -4014,3 +4014,223 @@ body.checkout-modal-open {
   text-decoration: underline;
   text-underline-offset: 2px;
 }
+
+/* Footer directory and related links (copied from the Shopify theme) */
+
+.footer-directory {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem 1.5rem;
+  padding-block: 2.5rem 2rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.footer-heading {
+  margin: 0 0 1rem;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-cta);
+}
+
+.footer-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.footer-list a,
+.footer-address a {
+  color: var(--color-text-muted);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.footer-list a:hover,
+.footer-list a:focus-visible,
+.footer-address a:hover,
+.footer-address a:focus-visible {
+  color: var(--color-text-light);
+}
+
+.footer-col p {
+  margin: 0 0 0.75rem;
+  line-height: 1.6;
+}
+
+.footer-col--area {
+  grid-column: 1 / -1;
+}
+
+.footer-area-link {
+  color: var(--color-text-light);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.footer-address {
+  margin-top: 1.25rem;
+  font-style: normal;
+  line-height: 1.6;
+}
+
+@media (min-width: 768px) {
+  .footer-directory {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .footer-col--area {
+    grid-column: auto;
+  }
+}
+
+.related-section {
+  padding-top: 0;
+}
+
+.related-products {
+  margin-bottom: 3.5rem;
+}
+
+.related-products-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.related-products-title,
+.keep-exploring-title {
+  margin: 0;
+  font-size: var(--text-2xl);
+}
+
+.related-products-head a {
+  font-size: var(--text-sm);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.related-products-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.related-product {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.related-product img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+}
+
+.related-product span {
+  font-weight: 600;
+}
+
+.related-product:hover span,
+.related-product:focus-visible span {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.keep-exploring {
+  border-top: 1px solid rgba(0, 0, 0, 0.12);
+  padding-top: 2.5rem;
+}
+
+.keep-exploring-title {
+  margin-bottom: 2rem;
+}
+
+.keep-exploring-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+.keep-exploring-heading {
+  margin: 0 0 1rem;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #8a6d2f;
+}
+
+.keep-exploring-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.keep-exploring a {
+  text-decoration: underline;
+  text-decoration-color: rgba(0, 0, 0, 0.3);
+  text-underline-offset: 4px;
+}
+
+.keep-exploring a:hover,
+.keep-exploring a:focus-visible {
+  text-decoration-color: var(--color-cta);
+}
+
+.keep-exploring p {
+  margin: 0;
+  line-height: 1.7;
+}
+
+@media (min-width: 768px) {
+  .keep-exploring-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .related-products-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.areas-links {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.areas-links h2 {
+  font-size: var(--text-xl);
+}
+
+.areas-links a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (min-width: 768px) {
+  .areas-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
