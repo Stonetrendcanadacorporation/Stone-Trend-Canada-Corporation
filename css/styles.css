@@ -1042,6 +1042,22 @@ textarea {
   flex-direction: column;
 }
 
+/* Line up the photo, title, text and button of every card in a row, so the
+   buttons in one row are the same height even when one label wraps. Browsers
+   without subgrid keep the flex layout above. */
+@supports (grid-template-rows: subgrid) {
+  .materials-grid .material-card {
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+
+  .materials-grid .material-cta {
+    margin-top: 0;
+  }
+}
+
 .material-media {
   border-radius: 14px;
   height: 140px;
@@ -2622,11 +2638,9 @@ button.sink-finish-swatch:hover {
 }
 
 .quote-types-summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 8px 10px;
+  position: relative;
+  display: block;
+  padding: 8px 34px 8px 10px;
   border-radius: 8px;
   border: 1px solid rgba(0, 0, 0, 0.14);
   background: #f5f5f3;
@@ -2641,18 +2655,19 @@ button.sink-finish-swatch:hover {
 
 .quote-types-summary::after {
   content: "";
-  flex: none;
+  position: absolute;
+  top: 50%;
+  right: 14px;
   width: 8px;
   height: 8px;
-  margin-right: 4px;
   border-right: 2px solid currentColor;
   border-bottom: 2px solid currentColor;
-  transform: translateY(-2px) rotate(45deg);
+  transform: translateY(-70%) rotate(45deg);
   transition: transform var(--transition-fast);
 }
 
 .quote-types-dropdown[open] .quote-types-summary::after {
-  transform: translateY(2px) rotate(-135deg);
+  transform: translateY(-30%) rotate(-135deg);
 }
 
 .quote-types-summary:focus-visible {
@@ -2665,7 +2680,7 @@ button.sink-finish-swatch:hover {
 }
 
 .quote-types-text {
-  min-width: 0;
+  display: block;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -2778,6 +2793,8 @@ button.sink-finish-swatch:hover {
 
   .quote-types-summary {
     min-height: 44px;
+    padding-top: 10px;
+    padding-bottom: 10px;
     font-size: 16px;
   }
 
