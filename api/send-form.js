@@ -35,7 +35,9 @@ function parseMultipart(req) {
     });
 
     busboy.on('field', (name, value) => {
-      fields[name] = value;
+      // Checkbox groups (e.g. project-type) send one field per ticked box: keep them all.
+      const previous = Object.prototype.hasOwnProperty.call(fields, name) ? fields[name] : '';
+      fields[name] = previous && value ? `${previous}, ${value}` : value || previous;
     });
 
     busboy.on('finish', () => resolve({ fields, files }));
@@ -50,31 +52,44 @@ function dash(value) {
   return text || '—';
 }
 
+function oneLine(value) {
+  return (value || '').replace(/\s+/g, ' ').trim();
+}
+
 function buildQuoteEmail(fields) {
-  const name = dash(fields.name);
-  const subject = `Stone Trend – Project submission${fields.name ? ` from ${fields.name.trim()}` : ''}`;
-  const text = [
+  const name = oneLine(fields.name);
+  const reference = /^ST-\d{6}-[A-Z0-9]{4}$/.test(oneLine(fields.reference)) ? oneLine(fields.reference) : '';
+  const budget = fields.budget === 'Custom amount' && oneLine(fields['budget-custom'])
+    ? `Custom amount: $${oneLine(fields['budget-custom'])}`
+    : fields.budget;
+  const subject = `Stone Trend – Project submission${name ? ` from ${name}` : ''}${reference ? ` [${reference}]` : ''}`;
+  const lines = [
     'Project submission from Stone Trend website',
+    reference ? `Reference number: ${reference}` : null,
     '',
-    `Name: ${name}`,
-    `Company: ${dash(fields.company)}`,
-    `Email: ${dash(fields.email)}`,
+    `Name: ${dash(fields.name)}`,
     `Phone: ${dash(fields.phone)}`,
+    `Email: ${dash(fields.email)}`,
+    `City or postal code: ${dash(fields.location)}`,
     `Project type: ${dash(fields['project-type'])}`,
-    `Project location: ${dash(fields.location)}`,
+    oneLine(fields['project-type-other']) ? `Other project: ${oneLine(fields['project-type-other'])}` : null,
+    `Budget: ${dash(budget)}`,
+    `Timeline: ${dash(fields.timeline)}`,
+    `Agreed to be contacted: ${fields.consent ? 'Yes' : 'No'}`,
     '',
-    'Measurements & scope:',
-    dash(fields.measurements),
+    'Project details:',
+    dash(fields.details),
     '',
-    'Material preferences:',
-    dash(fields['materials-preference']),
-    '',
-    '(If the visitor attached a file, it is included with this email.)',
-  ].join('\n');
+  ];
+  // Fields from the earlier version of the form, in case an old copy of the page is still open.
+  if (oneLine(fields.company)) lines.push(`Company: ${oneLine(fields.company)}`, '');
+  if (oneLine(fields.measurements)) lines.push('Measurements & scope:', fields.measurements.trim(), '');
+  if (oneLine(fields['materials-preference'])) lines.push('Material preferences:', fields['materials-preference'].trim(), '');
+  lines.push('(If the visitor attached a file, it is included with this email.)');
 
   return {
     subject,
-    text,
+    text: lines.filter((line) => line !== null).join('\n'),
     replyTo: (fields.email || '').trim() || undefined,
   };
 }
@@ -158,6 +173,11 @@ module.exports = async (req, res) => {
   } catch (err) {
     console.error('Form parse error:', err);
     return res.status(400).json({ ok: false, error: 'Invalid form data' });
+  }
+
+  // Spam trap: people never see the "website" box on the quote form, so only bots fill it in.
+  if ((fields.website || '').trim()) {
+    return res.status(200).json({ ok: true, message: 'Thank you. Your submission has been sent.' });
   }
 
   const formType = (fields.form_type || '').trim();
