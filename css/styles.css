@@ -929,6 +929,11 @@ textarea {
   gap: 20px;
 }
 
+/* Home page flip cards: every card as tall as the one with the most text */
+#services .services-grid {
+  grid-auto-rows: 1fr;
+}
+
 /* Service flip */
 .service-card--flip {
   padding: 0;
@@ -941,21 +946,35 @@ textarea {
 
 .service-card-inner {
   position: relative;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   width: 100%;
   height: 100%;
   transform-style: preserve-3d;
   transition: transform 0.6s;
 }
 
-.service-card--flip:hover .service-card-inner {
+.service-card--flip.is-flipped .service-card-inner,
+.service-card--flip:focus-within .service-card-inner {
   transform: rotateY(180deg);
+}
+
+@media (hover: hover) {
+  .service-card--flip:hover .service-card-inner {
+    transform: rotateY(180deg);
+  }
+
+  .service-card--flip:hover .service-card-back {
+    pointer-events: auto;
+  }
 }
 
 .service-card-front,
 .service-card-back {
-  position: absolute;
-  inset: 0;
+  grid-area: 1 / 1;
+  position: relative;
   padding: 20px 22px;
+  -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
   text-align: center;
 }
@@ -978,17 +997,25 @@ textarea {
   align-items: stretch;
   justify-content: center;
   text-align: left;
+  pointer-events: none;
+}
+
+.service-card--flip.is-flipped .service-card-back,
+.service-card--flip:focus-within .service-card-back {
+  pointer-events: auto;
 }
 
 .service-card-back p {
   margin: 0 0 10px;
-  line-height: 1.55;
+  font-size: 0.9rem;
+  line-height: 1.5;
 }
 
 .service-card-back ul {
   margin: 0;
   padding-left: 1.2rem;
-  line-height: 1.55;
+  font-size: 0.9rem;
+  line-height: 1.5;
 }
 
 .service-card-back li {
@@ -2565,6 +2592,205 @@ button.sink-finish-swatch:hover {
   margin-bottom: 0.3rem;
 }
 
+/* Quote form: required marks, project-type picker, checkboxes, custom budget, spam trap */
+.form-required {
+  color: #b91c1c;
+}
+
+.form-label {
+  display: block;
+  font-size: 0.8rem;
+  margin-bottom: 4px;
+}
+
+.form-label-note {
+  color: #666;
+}
+
+.section-dark .form-label-note {
+  color: var(--color-text-muted);
+}
+
+.form-error {
+  margin: 6px 0 0;
+  font-size: 0.8rem;
+  color: #b91c1c;
+}
+
+.quote-types-dropdown {
+  position: relative;
+}
+
+.quote-types-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  background: #f5f5f3;
+  color: #111;
+  cursor: pointer;
+  list-style: none;
+}
+
+.quote-types-summary::-webkit-details-marker {
+  display: none;
+}
+
+.quote-types-summary::after {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-right: 4px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform var(--transition-fast);
+}
+
+.quote-types-dropdown[open] .quote-types-summary::after {
+  transform: translateY(2px) rotate(-135deg);
+}
+
+.quote-types-summary:focus-visible {
+  outline: 2px solid var(--color-cta);
+  outline-offset: 2px;
+}
+
+.quote-types.is-invalid .quote-types-summary {
+  border-color: #b91c1c;
+}
+
+.quote-types-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.quote-types-panel {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 30;
+  min-width: 0;
+  max-height: 300px;
+  margin: 0;
+  padding: 6px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  border-radius: 10px;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.16);
+}
+
+.quote-form .quote-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  line-height: 1.35;
+  color: #111;
+  cursor: pointer;
+}
+
+.quote-types-panel .quote-check:hover {
+  background: #f3f3f1;
+}
+
+.quote-form .form-group .quote-check input[type="checkbox"] {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  min-height: 0;
+  margin: 1px 0 0;
+  padding: 0;
+  accent-color: var(--color-cta);
+}
+
+.quote-form .quote-consent {
+  padding: 4px 0;
+}
+
+.quote-types-done {
+  position: sticky;
+  bottom: 0;
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: #111;
+  color: #fff;
+  font: inherit;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.quote-types-other,
+.form-input-prefix {
+  margin-top: 8px;
+}
+
+.form-input-prefix {
+  position: relative;
+}
+
+.form-input-prefix > span {
+  position: absolute;
+  top: 50%;
+  left: 10px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.quote-form .form-input-prefix input {
+  padding-left: 24px;
+}
+
+.form-hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.quote-required-note {
+  margin-top: 10px;
+}
+
+@media (max-width: 960px) {
+  /* One column on phones: the groups already have bottom margins, so drop the row gap to keep spacing even */
+  .quote-form .form-row {
+    gap: 0;
+  }
+
+  .quote-types-summary {
+    min-height: 44px;
+    font-size: 16px;
+  }
+
+  .quote-form .quote-check {
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .quote-form .form-group .quote-check input[type="checkbox"] {
+    margin-top: 0;
+  }
+}
+
 /* Gallery CTA (View more) */
 .gallery-cta {
   margin-top: 28px;
@@ -2759,7 +2985,6 @@ button.sink-finish-swatch:hover {
   .partners-grid,
   .gallery-grid,
   .gallery-grid--projects,
-  .materials-grid,
   .products-grid,
   .testimonials-grid,
   .contact-layout {
@@ -2916,6 +3141,64 @@ button.sink-finish-swatch:hover {
   .main-nav {
     top: calc(58px + env(safe-area-inset-top, 0));
     max-height: calc(100dvh - 58px - env(safe-area-inset-top, 0));
+  }
+}
+
+@media (max-width: 600px) {
+  #services .services-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .service-card--flip {
+    min-height: 200px;
+  }
+
+  .service-card-front,
+  .service-card-back {
+    padding: 16px 18px;
+  }
+
+  .service-card-back p {
+    margin-bottom: 8px;
+  }
+
+  .service-card-back li {
+    margin-bottom: 4px;
+  }
+
+  .materials-grid {
+    gap: 12px;
+  }
+
+  .materials-grid .material-card {
+    padding: 12px;
+    border-radius: 14px;
+  }
+
+  .materials-grid .material-media {
+    height: 96px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+  }
+
+  .materials-grid .material-card h3 {
+    font-size: 1rem;
+    margin: 0 0 6px;
+  }
+
+  .materials-grid .material-card p {
+    font-size: 0.8rem;
+    line-height: 1.45;
+    margin: 0 0 10px;
+  }
+
+  .materials-grid .material-cta {
+    min-height: 44px;
+    padding: 6px 8px;
+    font-size: 0.66rem;
+    letter-spacing: 0.06em;
+    line-height: 1.3;
   }
 }
 

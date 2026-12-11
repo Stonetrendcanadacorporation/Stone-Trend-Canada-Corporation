@@ -289,33 +289,31 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   function quoteFormMailtoLink(form) {
-    const name = (form.querySelector("#name")?.value || "").trim();
-    const company = (form.querySelector("#company")?.value || "").trim();
-    const email = (form.querySelector("#email")?.value || "").trim();
-    const phone = (form.querySelector("#phone")?.value || "").trim();
-    const projectType = (form.querySelector("#project-type")?.value || "").trim();
-    const location = (form.querySelector("#location")?.value || "").trim();
-    const measurements = (form.querySelector("#measurements")?.value || "").trim();
-    const materialsPref = (form.querySelector("#materials-preference")?.value || "").trim();
-    const subject = "Stone Trend – Project submission" + (name ? " from " + name : "");
+    const val = (sel) => (form.querySelector(sel)?.value || "").trim();
+    const name = val("#name");
+    const reference = val("#quote-reference");
+    const types = [...form.querySelectorAll('input[name="project-type"]:checked')].map((b) => b.value).join(", ");
+    const otherProject = val("#project-type-other");
+    const budget = val("#budget") === "Custom amount" && val("#budget-custom") ? "Custom amount: $" + val("#budget-custom") : val("#budget");
+    const subject = "Stone Trend – Project submission" + (name ? " from " + name : "") + (reference ? " [" + reference + "]" : "");
     const body = [
       "Project submission from Stone Trend website",
+      reference ? "Reference number: " + reference : null,
       "",
       "Name: " + (name || "—"),
-      "Company: " + (company || "—"),
-      "Email: " + (email || "—"),
-      "Phone: " + (phone || "—"),
-      "Project type: " + (projectType || "—"),
-      "Project location: " + (location || "—"),
+      "Phone: " + (val("#phone") || "—"),
+      "Email: " + (val("#email") || "—"),
+      "City or postal code: " + (val("#location") || "—"),
+      "Project type: " + (types || "—"),
+      otherProject ? "Other project: " + otherProject : null,
+      "Budget: " + (budget || "—"),
+      "Timeline: " + (val("#timeline") || "—"),
       "",
-      "Measurements & scope:",
-      measurements || "—",
-      "",
-      "Material preferences:",
-      materialsPref || "—",
+      "Project details:",
+      val("#details") || "—",
       "",
       "(Please attach any layout images or drawings to this email.)",
-    ].join("\r\n");
+    ].filter((line) => line !== null).join("\r\n");
     return "mailto:" + FORM_EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
   }
 
@@ -402,17 +400,140 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  // Quote form: project types (choose all that apply), "Other" box and custom budget amount
+  function setupQuoteForm(form) {
+    const types = form.querySelector("[data-quote-types]");
+    const dropdown = types?.querySelector("[data-quote-types-dropdown]");
+    const summary = dropdown?.querySelector("summary");
+    const summaryText = types?.querySelector("#project-type-summary");
+    const typeBoxes = types ? [...types.querySelectorAll('input[name="project-type"]')] : [];
+    const otherBox = types?.querySelector("[data-quote-type-other]");
+    const otherWrap = types?.querySelector("[data-quote-types-other]");
+    const otherInput = otherWrap?.querySelector("input");
+    const typeError = types?.querySelector("[data-quote-types-error]");
+
+    function hideTypeError() {
+      if (!typeError) return;
+      typeError.hidden = true;
+      types.classList.remove("is-invalid");
+      summary?.removeAttribute("aria-describedby");
+    }
+
+    function syncTypes(focusOther) {
+      const picked = typeBoxes.filter((b) => b.checked).map((b) => b.value);
+      if (summaryText) summaryText.textContent = picked.length ? picked.join(", ") : summaryText.dataset.placeholder;
+      if (picked.length) hideTypeError();
+      if (!otherWrap || !otherInput) return;
+      const otherOn = !!otherBox?.checked;
+      const wasOn = !otherWrap.hidden;
+      otherWrap.hidden = !otherOn;
+      otherInput.disabled = !otherOn;
+      otherInput.required = otherOn;
+      if (!otherOn) otherInput.value = "";
+      if (otherOn && !wasOn && focusOther) {
+        if (dropdown) dropdown.open = false;
+        otherInput.focus();
+      }
+    }
+
+    typeBoxes.forEach((b) => b.addEventListener("change", () => syncTypes(true)));
+    types?.querySelector("[data-quote-types-done]")?.addEventListener("click", () => {
+      if (dropdown) dropdown.open = false;
+      summary?.focus();
+    });
+    document.addEventListener("click", (e) => {
+      if (dropdown?.open && !dropdown.contains(e.target)) dropdown.open = false;
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && dropdown?.open) {
+        dropdown.open = false;
+        summary?.focus();
+      }
+    });
+
+    const budget = form.querySelector("#budget");
+    const budgetWrap = form.querySelector("[data-budget-custom]");
+    const budgetInput = budgetWrap?.querySelector("input");
+
+    function syncBudget(focus) {
+      if (!budget || !budgetWrap || !budgetInput) return;
+      const on = budget.value === "Custom amount";
+      budgetWrap.hidden = !on;
+      budgetInput.disabled = !on;
+      budgetInput.required = on;
+      if (!on) budgetInput.value = "";
+      else if (focus) budgetInput.focus();
+    }
+
+    budget?.addEventListener("change", () => syncBudget(true));
+    budgetInput?.addEventListener("blur", () => {
+      const digits = budgetInput.value.replace(/[^0-9]/g, "");
+      if (digits) budgetInput.value = parseInt(digits, 10).toLocaleString("en-CA");
+    });
+
+    form.addEventListener("reset", () => {
+      setTimeout(() => {
+        syncTypes(false);
+        syncBudget(false);
+        hideTypeError();
+      }, 0);
+    });
+
+    syncTypes(false);
+    syncBudget(false);
+
+    return {
+      validate() {
+        if (!typeBoxes.length || typeBoxes.some((b) => b.checked)) return true;
+        if (typeError) {
+          typeError.hidden = false;
+          types.classList.add("is-invalid");
+          summary?.setAttribute("aria-describedby", typeError.id);
+        }
+        if (dropdown) dropdown.open = true;
+        summary?.focus();
+        return false;
+      },
+    };
+  }
+
+  // Reference number like ST-261211-K7QD, shown to the visitor and sent with the email
+  function quoteReference() {
+    const d = new Date();
+    const pad = (n) => String(n).padStart(2, "0");
+    const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    const buf = new Uint8Array(4);
+    if (window.crypto && window.crypto.getRandomValues) {
+      window.crypto.getRandomValues(buf);
+    } else {
+      for (let i = 0; i < buf.length; i++) buf[i] = Math.floor(Math.random() * 256);
+    }
+    let rnd = "";
+    for (let i = 0; i < buf.length; i++) rnd += chars[buf[i] % chars.length];
+    return "ST-" + String(d.getFullYear()).slice(2) + pad(d.getMonth() + 1) + pad(d.getDate()) + "-" + rnd;
+  }
+
   // Quote form: send to server, email goes to you directly (no mail client)
   const quoteForm = document.getElementById("quote-form");
   if (quoteForm) {
+    const quoteFields = setupQuoteForm(quoteForm);
     quoteForm.addEventListener("submit", (e) => {
       e.preventDefault();
-      const attachmentInput = quoteForm.querySelector("#attachment");
-      const maxSize = attachmentInput?.dataset?.maxSize ? parseInt(attachmentInput.dataset.maxSize, 10) : 10485760;
-      if (attachmentInput?.files?.length > 0 && attachmentInput.files[0].size > maxSize) {
-        showFormMessage(quoteForm, "error", "File size exceeds the 10MB limit. Please choose a smaller file.");
+      if (!quoteFields.validate()) return;
+      const honeypot = quoteForm.querySelector('input[name="website"]');
+      if (honeypot && honeypot.value.trim() !== "") {
+        showFormMessage(quoteForm, "success", "Thank you. Your project has been submitted.");
         return;
       }
+      const attachmentInput = quoteForm.querySelector("#attachment");
+      const maxSize = attachmentInput?.dataset?.maxSize ? parseInt(attachmentInput.dataset.maxSize, 10) : 4194304;
+      if (attachmentInput?.files?.length > 0 && attachmentInput.files[0].size > maxSize) {
+        showFormMessage(quoteForm, "error", "File size exceeds the " + Math.round(maxSize / 1048576) + "MB limit. Please choose a smaller file, or email it to us after you submit.");
+        return;
+      }
+      const reference = quoteReference();
+      const referenceInput = quoteForm.querySelector("#quote-reference");
+      if (referenceInput) referenceInput.value = reference;
       const formData = new FormData(quoteForm);
       formData.set("form_type", "quote");
       setSubmitButton(quoteForm, true);
@@ -424,7 +545,7 @@ document.addEventListener("DOMContentLoaded", () => {
         .then((data) => {
           setSubmitButton(quoteForm, false);
           if (data && data.ok) {
-            showFormMessage(quoteForm, "success", "Thank you. Your project has been submitted. We’ll review and get back to you shortly.");
+            showFormMessage(quoteForm, "success", "Thank you. Your project has been submitted. Your reference number is " + reference + ". We’ll review and get back to you shortly.");
           } else {
             const mailto = quoteFormMailtoLink(quoteForm);
             showFormMessage(quoteForm, "error", null, (data?.error || "Something went wrong.") + ' <a href="' + mailto + '" class="form-message-link">Send via your email app instead</a>');

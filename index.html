@@ -11,10 +11,6 @@
 
   <link rel="stylesheet" href="css/styles.css" />
   <link rel="stylesheet" href="css/admin-editor.css" />
-
-  <script src="js/content-loader.js"></script>
-  <script src="js/admin-visual-editor.js"></script>
-  <script src="js/main.js"></script>
 </head>
 
 <body>
@@ -513,59 +509,110 @@
         </div>
         <div class="quote-layout">
           <form id="quote-form" class="quote-form" data-animate="fade-up">
+            <input type="hidden" id="quote-reference" name="reference" value="" />
             <div class="form-row">
               <div class="form-group">
-                <label for="name">Full name</label>
-                <input type="text" id="name" name="name" placeholder="Enter your name" />
+                <label for="name">Full name <span class="form-required" aria-hidden="true">*</span></label>
+                <input type="text" id="name" name="name" autocomplete="name" placeholder="Enter your name" required />
               </div>
               <div class="form-group">
-                <label for="company">Company (optional)</label>
-                <input type="text" id="company" name="company" placeholder="Enter company name" />
+                <label for="phone">Phone <span class="form-required" aria-hidden="true">*</span></label>
+                <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="+1 (___) ___-____" required />
               </div>
             </div>
             <div class="form-row">
               <div class="form-group">
-                <label for="email">Email</label>
-                <input type="email" id="email" name="email" placeholder="name@company.com" required />
+                <label for="email">Email <span class="form-required" aria-hidden="true">*</span></label>
+                <input type="email" id="email" name="email" autocomplete="email" placeholder="name@company.com" required />
               </div>
               <div class="form-group">
-                <label for="phone">Phone</label>
-                <input type="tel" id="phone" name="phone" placeholder="+1 (___) ___-____" />
+                <label for="location">City or postal code <span class="form-required" aria-hidden="true">*</span></label>
+                <input type="text" id="location" name="location" autocomplete="postal-code" placeholder="e.g. Mississauga or L5B 1M2" required />
+              </div>
+            </div>
+            <div class="form-group quote-types" data-quote-types>
+              <span class="form-label" id="project-type-label">Project type <span class="form-required" aria-hidden="true">*</span> <span class="form-label-note">(choose all that apply)</span></span>
+              <details class="quote-types-dropdown" data-quote-types-dropdown>
+                <summary class="quote-types-summary" aria-labelledby="project-type-label project-type-summary">
+                  <span class="quote-types-text" id="project-type-summary" data-placeholder="Select your project(s)">Select your project(s)</span>
+                </summary>
+                <fieldset class="quote-types-panel">
+                  <legend class="visually-hidden">Project type</legend>
+                  <label class="quote-check"><input type="checkbox" name="project-type" value="Backsplash" /> <span>Backsplash</span></label>
+                  <label class="quote-check"><input type="checkbox" name="project-type" value="Bathroom vanity or countertop" /> <span>Bathroom vanity or countertop</span></label>
+                  <label class="quote-check"><input type="checkbox" name="project-type" value="Commercial or multi-unit project" /> <span>Commercial or multi-unit project</span></label>
+                  <label class="quote-check"><input type="checkbox" name="project-type" value="Feature or accent wall / wall cladding" /> <span>Feature or accent wall / wall cladding</span></label>
+                  <label class="quote-check"><input type="checkbox" name="project-type" value="Fireplace" /> <span>Fireplace</span></label>
+                  <label class="quote-check"><input type="checkbox" name="project-type" value="Full bathroom renovation" /> <span>Full bathroom renovation</span></label>
+                  <label class="quote-check"><input type="checkbox" name="project-type" value="Full kitchen renovation" /> <span>Full kitchen renovation</span></label>
+                  <label class="quote-check"><input type="checkbox" name="project-type" value="Kitchen countertops" /> <span>Kitchen countertops</span></label>
+                  <label class="quote-check"><input type="checkbox" name="project-type" value="Kitchen or bathroom cabinets" /> <span>Kitchen or bathroom cabinets</span></label>
+                  <label class="quote-check"><input type="checkbox" name="project-type" value="Repair, sealing or aftercare" /> <span>Repair, sealing or aftercare</span></label>
+                  <label class="quote-check"><input type="checkbox" name="project-type" value="Shower walls (standing or walk-in)" /> <span>Shower walls (standing or walk-in)</span></label>
+                  <label class="quote-check"><input type="checkbox" name="project-type" value="Tile flooring or wall tile" /> <span>Tile flooring or wall tile</span></label>
+                  <label class="quote-check"><input type="checkbox" name="project-type" value="Waterfall island" /> <span>Waterfall island</span></label>
+                  <label class="quote-check"><input type="checkbox" name="project-type" value="Other" data-quote-type-other /> <span>Other</span></label>
+                  <button type="button" class="quote-types-done" data-quote-types-done>Done</button>
+                </fieldset>
+              </details>
+              <p class="form-error" id="project-type-error" role="alert" data-quote-types-error hidden>Please choose at least one project type.</p>
+              <div class="quote-types-other" data-quote-types-other hidden>
+                <label for="project-type-other" class="visually-hidden">Describe your other project</label>
+                <input type="text" id="project-type-other" name="project-type-other" placeholder="Tell us what your other project is, e.g. outdoor kitchen, stairs, bar top" disabled />
               </div>
             </div>
             <div class="form-row">
               <div class="form-group">
-                <label for="project-type">Project type</label>
-                <select id="project-type" name="project-type">
-                  <option value="">Select an option</option>
-                  <option value="residential">Residential</option>
-                  <option value="commercial">Commercial</option>
-                  <option value="multi-unit">Multi-unit / development</option>
+                <label for="budget">Budget (optional)</label>
+                <select id="budget" name="budget">
+                  <option value="">Choose (optional)</option>
+                  <option>Under $3,000</option>
+                  <option>$3,000 – $5,000</option>
+                  <option>$5,000 – $10,000</option>
+                  <option>$10,000 – $20,000</option>
+                  <option>$20,000+</option>
+                  <option>Not sure yet</option>
+                  <option value="Custom amount">Custom amount</option>
+                </select>
+                <div class="form-input-prefix" data-budget-custom hidden>
+                  <span aria-hidden="true">$</span>
+                  <label for="budget-custom" class="visually-hidden">Your budget amount</label>
+                  <input type="text" id="budget-custom" name="budget-custom" inputmode="numeric" placeholder="Enter your budget, e.g. 4,500" disabled />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="timeline">Timeline (optional)</label>
+                <select id="timeline" name="timeline">
+                  <option value="">Choose (optional)</option>
+                  <option>1 – 7 days (rush order)</option>
+                  <option>1 – 3 weeks (average turnaround)</option>
+                  <option>1 – 3 months</option>
+                  <option>3 – 6 months</option>
+                  <option>Just planning / getting quotes</option>
                 </select>
               </div>
-              <div class="form-group">
-                <label for="location">Project location</label>
-                <input type="text" id="location" name="location" placeholder="City, Province" />
-              </div>
             </div>
             <div class="form-group">
-              <label for="measurements">Measurements &amp; scope</label>
-              <textarea id="measurements" name="measurements" rows="3"
-                placeholder="Summarize areas, approximate dimensions, edge profiles, backsplash, and any special details."></textarea>
-            </div>
-            <div class="form-group">
-              <label for="materials-preference">Material preferences (optional)</label>
-              <input type="text" id="materials-preference" name="materials-preference"
-                placeholder="Preferred materials, colors, or brands." />
+              <label for="details">Project details (optional)</label>
+              <textarea id="details" name="details" rows="3"
+                placeholder="Tell us about the space, rough measurements, materials you like and anything else we should know."></textarea>
             </div>
             <div class="form-group">
               <label for="attachment">Attach document (optional)</label>
               <input type="file" id="attachment" name="attachment" class="form-file"
                 accept=".pdf,.doc,.docx,.dwg,.dxf,image/*"
-                aria-describedby="attachment-hint" data-max-size="10485760" />
-              <span id="attachment-hint" class="form-hint">PDF, Word, images, or drawings (e.g. plans, layouts). Max upload: 10MB.</span>
+                aria-describedby="attachment-hint" data-max-size="4194304" />
+              <span id="attachment-hint" class="form-hint">PDF, Word, images, or drawings (e.g. plans, layouts). Max upload: 4MB.</span>
+            </div>
+            <div class="form-hp" aria-hidden="true">
+              <label for="quote-website">Leave this field empty</label>
+              <input type="text" id="quote-website" name="website" tabindex="-1" autocomplete="off" value="" />
+            </div>
+            <div class="form-group">
+              <label class="quote-check quote-consent"><input type="checkbox" id="consent" name="consent" value="Yes, agreed to be contacted" required /> <span>I agree to be contacted about my project. <span class="form-required" aria-hidden="true">*</span></span></label>
             </div>
             <button type="submit" class="btn btn-cta btn-full">Submit project for a quote</button>
+            <p class="form-hint quote-required-note">* Required. After you submit, you’ll get a reference number for your request.</p>
           </form>
 
           <aside class="quote-aside" data-animate="fade-up" data-animate-delay="120">
