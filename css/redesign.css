@@ -207,3 +207,17 @@ label{font-weight:500}
 
 /* ---------- Motion and print ---------- */
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ---------- Slab photo + 3D kitchen preview (js/kitchen-preview.js) ---------- */
+.slab-detail-media--kitchen{aspect-ratio:auto;overflow:visible}
+.slab-detail-media--kitchen .slab-carousel{gap:10px}
+.slab-detail-media--kitchen .slab-carousel-viewport{position:relative;display:block;padding:0;min-height:0;max-height:none;aspect-ratio:1/1;overflow:hidden}
+.slab-detail-media--kitchen .slab-carousel-image{display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;border:0;border-radius:0;box-shadow:none}
+.slab-detail-media--kitchen .slab-carousel-controls:not(.is-on){visibility:hidden}
+.kitchen-note{margin:0 6px;font-size:.84rem;line-height:1.45;color:#57524A;text-align:center}
+.kitchen-note[hidden]{display:none}
+.kitchen-wait{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:10px;background:rgba(250,249,246,.9);color:#3E3A34;font-size:.95rem}
+.kitchen-wait[hidden]{display:none}
+.kitchen-spinner{width:18px;height:18px;border-radius:50%;border:2px solid rgba(16,17,17,.15);border-top-color:var(--gold2);animation:kspin .8s linear infinite}
+@keyframes kspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.kitchen-spinner{animation:none}}

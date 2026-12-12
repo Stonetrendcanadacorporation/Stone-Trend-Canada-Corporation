@@ -116,8 +116,17 @@
         </nav>
 
         <div class="slab-detail">
-          <div class="slab-detail-media">
-            <img src="../images/granite/diamond-arrow-granite-slab-ontario.jpg" alt="Diamond Arrow granite slab, cream and beige with blue-grey patches and thin brown veins" class="slab-detail-image" width="800" height="600">
+          <div class="slab-detail-media slab-detail-media--carousel slab-detail-media--kitchen" data-kitchen-preview data-slides="[{&quot;src&quot;: &quot;../images/granite/diamond-arrow-granite-slab-ontario.jpg&quot;, &quot;alt&quot;: &quot;Diamond Arrow granite slab, cream and beige with blue-grey patches and thin brown veins&quot;}]">
+            <div class="slab-carousel" data-slab-carousel>
+              <div class="slab-carousel-viewport">
+                <img class="slab-carousel-image slab-detail-image" src="../images/granite/diamond-arrow-granite-slab-ontario.jpg" alt="Diamond Arrow granite slab, cream and beige with blue-grey patches and thin brown veins" width="800" height="800">
+              </div>
+              <div class="slab-carousel-controls">
+                <button type="button" class="slab-carousel-btn slab-carousel-btn--prev" aria-label="Previous image">&#8249;</button>
+                <span class="slab-carousel-count" aria-live="polite">1 / 2</span>
+                <button type="button" class="slab-carousel-btn slab-carousel-btn--next" aria-label="Next image">&#8250;</button>
+              </div>
+            </div>
           </div>
           <div class="slab-detail-info">
             <h1 class="slab-detail-title">Diamond Arrow Granite Slab</h1>
@@ -279,6 +288,7 @@
   </footer>
 
   <script src="../js/main.js"></script>
+  <script src="../js/kitchen-preview.js" defer></script>
 </body>
 
 </html>

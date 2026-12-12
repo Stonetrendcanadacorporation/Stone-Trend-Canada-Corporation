@@ -116,8 +116,17 @@
         </nav>
 
         <div class="slab-detail">
-          <div class="slab-detail-media">
-            <img src="../images/granite/azurite-blue-grey-granite-slab-ontario.jpg" alt="Azurite granite slab with swirling blue-grey and white bands and a broad taupe sweep" class="slab-detail-image" width="800" height="600">
+          <div class="slab-detail-media slab-detail-media--carousel slab-detail-media--kitchen" data-kitchen-preview data-slides="[{&quot;src&quot;: &quot;../images/granite/azurite-blue-grey-granite-slab-ontario.jpg&quot;, &quot;alt&quot;: &quot;Azurite granite slab with swirling blue-grey and white bands and a broad taupe sweep&quot;}]">
+            <div class="slab-carousel" data-slab-carousel>
+              <div class="slab-carousel-viewport">
+                <img class="slab-carousel-image slab-detail-image" src="../images/granite/azurite-blue-grey-granite-slab-ontario.jpg" alt="Azurite granite slab with swirling blue-grey and white bands and a broad taupe sweep" width="800" height="800">
+              </div>
+              <div class="slab-carousel-controls">
+                <button type="button" class="slab-carousel-btn slab-carousel-btn--prev" aria-label="Previous image">&#8249;</button>
+                <span class="slab-carousel-count" aria-live="polite">1 / 2</span>
+                <button type="button" class="slab-carousel-btn slab-carousel-btn--next" aria-label="Next image">&#8250;</button>
+              </div>
+            </div>
           </div>
           <div class="slab-detail-info">
             <h1 class="slab-detail-title">Azurite Granite Slab</h1>
@@ -279,6 +288,7 @@
   </footer>
 
   <script src="../js/main.js"></script>
+  <script src="../js/kitchen-preview.js" defer></script>
 </body>
 
 </html>
