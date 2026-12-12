@@ -263,21 +263,51 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Gallery filter
+  // Gallery filter (a photo can belong to several categories, e.g. data-category="kitchen cabinets")
   if (filterButtons.length && galleryItems.length) {
+    const emptyEl = document.getElementById("gallery-empty");
+    const applyFilter = (filter) => {
+      let shown = 0;
+      filterButtons.forEach((b) => {
+        const on = b.getAttribute("data-filter") === filter;
+        b.classList.toggle("is-active", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      galleryItems.forEach((item) => {
+        const cats = (item.getAttribute("data-category") || "").split(/\s+/);
+        const show = filter === "all" || cats.indexOf(filter) !== -1;
+        item.style.display = show ? "" : "none";
+        if (show) shown += 1;
+      });
+      if (emptyEl) {
+        const btn = Array.prototype.find.call(filterButtons, (b) => b.getAttribute("data-filter") === filter);
+        if (shown === 0 && btn) {
+          const label = btn.getAttribute("data-label") || btn.textContent.trim().toLowerCase();
+          const service = btn.getAttribute("data-service");
+          emptyEl.innerHTML = "We are adding " + label + " photos soon." +
+            (service ? ' See what we can do on our <a href="' + service + '">' + (btn.getAttribute("data-service-label") || label) + " page</a>, or " : " ") +
+            '<a href="index.html#quote">ask us for a quote</a>.';
+          emptyEl.hidden = false;
+        } else {
+          emptyEl.hidden = true;
+        }
+      }
+    };
     filterButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
         const filter = btn.getAttribute("data-filter");
-        filterButtons.forEach((b) => b.classList.remove("is-active"));
-        btn.classList.add("is-active");
-
-        galleryItems.forEach((item) => {
-          const category = item.getAttribute("data-category");
-          const show = filter === "all" || filter === category;
-          item.style.display = show ? "" : "none";
-        });
+        applyFilter(filter);
+        try {
+          const url = new URL(window.location.href);
+          if (filter === "all") url.searchParams.delete("cat"); else url.searchParams.set("cat", filter);
+          window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+        } catch (e) { /* ignore */ }
       });
     });
+    try {
+      const want = new URLSearchParams(window.location.search).get("cat");
+      if (want && Array.prototype.some.call(filterButtons, (b) => b.getAttribute("data-filter") === want)) applyFilter(want);
+    } catch (e) { /* ignore */ }
   }
 
   // Service flip cards: tap to flip on touch devices

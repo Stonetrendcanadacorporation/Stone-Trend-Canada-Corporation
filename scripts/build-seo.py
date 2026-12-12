@@ -41,7 +41,6 @@ SERVICE_PAGES = {
     "feature-walls.html": "Feature walls and cladding",
     "tile-flooring.html": "Tile flooring",
     "outdoor-kitchens.html": "Outdoor kitchen countertops",
-    "cabinetry.html": "Kitchen cabinetry and countertops",
 }
 BIZ_ID = SITE + "/#business"
 LOGO_URL = SITE + "/apple-touch-icon.png"

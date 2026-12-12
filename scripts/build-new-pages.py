@@ -2,7 +2,7 @@
 """
 Builds the new pages added in the redesign:
 
-  cabinetry.html, our-process.html, edge-profiles.html, waterfall-islands.html, outdoor-kitchens.html,
+  our-process.html, edge-profiles.html, waterfall-islands.html, outdoor-kitchens.html,
   the-stone-journal.html, our-services.html and journal/*.html (educational articles)
 
 Only facts already published on the original Stone Trend site or supplied by the owner are used.
@@ -104,25 +104,6 @@ def img(p, src, alt, w, h, cls="", lazy=True):
 
 K = "images/gallery/kitchen/"
 # (file, alt, caption, w, h)
-CAB_PHOTOS = [
-    (K + "white-grey-veined-countertop-white-shaker-cabinets.png",
-     "White countertop with grey veining above white shaker-style cabinets", "Grey-veined white stone with white shaker cabinets", 1024, 768),
-    (K + "white-grey-veined-countertop-navy-base-cabinets.png",
-     "White countertop with grey veining on navy base cabinets", "Light stone on navy base cabinets", 1024, 768),
-    (K + "white-gold-veined-countertop-teal-cabinets.png",
-     "White countertop with gold veining above teal cabinets", "Gold-veined white stone with teal cabinets", 1024, 768),
-    (K + "grey-white-veined-waterfall-island-cream-cabinets.png",
-     "Grey and white veined waterfall island with cream cabinets", "Waterfall island with cream cabinets", 1024, 768),
-    (K + "white-grey-veined-countertop-dark-green-cabinets.png",
-     "White countertop with grey veining and dark green cabinets", "Grey veining with dark green cabinets", 1024, 768),
-    (K + "black-white-veined-island-white-cabinets.png",
-     "Black countertop with white veining on an island beside white cabinets", "Black veined island with white cabinets", 1024, 768),
-    (K + "white-black-veined-waterfall-island-navy-base.png",
-     "White countertop with black veining forming a waterfall island with a navy base", "Black-veined white waterfall island on a navy base", 1024, 768),
-    (K + "white-grey-veined-countertop-dark-cabinets-subway-tile.png",
-     "White countertop with grey veining, dark cabinets and a subway tile backsplash", "Light stone with dark cabinets and tile", 1024, 768),
-]
-
 WF_PHOTOS = [
     (K + "black-white-veined-waterfall-island.png", "Black waterfall island with white veining continuing down the side panel", "Veining that runs from the top down the side panel", 1024, 771),
     (K + "long-white-waterfall-island-grey-veining.png", "Long white waterfall island with grey veining", "A long white island with soft grey veining", 1024, 768),
@@ -141,90 +122,6 @@ def photo_grid(p, photos, first_eager=False):
 # ---------------------------------------------------------------------------------------------------------------------
 # CABINETRY
 # ---------------------------------------------------------------------------------------------------------------------
-def build_cabinetry():
-    p = ""
-    body = f'''        {breadcrumb(p, [("Home", "index.html"), ("Cabinets", None), ("Cabinetry", None)])}
-        <div class="section-header" data-animate="fade-up">
-          <p class="eyebrow">Cabinetry</p>
-          <h1 class="catalogue-title">Kitchen Cabinets and Stone Countertops, Designed Together</h1>
-          <p class="page-lede">Complete your kitchen with cabinetry and stone surfaces designed to work together. Explore finishes, colours and configurations that complement your space, with our team in Richmond Hill serving Toronto and the GTA.</p>
-          <div class="btn-row">
-            <a href="{quote_url(p, "Cabinetry")}" class="btn btn-cta">Request a cabinetry consultation</a>
-            <a href="#projects" class="btn btn-ghost-dark">See cabinets with stone</a>
-          </div>
-        </div>
-        <figure class="hero-photo hero-photo--cab">
-          {img(p, "images/redesign/white-kitchen-cabinets-black-zebra-quartz-countertop.webp", "White high-gloss kitchen cabinets with a black zebra quartz countertop island", 900, 900, lazy=False)}
-        </figure>
-
-        <div class="material-guide service-guide">
-          <h2>Why plan cabinets and countertops together</h2>
-          <p>Cabinets and countertops are the two largest surfaces in a kitchen, and they are noticed together. Choosing them at the same time means the colour, veining and hardware work as one design, instead of being matched afterwards. If you are searching for kitchen cabinets and countertops in Toronto or the GTA, this is the idea we start from.</p>
-          <div class="services-grid material-guide-grid">
-            <div class="info-card"><h3>Colour and tone</h3><p>A white, grey, navy, green or wood-grain cabinet changes how a slab reads. Seeing the cabinet finish and the stone side by side avoids surprises.</p></div>
-            <div class="info-card"><h3>Veining and pattern</h3><p>A busy, boldly veined slab usually looks calmer over simple cabinet doors, while a quiet slab can carry a richer cabinet finish.</p></div>
-            <div class="info-card"><h3>Hardware and fixtures</h3><p>Pulls, handles, faucets and sinks complete the picture. Settling the metal tones early keeps the whole kitchen consistent.</p></div>
-            <div class="info-card"><h3>Layout and storage</h3><p>Islands, peninsulas and appliance runs affect both the cabinet layout and the stone. Planning them together avoids awkward seams and cutouts.</p></div>
-          </div>
-
-          <h2 id="styles">Styles and finishes</h2>
-          <p>Tell us the look you are after, whether that is clean white shaker doors, deep navy or green, warm wood grain or something sleek and handleless, and we will go through the finishes and configurations that are available for your kitchen. The kitchens below show some of the combinations we have fabricated and installed stone for.</p>
-          <p class="note-small">Available cabinet styles, colours and finishes are confirmed with you during your consultation.</p>
-          <h3>Browse cabinet styles and colours</h3>
-          <p>Not sure where to start? Look through <a href="kitchen-cabinet-styles.html">our collection of kitchen cabinet styles and colours</a>: shaker, slim shaker, slab, fluted, inset and glass-front doors in painted, natural wood and two-tone finishes. They are digital renders to show style, colour and hardware.</p>
-          <ul class="cab-grid cab-grid--six" role="list">
-            {"".join(cab_card(p, c, wrap=True, data=False) for c in [x for x in CABS if x["name"] in ("Muskoka", "Credit", "Elora", "Niagara", "Annex", "Blue Mountain")])}
-          </ul>
-          <p><a href="kitchen-cabinet-styles.html" class="btn btn-ghost-dark">See all {len(CABS)} cabinet styles</a></p>
-
-          <h2>What we can help you plan</h2>
-          <ul>
-            <li>Kitchen cabinets and kitchen island cabinets, with stone selected to suit</li>
-            <li>Countertops and full-height backsplashes in <a href="quartz-slabs.html">quartz</a>, <a href="quartzite-slabs.html">quartzite</a>, <a href="granite-slabs.html">granite</a>, <a href="marble-slabs.html">marble</a>, <a href="porcelain-slabs.html">porcelain</a> or <a href="sintered-stone-slabs.html">sintered stone</a></li>
-            <li><a href="waterfall-islands.html">Waterfall islands</a> that carry the stone down to the floor</li>
-            <li>Sink and cooktop cutouts matched to your fixtures, including <a href="sinks.html">sinks from our catalogue</a></li>
-            <li>Bathrooms: <a href="bathroom-vanities.html">vanity countertops</a> cut to your cabinet. Ask us about cabinetry for the room when you get in touch.</li>
-          </ul>
-
-          <h2 id="projects">Cabinets and countertops together</h2>
-          <p>A selection of kitchens with Stone Trend countertops, shown with the cabinetry they sit on. These are real installations, so you can judge how colour and veining pair up in a finished room.</p>
-          {photo_grid(p, CAB_PHOTOS)}
-          <p class="note-small">Photographs show countertops fabricated and installed by Stone Trend. Cabinet details are confirmed project by project.</p>
-
-          <h2>How a cabinetry consultation works</h2>
-          <ol class="service-steps">
-            <li><strong>Tell us about the room.</strong> Send a photo, a drawing or a rough idea through the quote form and choose Cabinetry as the project type.</li>
-            <li><strong>Choose finishes and stone together.</strong> We compare cabinet finishes and slabs side by side so the combination works as one kitchen.</li>
-            <li><strong>Measure.</strong> We review your layout and send a proposal. Your countertops are templated on site once the cabinets are in place, so the stone fits the finished run exactly.</li>
-            <li><strong>Install.</strong> We deliver and install the stone, then review the finished work with you.</li>
-          </ol>
-          <p>For the full workflow from slab selection to final inspection, see <a href="our-process.html">our process</a>.</p>
-
-          <h2>Where we work</h2>
-          <p>Our office is at 40 West Beaver Creek Rd, Richmond Hill, in association with Lucent Quartz. We work with homeowners looking for kitchen cabinetry in Toronto and kitchen cabinets across the GTA, including Richmond Hill and Markham. See the full list of <a href="areas-we-service.html">areas we service</a>.</p>
-
-          <h2>Cabinetry questions</h2>
-          <div class="faq-lite">
-            <details><summary>Do you also offer kitchen cabinets?</summary><p>Yes. Choose Cabinetry in the quote form and tell us about the room.</p></details>
-            <details><summary>Can cabinets and countertops be coordinated?</summary><p>That is the idea: picking cabinet finishes and stone together, so colours, hardware and veining work as one kitchen.</p></details>
-            <details><summary>When are the countertops measured?</summary><p>Final measurements are taken on site when we template your space, once the cabinets are installed and before the stone is fabricated.</p></details>
-            <details><summary>How much do cabinets cost?</summary><p>Every kitchen is different, so we quote each project individually. We review your layout and send a proposal.</p></details>
-          </div>
-
-          <div id="consultation">
-{cta_band(p, "Request a cabinetry consultation", "Tell us about your kitchen and we will help you plan cabinets and stone together. A photo or a rough idea is enough to start.", "Cabinetry", "Request a consultation", '<a href="mailto:info@stonetrendcanada.com" class="btn btn-ghost">Email us</a>')}
-          </div>
-          <ul class="contact-list note-small">
-            <li>40 West Beaver Creek Rd, Richmond Hill, ON L4B 3K1</li>
-            <li>Monday to Friday 10 am to 6 pm, Saturday 10 am to 5 pm, closed Sunday</li>
-          </ul>
-        </div>'''
-    return page("cabinetry.html",
-                "Kitchen Cabinets &amp; Countertops in Toronto &amp; the GTA | Stone Trend",
-                "Kitchen cabinetry and stone countertops planned together. Request a cabinetry consultation with Stone Trend in Richmond Hill, serving Toronto, the GTA and Markham.",
-                body, p, "cabinetry", "service")
-
-
 # ---------------------------------------------------------------------------------------------------------------------
 # PROCESS
 # ---------------------------------------------------------------------------------------------------------------------
@@ -286,7 +183,7 @@ def build_process():
           <h2>Related</h2>
           <ul class="related-list">
             <li><a href="kitchen-countertops.html">Kitchen countertops</a></li>
-            <li><a href="cabinetry.html">Cabinetry and stone, planned together</a></li>
+            <li><a href="kitchen-cabinet-styles.html">Kitchen cabinet styles and colours</a></li>
             <li><a href="journal/how-countertop-templating-works.html">How countertop templating works</a></li>
             <li><a href="index.html#faq">Frequently asked questions</a></li>
           </ul>
@@ -421,7 +318,7 @@ def build_waterfall():
           <ul class="related-list">
             <li><a href="kitchen-countertops.html">Kitchen countertops</a></li>
             <li><a href="kitchen-backsplashes.html">Full-height backsplashes</a> cut from the same slab</li>
-            <li><a href="cabinetry.html">Cabinetry and stone, planned together</a></li>
+            <li><a href="kitchen-cabinet-styles.html">Kitchen cabinet styles and colours</a></li>
             <li><a href="journal/choosing-a-waterfall-kitchen-island.html">Choosing a waterfall kitchen island</a></li>
             <li><a href="edge-profiles.html">Edge profiles</a></li>
           </ul>
@@ -754,7 +651,7 @@ art("matching-countertops-with-kitchen-cabinets", "Design", "Matching Countertop
 <h2>Do not forget hardware</h2>
 <p>Handles, pulls and faucets set the tone. Choose the metal finish early so the rest of the room follows.</p>
 <h2>See them together</h2>
-<p>Colours change with light. Compare finishes and slabs side by side, in the room's light, before you decide. Our <a href="../cabinetry.html">cabinetry page</a> shows kitchens with different pairings, and you can request a cabinetry consultation there.</p>''')
+<p>Colours change with light. Compare finishes and slabs side by side, in the room's light, before you decide. Our <a href="../kitchen-cabinet-styles.html">kitchen cabinet styles and colours</a> page shows 50 door styles and finishes to look through, and you can ask for a cabinetry consultation from there.</p>''')
 
 art("how-countertop-templating-works", "Process", "How Countertop Templating Works",
     "Templating is when your space is measured on site. Here is what happens, and why it comes after your cabinets are in.",
@@ -970,7 +867,7 @@ def build_cabinet_page(c):
             ("Suited to", c["room"]), ("Stone shown", phr[0].upper() + phr[1:])]
     spec_html = "\n".join(f'            <li><span class="k">{k}</span><span class="v">{v}</span></li>' for k, v in spec)
     rel = "\n              ".join(cab_card(p, x, wrap=True, data=False) for x in cab_related(c))
-    bc = breadcrumb(p, [("Home", "index.html"), ("Cabinets", "cabinetry.html"), ("Kitchen cabinet styles", CAB_BASE), (c["name"], None)])
+    bc = breadcrumb(p, [("Home", "index.html"), ("Kitchen cabinet styles", CAB_BASE), (c["name"], None)])
     band = cta_band(p, f"Thinking about {c['name']}?", "Tell us about your room and we will confirm the style, colour and finish for your space. A photo or a rough idea is enough to start.", "Cabinetry", "Request a quote")
     back_top = f'<p class="cab-back-row"><a class="cab-back" href="{p}{CAB_BASE}" data-cab-back><span aria-hidden="true">&larr;</span> All cabinet styles</a></p>'
     back_float = f'<a class="cab-back cab-back--float" href="{p}{CAB_BASE}" data-cab-back aria-label="Back to all cabinet styles"><span aria-hidden="true">&larr;</span> Cabinet styles</a>'
@@ -1061,6 +958,12 @@ CAB_FILTER_JS = """
         x.setAttribute('aria-pressed',x.getAttribute('data-value')===state[g]?'true':'false');
       });
     }
+    function setState(src){
+      ['door','fin','fam'].forEach(function(g){
+        var v=src&&src[g];
+        if(typeof v==='string'&&document.querySelector('.cab-chip[data-group="'+g+'"][data-value="'+v.replace(/"/g,'')+'"]')){state[g]=v;paint(g);}
+      });
+    }
     [].slice.call(document.querySelectorAll('.cab-chip')).forEach(function(b){
       b.addEventListener('click',function(){
         var g=b.getAttribute('data-group');
@@ -1068,16 +971,14 @@ CAB_FILTER_JS = """
         paint(g); apply(); save();
       });
     });
-    // Keep the chosen filters when someone opens a cabinet and comes back.
+    // Menu links like ?door=Shaker pick a door style. Coming back with the Back button keeps the earlier filters.
     try{
-      var saved=JSON.parse(sessionStorage.getItem(KEY)||'null');
-      if(saved){
-        ['door','fin','fam'].forEach(function(g){
-          if(typeof saved[g]==='string'&&document.querySelector('.cab-chip[data-group="'+g+'"][data-value="'+saved[g]+'"]')){state[g]=saved[g];paint(g);}
-        });
-        apply();
-      }
+      var q=new URLSearchParams(location.search), fromUrl={door:q.get('door'),fin:q.get('fin'),fam:q.get('fam')};
+      var nav=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0])||{};
+      if(fromUrl.door||fromUrl.fin||fromUrl.fam){setState(fromUrl);}
+      else if(nav.type==='back_forward'){setState(JSON.parse(sessionStorage.getItem(KEY)||'null'));}
     }catch(e){}
+    apply(); save();
   })();
   </script>"""
 
@@ -1091,7 +992,7 @@ def build_cabinet_catalogue():
     fam_chips = "".join(chip("fam", k, v) for k, v in CAB.FAMILIES)
     cards = "\n          ".join(cab_card(p, c, eager=(i < 4)) for i, c in enumerate(CABS))
     band = cta_band(p, "Found a style you like?", "Send us the name of the cabinet, a photo of your room or a rough idea. We will talk through colours, finishes and stone with you.", "Cabinetry", "Request a cabinetry consultation")
-    bc = breadcrumb(p, [("Home", "index.html"), ("Cabinets", "cabinetry.html"), ("Kitchen cabinet styles", None)])
+    bc = breadcrumb(p, [("Home", "index.html"), ("Kitchen cabinet styles", None)])
     body = f'''        {bc}
         <div class="section-header" data-animate="fade-up">
           <p class="eyebrow">Cabinet styles and colours</p>
@@ -1129,11 +1030,31 @@ def build_cabinet_catalogue():
           <p>Warm white, greige and dove grey remain the safe neutrals. Navy, sage and forest green keep coming up in kitchen design this year, and natural wood, especially white oak and walnut, is back in a big way. Fluted fronts and slim shaker doors are the details most often paired with them. Use the filters above to see these side by side.</p>
 
           <h2>Choosing cabinets and stone together</h2>
-          <p>Cabinet colour changes how a stone slab reads, and the reverse is also true. If you are choosing a counter at the same time, look through our <a href="quartz-slabs.html">quartz</a>, <a href="quartzite-slabs.html">quartzite</a>, <a href="marble-slabs.html">marble</a>, <a href="granite-slabs.html">granite</a> and <a href="porcelain-slabs.html">porcelain</a> slabs, or read about <a href="kitchen-countertops.html">kitchen countertops</a>, <a href="waterfall-islands.html">waterfall islands</a> and <a href="bathroom-vanities.html">bathroom vanity countertops</a>. Our <a href="cabinetry.html">cabinetry page</a> explains how a consultation works.</p>
+          <p>Cabinet colour changes how a stone slab reads, and the reverse is also true. If you are choosing a counter at the same time, look through our <a href="quartz-slabs.html">quartz</a>, <a href="quartzite-slabs.html">quartzite</a>, <a href="marble-slabs.html">marble</a>, <a href="granite-slabs.html">granite</a> and <a href="porcelain-slabs.html">porcelain</a> slabs, or read about <a href="kitchen-countertops.html">kitchen countertops</a>, <a href="waterfall-islands.html">waterfall islands</a> and <a href="bathroom-vanities.html">bathroom vanity countertops</a>. The steps for a cabinetry consultation are further down this page.</p>
+
+          <h2>Why plan cabinets and countertops together</h2>
+          <p>Cabinets and countertops are the two largest surfaces in a kitchen, and people notice them together. Choosing them at the same time means colour, veining and hardware work as one design, instead of being matched afterwards. If you are looking for kitchen cabinets and countertops in Toronto or the GTA, this is the order we suggest.</p>
+          <div class="cab-guide-grid cab-guide-grid--four">
+            <div class="info-card"><h3>Colour and tone</h3><p>A white, grey, navy, green or wood-grain cabinet changes how a slab reads. Seeing the finish and the stone side by side avoids surprises.</p></div>
+            <div class="info-card"><h3>Veining and pattern</h3><p>A boldly veined slab usually looks calmer over simple doors, while a quiet slab can carry a richer cabinet finish.</p></div>
+            <div class="info-card"><h3>Hardware and fixtures</h3><p>Pulls, handles, faucets and sinks complete the picture. Settling the metal tones early keeps the whole kitchen consistent.</p></div>
+            <div class="info-card"><h3>Layout and storage</h3><p>Islands, peninsulas and appliance runs affect both the cabinet layout and the stone. Planning them together avoids awkward seams and cutouts.</p></div>
+          </div>
+
+          <h2>How a cabinetry consultation works</h2>
+          <ol class="service-steps">
+            <li><strong>Tell us about the room.</strong> Send a photo, a drawing or a rough idea through the quote form and choose Cabinetry as the project type.</li>
+            <li><strong>Choose finishes and stone together.</strong> We compare cabinet finishes and slabs side by side so the combination works as one kitchen.</li>
+            <li><strong>Measure.</strong> We review your layout and send a proposal. Your countertops are templated on site once the cabinets are in place, so the stone fits the finished run exactly.</li>
+            <li><strong>Install.</strong> We deliver and install the stone, then review the finished work with you. The full workflow is on our <a href="our-process.html">process page</a>.</li>
+          </ol>
+          <p>Want to see stone and cabinets together in finished kitchens? Open the <a href="gallery.html?cat=cabinets">cabinets photos in our project gallery</a>.</p>
 
           <h2>Questions about these cabinets</h2>
           <div class="faq-lite">
             <details><summary>Are these photos of real kitchens?</summary><p>No. They are digital renders made to show door style, colour and hardware. Colours on screen are approximate, and your final choice is confirmed with you during your consultation.</p></details>
+            <details><summary>Can cabinets and countertops be coordinated?</summary><p>That is the idea. Picking cabinet finishes and stone together means colours, hardware and veining work as one kitchen.</p></details>
+            <details><summary>When are the countertops measured?</summary><p>Final measurements are taken on site when we template your space, once the cabinets are installed and before the stone is fabricated.</p></details>
             <details><summary>Can I get a style or colour that is not shown?</summary><p>These {n} are a starting point. Tell us what you have in mind through the quote form and we will confirm what is available for your kitchen.</p></details>
             <details><summary>Do you do cabinets for bathrooms, pantries and laundry rooms?</summary><p>The collection includes vanity, pantry and laundry room styles. Choose Cabinetry in the quote form and tell us which room you are planning.</p></details>
             <details><summary>How much do kitchen cabinets cost?</summary><p>Every kitchen is different, so we quote each project individually. We review your layout and send a proposal.</p></details>
@@ -1155,7 +1076,6 @@ def build_cabinets():
 
 def main():
     build_board()
-    build_cabinetry()
     build_cabinets()
     build_process()
     build_edges()

@@ -23,8 +23,10 @@ NAV_GROUPS = [
         ("Feature Walls &amp; Cladding", "feature-walls.html"), ("Tile Flooring", "tile-flooring.html"),
         ("Outdoor Kitchens", "outdoor-kitchens.html"), ("All Services", "our-services.html")]),
     ("Cabinets", [
-        ("Cabinetry Overview", "cabinetry.html"), ("Cabinet Styles and Colours", "kitchen-cabinet-styles.html"),
-        ("Cabinetry Projects", "cabinetry.html#projects"), ("Request a Consultation", "cabinetry.html#consultation")]),
+        ("All Cabinet Styles", "kitchen-cabinet-styles.html"), ("Slab", "kitchen-cabinet-styles.html?door=Slab"),
+        ("Shaker", "kitchen-cabinet-styles.html?door=Shaker"), ("Slim Shaker", "kitchen-cabinet-styles.html?door=Slim%20shaker"),
+        ("Fluted", "kitchen-cabinet-styles.html?door=Fluted"), ("Inset", "kitchen-cabinet-styles.html?door=Inset"),
+        ("Glass-Front", "kitchen-cabinet-styles.html?door=Glass-front"), ("Traditional", "kitchen-cabinet-styles.html?door=Traditional")]),
     ("Projects", [
         ("Project Gallery", "gallery.html"), ("Residential Projects", "gallery.html"),
         ("Commercial Projects", "index.html#commercial"), ("Featured Installations", "index.html#projects")]),
@@ -50,7 +52,7 @@ FOOT_COLS = [
         ("Bathroom Vanities", "bathroom-vanities.html"), ("Kitchen Backsplashes", "kitchen-backsplashes.html"),
         ("Porcelain Shower Walls", "porcelain-shower-walls.html"), ("Fireplaces", "fireplace-surrounds.html"),
         ("Feature Walls &amp; Cladding", "feature-walls.html"), ("Tile Flooring", "tile-flooring.html"),
-        ("Outdoor Kitchens", "outdoor-kitchens.html"), ("Kitchen Cabinets", "cabinetry.html"), ("Cabinet Styles", "kitchen-cabinet-styles.html"),
+        ("Outdoor Kitchens", "outdoor-kitchens.html"), ("Kitchen Cabinets", "kitchen-cabinet-styles.html"),
         ("All Services", "our-services.html")]),
     ("Company", [
         ("About Stone Trend", "index.html#about"), ("Our Process", "our-process.html"),

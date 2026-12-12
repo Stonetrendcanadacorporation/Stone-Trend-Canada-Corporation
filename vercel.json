@@ -24,6 +24,8 @@
   ],
   "redirects": [
     { "source": "/marble/statuario.html", "destination": "/marble/statuario_ven.html", "permanent": true },
+    { "source": "/cabinetry.html", "destination": "/kitchen-cabinet-styles.html", "permanent": true },
+    { "source": "/cabinetry", "destination": "/kitchen-cabinet-styles.html", "permanent": true },
     { "source": "/images/gallery/home/home-gallery-01.jpg", "destination": "/images/gallery/home/white-grey-veined-kitchen-island-white-shaker-cabinets.jpg", "permanent": true },
     { "source": "/images/gallery/home/home-gallery-01.png", "destination": "/images/gallery/home/white-grey-veined-kitchen-island-white-shaker-cabinets.jpg", "permanent": true },
     { "source": "/images/gallery/home/home-gallery-02.jpg", "destination": "/images/gallery/home/white-veined-double-vanity-round-mirrors.jpg", "permanent": true },
