@@ -23,10 +23,7 @@ NAV_GROUPS = [
         ("Feature Walls &amp; Cladding", "feature-walls.html"), ("Tile Flooring", "tile-flooring.html"),
         ("Outdoor Kitchens", "outdoor-kitchens.html"), ("All Services", "our-services.html")]),
     ("Cabinets", [
-        ("All Cabinet Styles", "kitchen-cabinet-styles.html"), ("Slab", "kitchen-cabinet-styles.html?door=Slab"),
-        ("Shaker", "kitchen-cabinet-styles.html?door=Shaker"), ("Slim Shaker", "kitchen-cabinet-styles.html?door=Slim%20shaker"),
-        ("Fluted", "kitchen-cabinet-styles.html?door=Fluted"), ("Inset", "kitchen-cabinet-styles.html?door=Inset"),
-        ("Glass-Front", "kitchen-cabinet-styles.html?door=Glass-front"), ("Traditional", "kitchen-cabinet-styles.html?door=Traditional")]),
+        ("All Cabinet Styles", "kitchen-cabinet-styles.html")]),
     ("Projects", [
         ("Project Gallery", "gallery.html"), ("Residential Projects", "gallery.html"),
         ("Commercial Projects", "index.html#commercial"), ("Featured Installations", "index.html#projects")]),
