@@ -18,7 +18,7 @@ NAV_GROUPS = [
         ("Travertine", "travertine-slabs.html"), ("Sinks &amp; Accessories", "sinks.html")]),
     ("Services", [
         ("Kitchen Countertops", "kitchen-countertops.html"), ("Waterfall Islands", "waterfall-islands.html"),
-        ("Bathroom Vanities", "bathroom-vanities.html"), ("Kitchen Backsplashes", "kitchen-backsplashes.html"),
+        ("Kitchen Cabinets", "kitchen-cabinet-styles.html"), ("Bathroom Vanities", "bathroom-vanities.html"), ("Kitchen Backsplashes", "kitchen-backsplashes.html"),
         ("Porcelain Shower Walls", "porcelain-shower-walls.html"), ("Fireplace Surrounds", "fireplace-surrounds.html"),
         ("Feature Walls &amp; Cladding", "feature-walls.html"), ("Tile Flooring", "tile-flooring.html"),
         ("Outdoor Kitchens", "outdoor-kitchens.html"), ("All Services", "our-services.html")]),

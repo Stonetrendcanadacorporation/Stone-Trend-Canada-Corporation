@@ -399,6 +399,7 @@ def build_services():
     cards = "\n".join([
         card("Residential Projects", "Natural and engineered stone fabrication for custom homes, renovations, and multi-unit residences.", [
             '<a href="kitchen-countertops.html">Kitchen countertops</a> and waterfall islands',
+            '<a href="kitchen-cabinet-styles.html">Kitchen cabinets</a> in 50 door styles and colours',
             '<a href="fireplace-surrounds.html">Fireplace surrounds</a> and <a href="feature-walls.html">accent walls</a>',
             '<a href="bathroom-vanities.html">Bathroom vanities</a> and <a href="porcelain-shower-walls.html">porcelain shower walls</a>',
             '<a href="tile-flooring.html">Flooring</a> and <a href="kitchen-backsplashes.html">backsplash</a> installations',
