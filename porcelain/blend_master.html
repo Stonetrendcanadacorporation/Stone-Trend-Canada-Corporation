@@ -7,6 +7,8 @@
   <title>Blend Master Porcelain Tile | Stone Trend Canada</title>
   <meta name="description" content="Blend Master is a concrete-look porcelain tile in dark slate grey, with subtle shifts in tone and faint lighter streaks." />
   <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="preload" href="../fonts/heading.woff" as="font" type="font/woff" crossorigin />
+  <link rel="stylesheet" href="../css/redesign.css" />
 </head>
 
 <body>
@@ -19,33 +21,69 @@
               d="M22 118 V68 L56 86 V118 Z M56 118 V58 L90 72 V118 Z M90 118 V46 L138 78 V118 Z M56 86 L106 62" />
           </g>
         </svg>
+        <span class="brand-text">STONE TREND<small>CANADA</small></span>
       </a>
 
       <button class="nav-toggle" aria-label="Toggle navigation">
         <span></span>
         <span></span>
       </button>
-      <nav class="main-nav">
+      <!-- st-nav --><nav class="main-nav">
         <ul>
           <li class="has-dropdown">
-            <button>About</button>
+            <button>Materials</button>
             <div class="dropdown">
-              <a href="../index.html#about">About Stone Trend</a>
-              <a href="../index.html#testimonials">Testimonials</a>
-              <a href="../areas-we-service.html">Areas We Service</a>
+              <a href="../materials.html">All Materials</a>
+              <a href="../quartz-slabs.html">Quartz</a>
+              <a href="../quartzite-slabs.html">Quartzite</a>
+              <a href="../marble-slabs.html">Marble</a>
+              <a href="../granite-slabs.html">Granite</a>
+              <a href="../porcelain-slabs.html">Porcelain Slabs</a>
+              <a href="../porcelain-slabs.html#tiles">Porcelain Tiles</a>
+              <a href="../sintered-stone-slabs.html">Sintered Stone</a>
+              <a href="../natural-stone-slabs.html">Natural Stone</a>
+              <a href="../onyx-gemstone-slabs.html">Onyx &amp; Gemstone</a>
+              <a href="../travertine-slabs.html">Travertine</a>
+              <a href="../sinks.html">Sinks &amp; Accessories</a>
             </div>
           </li>
           <li class="has-dropdown">
-            <button>Residential</button>
+            <button>Services</button>
             <div class="dropdown">
-              <a href="../index.html#services">Countertop Services</a>
               <a href="../kitchen-countertops.html">Kitchen Countertops</a>
+              <a href="../kitchen-countertops.html">Waterfall Islands</a>
               <a href="../bathroom-vanities.html">Bathroom Vanities</a>
               <a href="../kitchen-backsplashes.html">Kitchen Backsplashes</a>
               <a href="../porcelain-shower-walls.html">Porcelain Shower Walls</a>
-              <a href="../fireplace-surrounds.html">Fireplaces</a>
-              <a href="../feature-walls.html">Feature Walls</a>
+              <a href="../fireplace-surrounds.html">Fireplace Surrounds</a>
+              <a href="../feature-walls.html">Feature Walls &amp; Cladding</a>
               <a href="../tile-flooring.html">Tile Flooring</a>
+              <a href="../index.html#services">All Services</a>
+            </div>
+          </li>
+          <li class="has-dropdown">
+            <button>Cabinets</button>
+            <div class="dropdown">
+              <a href="../index.html#cabinetry">Cabinetry Overview</a>
+              <a href="../index.html#quote">Request a Consultation</a>
+            </div>
+          </li>
+          <li class="has-dropdown">
+            <button>Projects</button>
+            <div class="dropdown">
+              <a href="../gallery.html">Project Gallery</a>
+              <a href="../index.html#projects">Featured Installations</a>
+              <a href="../index.html#commercial">Commercial Projects</a>
+            </div>
+          </li>
+          <li class="has-dropdown">
+            <button>Company</button>
+            <div class="dropdown">
+              <a href="../index.html#about">About Stone Trend</a>
+              <a href="../index.html#process">Our Process</a>
+              <a href="../areas-we-service.html">Areas We Service</a>
+              <a href="../index.html#faq">Frequently Asked Questions</a>
+              <a href="../index.html#contact">Contact</a>
             </div>
           </li>
           <li class="has-dropdown">
@@ -53,42 +91,17 @@
             <div class="dropdown">
               <a href="../index.html#commercial">Commercial Division</a>
               <a href="../commercial-tenders.html">Commercial Tenders</a>
-              <a href="../index.html#bidding">Submit a Project</a>
-            </div>
-          </li>
-          <li class="has-dropdown">
-            <button>Materials</button>
-            <div class="dropdown">
-              <a href="../materials.html">All Materials</a>
-              <a href="../quartz-slabs.html">Quartz</a>
-              <a href="../sintered-stone-slabs.html">Sintered Stone</a>
-              <a href="../natural-stone-slabs.html">Natural Stone</a>
-              <a href="../onyx-gemstone-slabs.html">Onyx &amp; Gemstone</a>
-              <a href="../marble-slabs.html">Marble</a>
-              <a href="../granite-slabs.html">Granite</a>
-              <a href="../quartzite-slabs.html">Quartzite</a>
-              <a href="../porcelain-slabs.html">Porcelain</a>
-              <a href="../porcelain-slabs.html#tiles">Porcelain Tiles</a>
-              <a href="../travertine-slabs.html">Travertine</a>
-              <a href="../sinks.html">Sinks</a>
-            </div>
-          </li>
-          <li class="has-dropdown">
-            <button>Partners</button>
-            <div class="dropdown">
-              <a href="../trade-partners.html">Preferred Trade Partners</a>
+              <a href="../trade-partners.html">Trade Partners</a>
               <a href="../why-builders-work-with-us.html">Why Builders Work With Us</a>
               <a href="../partner-apply.html">Become a Partner</a>
             </div>
           </li>
-          <li><a href="../gallery.html">Gallery</a></li>
-          <li><a href="../index.html#contact">Contact</a></li>
         </ul>
       </nav>
 
       <div style="display:flex; align-items:center; gap:10px;">
         <a href="../pay-invoice.html" class="btn btn-outline btn-small">Pay Invoice</a>
-        <a href="../index.html#bidding" class="btn btn-cta btn-small">Start a Project</a>
+        <a href="../index.html#quote" class="btn btn-cta btn-small">Get a Quote</a>
       </div>
     </div>
   </header>

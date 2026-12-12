@@ -1,0 +1,209 @@
+/* =====================================================================
+   Stone Trend Canada: midnight black and champagne gold redesign
+   Loaded after css/styles.css on every page. It re-themes the existing
+   markup (header, sections, cards, catalogue, product pages, forms,
+   footer) without changing page content or URLs.
+   ===================================================================== */
+
+@font-face{font-family:"ST Serif";src:url("../fonts/heading.woff") format("woff");font-weight:500 700;font-style:normal;font-display:swap}
+@font-face{font-family:"ST Sans";src:url("../fonts/inter.woff") format("woff");font-weight:400 700;font-style:normal;font-display:swap}
+
+:root{
+  --k0:#080909;--k1:#101111;--k2:#151616;
+  --gold:#C9AD72;--gold2:#AD8D52;--gold3:#DFCCA2;
+  --ivory:#F5F2EB;--white:#FAF9F6;--stone:#D6CFC3;--mute:#B8B1A5;
+  --line:rgba(245,242,235,.14);--goldline:rgba(201,173,114,.45);
+  --serif:"ST Serif","Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --sans:"ST Sans",Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+
+  /* re-point the original variables so everything in styles.css follows */
+  --color-primary:var(--k0);
+  --color-secondary:var(--k1);
+  --color-bg-light:var(--ivory);
+  --color-cta:var(--gold);
+  --color-text-light:var(--ivory);
+  --color-text-muted:var(--mute);
+  --hh:68px;
+}
+
+html{scroll-padding-top:84px}
+body{font-family:var(--sans);background:var(--k0);color:var(--ivory);line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:var(--gold);color:var(--k0)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* ---------- Type ---------- */
+h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.005em;color:inherit}
+h1{font-size:clamp(2.7rem,1.5rem + 4.4vw,5rem);line-height:1.02}
+h2{font-size:clamp(2.1rem,1.4rem + 2.4vw,3.4rem);line-height:1.06}
+h3{font-size:clamp(1.4rem,1.2rem + .7vw,1.75rem);line-height:1.15}
+p{color:inherit}
+.section-light p,.section-light li{color:#3E3A34}
+.section-light h1,.section-light h2,.section-light h3{color:#101111}
+.section-dark p,.section-dark li{color:#DCD6CC}
+.eyebrow{display:flex;align-items:center;gap:12px;font-family:var(--sans);font-size:.78rem;font-weight:600;letter-spacing:.2em;color:var(--gold)}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor;flex:none}
+.section-light .eyebrow{color:#7A6232}
+.section-light a:not(.btn){text-decoration-color:rgba(122,98,50,.45)}
+.section-light .prose a:not(.btn),.section-light p a:not(.btn),.section-light li a:not(.btn):not(.related-product){text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.section-light .prose a:not(.btn):hover,.section-light p a:not(.btn):hover,.section-light li a:not(.btn):not(.related-product):hover{color:#7A6232}
+.section-dark .prose a:not(.btn),.section-dark p a:not(.btn),.section-dark li a:not(.btn){text-decoration:underline;text-decoration-color:var(--goldline);text-underline-offset:3px}
+.section-dark p a:not(.btn):hover,.section-dark li a:not(.btn):hover{color:var(--gold3)}
+.service-page h2,.service-guide h2,.prose h2{font-size:clamp(1.9rem,1.3rem + 1.6vw,2.6rem);margin-top:2.2rem}
+.service-page h3,.service-guide h3{font-size:1.5rem}
+.small{color:inherit;opacity:.85}
+
+/* ---------- Header ---------- */
+.site-header{background:rgba(8,9,9,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.header-inner{max-width:1440px;width:100%;padding-inline:clamp(16px,4vw,40px);gap:20px}
+.site-header .container{width:100%;overflow:visible}
+.brand{gap:12px;flex:none}
+.logo-svg--nav{width:44px;height:44px}
+.logo-svg--nav .logo-path{stroke:var(--gold);stroke-width:3;stroke-linejoin:miter}
+.brand-text{display:block;font:700 21px/1 var(--serif);letter-spacing:.1em;color:var(--ivory)}
+.brand-text small{display:block;font:500 9.5px/1 var(--sans);letter-spacing:.32em;color:var(--gold);margin-top:5px}
+.main-nav{margin-left:auto}
+.main-nav ul{gap:2px}
+.main-nav a,.main-nav button{font-family:var(--sans);font-size:15px;letter-spacing:0;text-transform:none;color:var(--ivory);padding:12px 12px;min-height:44px;display:inline-flex;align-items:center;gap:6px;border-radius:999px}
+.main-nav a::after{display:none}
+.main-nav button::after{content:"";position:static;width:6px;height:6px;border-right:1.5px solid var(--gold);border-bottom:1.5px solid var(--gold);background:none;transform:rotate(45deg) translateY(-2px);transition:transform .2s;opacity:1}
+.main-nav button:hover::after{width:6px}
+.main-nav a:hover,.main-nav button:hover{color:var(--gold3)}
+.dropdown{background:var(--k1);border:1px solid var(--line);border-top:1px solid var(--goldline);border-radius:14px;padding:8px;min-width:250px;box-shadow:0 24px 50px rgba(0,0,0,.5)}
+.dropdown a{font-family:var(--sans);font-size:14.5px;letter-spacing:0;text-transform:none;color:var(--stone);padding:9px 12px;border-radius:8px;min-height:0;display:block}
+.dropdown a:hover{color:var(--ivory);background:rgba(201,173,114,.08)}
+.header-inner>div:last-child{gap:10px!important}
+.header-inner .btn-small{font-family:var(--sans);font-size:15px;font-weight:600;letter-spacing:0;text-transform:none;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--gold);color:var(--ivory);background:transparent;box-shadow:none}
+.header-inner .btn-small:hover{background:var(--gold);color:var(--k0);transform:none;box-shadow:none}
+.header-inner .btn-outline.btn-small{border-color:var(--line);color:var(--stone)}
+.header-inner .btn-outline.btn-small:hover{background:rgba(245,242,235,.08);color:var(--ivory);border-color:var(--goldline)}
+.nav-toggle span{background:var(--ivory);height:1.8px}
+@media(max-width:1280px){.header-inner .btn-outline.btn-small{display:none}.header-inner .btn-cta.btn-small{display:inline-flex}}
+@media(max-width:1200px){.header-inner .btn-small{display:inline-flex}.header-inner .btn-outline.btn-small{display:none}}
+@media(max-width:960px){
+  .main-nav{inset:var(--hh) 0 auto;background:var(--k1);border-top:1px solid var(--goldline)}
+  .main-nav ul{padding:8px clamp(16px,4vw,40px) 20px;gap:0;width:100%}
+  .main-nav>ul>li{width:100%;border-bottom:1px solid var(--line)}
+  .main-nav a,.main-nav button{width:100%;justify-content:space-between;font-size:18px;border-radius:0;padding:16px 4px}
+  .dropdown a{font-size:16px;padding:9px 8px 9px 14px;width:auto;display:flex;border-radius:8px}
+  .header-inner .btn-small{margin-left:auto;padding:0 16px}
+}
+@media(max-width:420px){.brand-text small{display:none}.brand-text{font-size:17px}.header-inner .btn-small{padding:0 14px;font-size:14px}}
+.header-inner .btn-small{white-space:nowrap}
+@media(max-width:640px){.slab-specs th{display:block;padding:12px 0 2px;border-bottom:0}.slab-specs td{display:block;padding:0 0 12px}}
+
+/* ---------- Sections ---------- */
+.section{padding-block:clamp(56px,8vw,112px)}
+.section-light{background:var(--ivory);color:#101111}
+.section-dark{background:var(--k1);color:var(--ivory)}
+.section-header{max-width:62ch}
+.section-header h2,.catalogue-title{max-width:20ch}
+main{overflow:visible}
+
+/* ---------- Buttons ---------- */
+.btn{font-family:var(--sans);font-size:.9rem;font-weight:600;letter-spacing:.02em;text-transform:none;min-height:48px;padding:0 26px;border-radius:999px}
+.btn-cta,.section-light .btn-cta{background:var(--gold);color:var(--k0);border:1px solid var(--gold);box-shadow:none}
+.btn-cta:hover,.section-light .btn-cta:hover{background:var(--gold3);border-color:var(--gold3);box-shadow:0 10px 30px rgba(201,173,114,.18);transform:translateY(-1px)}
+.btn-outline{background:transparent;color:var(--ivory);border:1px solid var(--goldline)}
+.btn-outline:hover{background:var(--gold);color:var(--k0);border-color:var(--gold)}
+.section-light .btn-outline{color:#101111;border:1px solid rgba(16,17,17,.35)}
+.section-light .btn-outline:hover{background:#101111;color:var(--ivory);border-color:#101111}
+.btn-small{min-height:44px;font-size:.9rem}
+
+/* ---------- Cards, lists and grids (service pages, partners, areas, materials) ---------- */
+.info-card,.material-card,.partner-card,.service-card,.areas-card,.card,[class$="-card"]:not(.gallery-item):not(.slab-card){border-radius:20px}
+.section-light .info-card,.section-light .material-card,.section-light .partner-card{background:var(--white);border:1px solid rgba(16,17,17,.1);box-shadow:none;color:#101111}
+.section-light .info-card h3,.section-light .material-card h3{font-size:1.55rem}
+.section-light .info-card:hover,.section-light .material-card:hover{border-color:var(--gold2)}
+.section-dark .info-card,.section-dark .material-card,.section-dark .partner-card{background:var(--k2);border:1px solid var(--line);box-shadow:none}
+.section-dark .info-card:hover,.section-dark .partner-card:hover{border-color:var(--goldline)}
+.material-media{border-radius:14px}
+.section-light .material-compare{background:rgba(16,17,17,.03);border-color:rgba(16,17,17,.1)}
+.faq-item,.service-guide .faq-item{border-color:rgba(16,17,17,.12)}
+.faq-item dt,.faq-item summary{font-family:var(--serif);font-size:1.35rem;font-weight:600}
+.service-steps li::marker{color:#7A6232;font-weight:600}
+.service-figure img,.gallery-item img{border-radius:18px;box-shadow:none}
+.service-figure img{border:1px solid rgba(16,17,17,.1)}
+
+/* ---------- Gallery and catalogue cards ---------- */
+.gallery-item,.gallery-item.quartz-slab-card,.gallery-item.marble-slab-card,.gallery-item.porcelain-slab-card,.gallery-item.granite-slab-card,.gallery-item.quartzite-slab-card,.gallery-item.travertine-slab-card,.gallery-item.sintered-stone-slab-card,.gallery-item.natural-stone-slab-card,.gallery-item.onyx-gemstone-slab-card,.gallery-item.sink-slab-card,[data-section-type="catalogue"] .gallery-item{border-radius:20px;background:var(--white);border:1px solid rgba(16,17,17,.1);box-shadow:none;overflow:hidden;transition:border-color .25s}
+.gallery-item:hover,.gallery-item.quartz-slab-card:hover,.gallery-item.marble-slab-card:hover,.gallery-item.porcelain-slab-card:hover,.gallery-item.granite-slab-card:hover,.gallery-item.quartzite-slab-card:hover,.gallery-item.travertine-slab-card:hover,.gallery-item.sintered-stone-slab-card:hover,.gallery-item.natural-stone-slab-card:hover,.gallery-item.onyx-gemstone-slab-card:hover,.gallery-item.sink-slab-card:hover,[data-section-type="catalogue"] .gallery-item:hover{border-color:var(--gold2);box-shadow:none}
+.gallery-info h3,.gallery-info h2{font-size:1.45rem}
+.gallery-info p{color:#3E3A34}
+[class$="-view-details"]{color:#7A6232!important;font-weight:600}
+[class$="-view-details"]:hover{color:#101111!important}
+[class$="-slab-title-link"]:hover{color:#7A6232!important}
+
+/* catalogue filters */
+.marble-filters select,.marble-filter-select,select,input,textarea{font-family:var(--sans)}
+.marble-filter-label,.marble-color-label{font-size:.72rem;letter-spacing:.16em;font-weight:600;color:#57524A}
+.marble-filter-select{border-radius:999px;border:1px solid rgba(16,17,17,.25);background:var(--white);min-height:44px;padding-inline:16px}
+.marble-filter-toggle{border-radius:999px;border:1px solid rgba(16,17,17,.25);background:var(--white);min-height:44px;font-weight:600}
+.marble-filter-toggle:hover{border-color:var(--gold2)}
+
+/* ---------- Product (slab) pages ---------- */
+.slab-breadcrumb{font-size:.9rem;color:#57524A}
+.slab-breadcrumb a{color:#7A6232;font-weight:600}
+.slab-detail{gap:clamp(24px,4vw,64px)}
+.slab-detail-image{border-radius:22px;box-shadow:none;border:1px solid rgba(16,17,17,.1)}
+.slab-detail-title{font-size:clamp(2.2rem,1.4rem + 2.6vw,3.6rem);line-height:1.04}
+.slab-detail-desc{font-size:1.05rem;color:#3E3A34;max-width:56ch}
+.slab-specs{width:100%;border-collapse:collapse;margin:1.5rem 0}
+.slab-specs th{font-family:var(--sans);font-size:.74rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#57524A;text-align:left;padding:14px 16px 14px 0;border-bottom:1px solid rgba(16,17,17,.12)}
+.slab-specs td{padding:14px 0;border-bottom:1px solid rgba(16,17,17,.12);color:#101111}
+.slab-specs-heading{font-family:var(--serif);font-size:1.6rem;margin:1.6rem 0 .4rem}
+.slab-detail-actions .btn-cta{min-height:52px;padding-inline:32px}
+.slab-detail-note{color:#57524A}
+.slab-carousel-viewport{background:var(--white);border:1px solid rgba(16,17,17,.1);border-radius:22px;box-shadow:none}
+.slab-carousel-btn{border:1px solid rgba(16,17,17,.2);background:var(--white);color:#101111}
+.slab-carousel-btn:hover{background:var(--gold);border-color:var(--gold)}
+.related-product img{border-radius:18px;box-shadow:none;border:1px solid rgba(16,17,17,.1)}
+.related-product span{font-family:var(--serif);font-size:1.35rem;font-weight:600}
+.related-products-title,.keep-exploring-title{font-size:clamp(1.9rem,1.3rem + 1.6vw,2.6rem)}
+.related-products-head a{color:#7A6232;font-weight:600;text-decoration-color:rgba(122,98,50,.4)}
+.keep-exploring{border-top-color:rgba(16,17,17,.14)}
+.keep-exploring-heading{font-family:var(--sans);color:#7A6232;font-size:.74rem;letter-spacing:.2em}
+.keep-exploring a{text-decoration-color:rgba(122,98,50,.45)}
+
+/* ---------- Forms (quote, contact, partner, pay invoice) ---------- */
+input,select,textarea{font-family:var(--sans)}
+.section-dark input,.section-dark select,.section-dark textarea,.quote-form input,.quote-form select,.quote-form textarea,.contact-form input,.contact-form select,.contact-form textarea{background:var(--k2);border:1px solid var(--line);color:var(--ivory);border-radius:14px;min-height:48px}
+.section-dark input:focus,.section-dark select:focus,.section-dark textarea:focus{border-color:var(--gold);outline:none;box-shadow:0 0 0 3px rgba(201,173,114,.18)}
+.section-light input,.section-light select,.section-light textarea{border-radius:14px;border:1px solid rgba(16,17,17,.25);background:var(--white);color:#101111}
+label{font-weight:500}
+.hp-field,.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.form-message{border-radius:14px}
+
+/* ---------- Footer (original directory kept, restyled) ---------- */
+.site-footer{background:var(--k0);color:var(--mute);border-top:1px solid var(--goldline);padding-block:0 clamp(1.25rem,1rem + 1vw,1.75rem);font-size:.95rem}
+.footer-directory{padding-block:clamp(2.5rem,5vw,4rem) 2.25rem;border-bottom:1px solid var(--line);gap:2rem}
+.footer-heading{font-family:var(--sans);font-size:.78rem;font-weight:600;letter-spacing:.2em;color:var(--gold);margin-bottom:1.1rem}
+.footer-list{gap:.2rem}
+.footer-list a,.footer-address a{color:var(--stone);display:inline-block;padding:5px 0}
+.footer-list a:hover,.footer-address a:hover{color:var(--gold3)}
+.footer-area-link{color:var(--gold3);text-decoration:none;border-bottom:1px solid var(--goldline);padding-bottom:1px}
+.footer-address{color:var(--stone)}
+.footer-brand{font-family:var(--serif);font-size:1.15rem;font-weight:700;letter-spacing:.14em;color:var(--ivory);text-transform:uppercase}
+.footer-legal{color:var(--mute)}
+.footer-links a{color:var(--stone);text-decoration-color:var(--goldline)}
+.footer-links a:hover{color:var(--gold3)}
+
+
+/* pages that use the light header variant (e.g. pay invoice): keep the same dark header */
+.site-header--light{background:rgba(8,9,9,.94);border-bottom:1px solid var(--line)}
+.site-header--light .main-nav>ul>li>a,.site-header--light .main-nav>ul>li>button{color:var(--ivory)}
+.site-header--light .main-nav>ul>li>a:hover,.site-header--light .main-nav>ul>li>button:hover{color:var(--gold3)}
+.site-header--light .main-nav a::after{display:none}
+.site-header--light .main-nav button::after{background:none}
+.site-header--light .dropdown a{color:var(--stone)}
+.site-header--light .nav-toggle span{background:var(--ivory)}
+.site-header--light .btn-outline{color:var(--stone);border-color:var(--line)}
+.site-header--light .btn-outline:hover{background:rgba(245,242,235,.08);color:var(--ivory)}
+@media(max-width:960px){.site-header--light .main-nav>ul>li>a,.site-header--light .main-nav>ul>li>button,.site-header--light .main-nav .dropdown a{color:var(--ivory)}.site-header--light .main-nav .dropdown a{color:var(--stone)}}
+
+/* materials overview cards */
+.material-cta{font-family:var(--sans);font-size:.9rem;font-weight:600;letter-spacing:.02em;text-transform:none;border-radius:999px;border:1px solid rgba(16,17,17,.3);color:#101111;background:transparent}
+.material-cta:hover{background:#101111;color:var(--ivory);border-color:#101111}
+@media(min-width:1025px){.materials-grid>.material-card:last-child:nth-child(3n+1){grid-column:2}}
+
+/* ---------- Motion and print ---------- */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

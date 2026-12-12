@@ -72,6 +72,8 @@ function buildQuoteEmail(fields) {
     `Email: ${dash(fields.email)}`,
     `City or postal code: ${dash(fields.location)}`,
     `Project type: ${dash(fields['project-type'])}`,
+    oneLine(fields.material) ? `Preferred material: ${oneLine(fields.material)}` : null,
+    oneLine(fields.product) ? `Selected product: ${oneLine(fields.product)}` : null,
     oneLine(fields['project-type-other']) ? `Other project: ${oneLine(fields['project-type-other'])}` : null,
     `Budget: ${dash(budget)}`,
     `Timeline: ${dash(fields.timeline)}`,
