@@ -149,33 +149,104 @@
     return S;
   }
 
-  /* Returns a Promise of a JPEG data URL: the kitchen with this slab. */
-  function renderKitchen(photoSrc, opts) {
+  /*
+   * A live kitchen with this slab. Drag to orbit, buttons or +/- keys to zoom, arrow keys to turn.
+   * It draws only while it is on screen and moving, so it costs nothing when idle.
+   */
+  function createKitchen(photoSrc, opts) {
     opts = opts || {};
-    var size = opts.size || 1000;
     return Promise.all([loadThree(), loadImage(photoSrc)]).then(function (r) {
-      var T = r[0], img = r[1];
-      var tex = cropTexture(img, opts);
+      var T = r[0], tex = cropTexture(r[1], opts);
       var canvas = document.createElement("canvas");
-      var R = new T.WebGLRenderer({ canvas: canvas, antialias: true, preserveDrawingBuffer: true });
-      try {
-        R.setPixelRatio(1); R.setSize(size, size, false);
-        R.outputEncoding = T.sRGBEncoding; R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.0;
-        R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap;
-        var S = buildScene(T, R, tex);
-        var cam = new T.PerspectiveCamera(opts.fov || 48, 1, 0.05, 80);
-        var p = opts.cam || [1.4, 2.0, -3.0], l = opts.look || [-0.1, 0.85, -8.8];
-        cam.position.set(p[0], p[1], p[2]); cam.lookAt(l[0], l[1], l[2]);
-        R.render(S, cam); R.render(S, cam);
-        return canvas.toDataURL("image/jpeg", 0.9);
-      } finally {
-        R.dispose();
-        try { R.forceContextLoss(); } catch (e) {}
+      var R = new T.WebGLRenderer({ canvas: canvas, antialias: true });
+      R.outputEncoding = T.sRGBEncoding; R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.0;
+      R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap;
+      var S = buildScene(T, R, tex);
+      var cam = new T.PerspectiveCamera(48, 1, 0.05, 80);
+      var TGT = new T.Vector3(0, 0.9, -8.3);
+      var HOME = { az: 0.26, el: 0.2, r: 5.6 };
+      var v = { az: HOME.az, el: HOME.el, r: HOME.r };
+      var api = { canvas: canvas, poster: "", lost: false, onuse: null, onlost: null };
+      var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var active = false, loopOn = false, dragging = false, swaying = !reduce, swayStart = 0, swayAz = 0, vAz = 0, vEl = 0, last = null, used = false, dirty = true;
+      var W = 600, H = 600;
+
+      function clamp(x, lo, hi) { return Math.max(lo, Math.min(hi, x)); }
+      function place() {
+        v.az = clamp(v.az, -1.15, 1.15); v.el = clamp(v.el, 0.05, 0.75); v.r = clamp(v.r, 3.2, 7.2);
+        var az = v.az + swayAz, ce = Math.cos(v.el);
+        cam.position.set(
+          clamp(TGT.x + v.r * Math.sin(az) * ce, -5.6, 5.6),
+          clamp(TGT.y + v.r * Math.sin(v.el), 0.7, 3.3),
+          clamp(TGT.z + v.r * Math.cos(az) * ce, -11.2, 0.8));
+        cam.lookAt(TGT);
       }
+      function draw() { place(); R.render(S, cam); dirty = false; }
+      function setSize(w, h) {
+        W = Math.max(2, Math.round(w)); H = Math.max(2, Math.round(h));
+        R.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+        R.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); dirty = true;
+        if (active) wake();
+      }
+      function use() { if (!used) { used = true; swaying = false; if (api.onuse) api.onuse(); } swaying = false; }
+      function tick(now) {
+        loopOn = false;
+        if (!active) return;
+        var more = false;
+        if (swaying) {
+          if (!swayStart) swayStart = now;
+          var t = (now - swayStart) / 1000;
+          if (t > 9) { swaying = false; swayAz = 0; }
+          else { swayAz = 0.15 * Math.sin(t * 0.95) * Math.min(1, t / 1.2) * Math.min(1, (9 - t) / 1.5); more = true; }
+        } else if (swayAz) { swayAz = 0; }
+        if (!dragging && (Math.abs(vAz) > 0.0004 || Math.abs(vEl) > 0.0004)) { v.az += vAz; v.el += vEl; vAz *= 0.92; vEl *= 0.92; more = true; }
+        draw();
+        if (more || dragging) wake();
+      }
+      function wake() { if (!loopOn && active) { loopOn = true; requestAnimationFrame(tick); } }
+
+      canvas.addEventListener("pointerdown", function (e) {
+        dragging = true; last = { x: e.clientX, y: e.clientY }; vAz = vEl = 0; use();
+        try { canvas.setPointerCapture(e.pointerId); } catch (x) {}
+        canvas.style.cursor = "grabbing"; wake();
+      });
+      canvas.addEventListener("pointermove", function (e) {
+        if (!dragging) return;
+        var dx = e.clientX - last.x, dy = e.clientY - last.y; last = { x: e.clientX, y: e.clientY };
+        var daz = -dx * 0.0065, del = e.pointerType === "touch" ? 0 : dy * 0.0045;
+        v.az += daz; v.el += del; vAz = daz; vEl = del; dirty = true; wake();
+      });
+      var end = function () { dragging = false; canvas.style.cursor = ""; wake(); };
+      canvas.addEventListener("pointerup", end); canvas.addEventListener("pointercancel", end);
+      canvas.addEventListener("keydown", function (e) {
+        var k = e.key, hit = true;
+        if (k === "ArrowLeft") v.az -= 0.09; else if (k === "ArrowRight") v.az += 0.09;
+        else if (k === "ArrowUp") v.el += 0.05; else if (k === "ArrowDown") v.el -= 0.05;
+        else if (k === "+" || k === "=") v.r *= 0.9; else if (k === "-" || k === "_") v.r *= 1.1;
+        else if (k === "0" || k === "Home") { v.az = HOME.az; v.el = HOME.el; v.r = HOME.r; }
+        else hit = false;
+        if (hit) { e.preventDefault(); use(); dirty = true; wake(); }
+      });
+      canvas.addEventListener("webglcontextlost", function (e) { e.preventDefault(); api.lost = true; if (api.onlost) api.onlost(); });
+
+      api.setSize = setSize;
+      api.setActive = function (on) { active = !!on; if (active) { dirty = true; wake(); } };
+      api.zoom = function (f) { v.r *= f; use(); dirty = true; wake(); };
+      api.reset = function () { v.az = HOME.az; v.el = HOME.el; v.r = HOME.r; vAz = vEl = 0; use(); dirty = true; wake(); };
+
+      setSize(600, 600);
+      draw();
+      api.poster = canvas.toDataURL("image/jpeg", 0.9);   /* still copy, used only if the GPU context is ever lost */
+      return api;
     });
   }
 
-  window.STKitchen = { render: renderKitchen, webgl: webglOK };
+  /* Still JPEG of the home view (used by tests and as a fallback). */
+  function renderKitchen(photoSrc, opts) {
+    return createKitchen(photoSrc, opts).then(function (k) { var u = k.poster; k.setActive(false); try { k.canvas.getContext("webgl2") || 0; } catch (e) {} return u; });
+  }
+
+  window.STKitchen = { render: renderKitchen, create: createKitchen, webgl: webglOK };
 
   /* ------------------------------------------------------------------ */
   /* Carousel on the product page                                       */
@@ -197,14 +268,17 @@
     var prev = root.querySelector(".slab-carousel-btn--prev");
     var next = root.querySelector(".slab-carousel-btn--next");
     var controls = root.querySelector(".slab-carousel-controls");
-    var title = (document.querySelector(".slab-detail-title") || {}).textContent || "this slab";
+    var title = ((document.querySelector(".slab-detail-title") || {}).textContent || "this slab").trim();
+    var short = title.replace(/\s+(engineered\s+)?(quartz|granite|marble|quartzite|porcelain|sintered stone|natural stone|travertine|onyx|gemstone)?\s*slab$/i, "");
     var pair = /bookmatch|pair of/i.test(slides[0].alt || "");
+    var coarse = window.matchMedia && matchMedia("(pointer: coarse)").matches;
 
-    var index = 0, state = "idle", kitchenURL = "";
+    var index = 0, state = "idle", kitchen = null, inView = true;
+
     var note = document.createElement("p");
     note.className = "kitchen-note";
     note.hidden = true;
-    note.textContent = "Digital 3D visualization of " + title.replace(/\s+(engineered\s+)?(quartz|granite|marble|quartzite|porcelain|sintered stone|natural stone|travertine|onyx|gemstone)?\s*slab$/i, "") + " on a sample kitchen. Colour and veining vary from slab to slab.";
+    note.textContent = "Digital 3D visualization of " + short + " on a sample kitchen. " + (coarse ? "Swipe sideways" : "Drag") + " to look around. Colour and veining vary from slab to slab.";
     viewport.insertAdjacentElement("afterend", note);
 
     var wait = document.createElement("div");
@@ -213,35 +287,85 @@
     wait.innerHTML = '<span class="kitchen-spinner" aria-hidden="true"></span><span>Preparing your kitchen preview…</span>';
     viewport.appendChild(wait);
 
+    var ui = document.createElement("div");
+    ui.className = "kitchen-ui";
+    ui.hidden = true;
+    ui.innerHTML = '<button type="button" class="kitchen-btn" data-k="in" aria-label="Zoom in">+</button>' +
+                   '<button type="button" class="kitchen-btn" data-k="out" aria-label="Zoom out">&minus;</button>' +
+                   '<button type="button" class="kitchen-btn kitchen-btn--text" data-k="reset" aria-label="Reset view">Reset</button>';
+    viewport.appendChild(ui);
+    ui.addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b || !kitchen) return;
+      var k = b.getAttribute("data-k");
+      if (k === "in") kitchen.zoom(0.85); else if (k === "out") kitchen.zoom(1.18); else kitchen.reset();
+    });
+
+    var hint = document.createElement("div");
+    hint.className = "kitchen-hint";
+    hint.hidden = true;
+    hint.textContent = coarse ? "Swipe sideways to look around" : "Drag to look around";
+    viewport.appendChild(hint);
+
     function total() { return slides.length + (state === "failed" ? 0 : 1); }
+    function onKitchen() { return index === slides.length; }
+    function live() { return !!kitchen && !kitchen.lost; }
+
+    function sync() {
+      var isK = onKitchen();
+      viewport.classList.toggle("is-kitchen", isK && state === "done");
+      viewport.classList.toggle("is-poster", !!kitchen && kitchen.lost);
+      note.hidden = !(isK && state === "done");
+      ui.hidden = !(isK && live());
+      hint.hidden = !(isK && live() && !kitchen.used);
+      if (kitchen) kitchen.setActive(isK && live() && inView && !document.hidden);
+      wait.hidden = !(isK && state === "busy");
+    }
+
     function show(i) {
       var n = total();
       index = (i + n) % n;
-      var isK = index === slides.length;
-      viewport.classList.toggle("is-kitchen", isK);
-      note.hidden = !isK;
-      if (isK) {
-        if (state === "done") { image.src = kitchenURL; image.alt = "3D kitchen preview with " + title + " on the island, backsplash and counters"; wait.hidden = true; }
-        else { start(true); wait.hidden = false; }
+      if (onKitchen()) {
+        if (state === "idle") start();
+        if (state === "done") {
+          image.src = kitchen.poster; image.alt = "3D kitchen preview with " + title + " on the island, backsplash and counters";
+          if (kitchen.canvas.parentNode !== viewport) mount();
+          kitchen.setSize(viewport.clientWidth, viewport.clientHeight);
+        }
       } else {
-        wait.hidden = true; image.src = slides[index].src; image.alt = slides[index].alt || "";
+        image.src = slides[index].src; image.alt = slides[index].alt || "";
       }
       count.textContent = (index + 1) + " / " + n;
+      sync();
+    }
+
+    function mount() {
+      var c = kitchen.canvas;
+      c.className = "kitchen-canvas";
+      c.tabIndex = 0;
+      c.setAttribute("role", "img");
+      c.setAttribute("aria-label", "Interactive 3D kitchen with " + title + ". Drag, or use the arrow keys, to look around. Plus and minus zoom.");
+      viewport.insertBefore(c, wait);
+      kitchen.onuse = function () { kitchen.used = true; hint.hidden = true; };
+      kitchen.onlost = function () { sync(); };
+      if (window.ResizeObserver) new ResizeObserver(function () { if (kitchen) kitchen.setSize(viewport.clientWidth, viewport.clientHeight); }).observe(viewport);
     }
 
     function fail() {
       state = "failed";
-      if (index === slides.length) show(0);
-      if (slides.length < 2) controls.style.display = "none"; else count.textContent = (index + 1) + " / " + slides.length;
-      note.hidden = true; wait.hidden = true;
+      if (onKitchen()) index = 0;
+      if (slides.length < 2) controls.style.display = "none";
+      image.src = slides[0].src; image.alt = slides[0].alt || "";
+      count.textContent = (index + 1) + " / " + total();
+      sync();
     }
 
-    function start(userAsked) {
+    function start() {
       if (state !== "idle") return;
       state = "busy";
-      renderKitchen(slides[0].src, { pair: pair }).then(function (url) {
-        kitchenURL = url; state = "done";
-        if (index === slides.length) show(index);
+      createKitchen(slides[0].src, { pair: pair }).then(function (k) {
+        kitchen = k; kitchen.used = false; state = "done";
+        mount();
+        if (onKitchen()) show(index); else sync();
       }).catch(function () { fail(); });
     }
 
@@ -253,21 +377,21 @@
     controls.classList.add("is-on");
     prev.addEventListener("click", function () { show(index - 1); });
     next.addEventListener("click", function () { show(index + 1); });
-    root.addEventListener("keydown", function (e) {
-      if (e.key === "ArrowLeft") { show(index - 1); e.preventDefault(); }
-      if (e.key === "ArrowRight") { show(index + 1); e.preventDefault(); }
-    });
+    document.addEventListener("visibilitychange", sync);
 
-    /* Start rendering in the background when the picture is on screen and the browser is idle (not on slow or data-saving connections). */
+    /* Build the scene in the background once the picture is on screen and the browser is idle (not on slow or data-saving connections). */
     var c = navigator.connection || {};
     var lean = c.saveData || /(^|-)2g$/.test(c.effectiveType || "") || (navigator.deviceMemory && navigator.deviceMemory <= 2);
-    if (state === "idle" && !lean && "IntersectionObserver" in window) {
-      var io = new IntersectionObserver(function (en) {
-        if (!en.some(function (x) { return x.isIntersecting; })) return;
-        io.disconnect();
-        (window.requestIdleCallback || function (f) { setTimeout(f, 1200); })(function () { start(false); }, { timeout: 3000 });
-      }, { rootMargin: "200px" });
-      io.observe(host);
+    if ("IntersectionObserver" in window) {
+      var seen = false;
+      new IntersectionObserver(function (en) {
+        inView = en.some(function (x) { return x.isIntersecting; });
+        if (inView && !seen && state === "idle" && !lean) {
+          seen = true;
+          (window.requestIdleCallback || function (f) { setTimeout(f, 1200); })(start, { timeout: 3000 });
+        }
+        sync();
+      }, { rootMargin: "200px" }).observe(host);
     }
   }
 
