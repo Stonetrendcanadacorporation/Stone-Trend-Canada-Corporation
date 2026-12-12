@@ -182,6 +182,13 @@ def build_block(rel, h):
         h1 = strip_tags(re.search(r"<h1[^>]*>(.*?)</h1>", h, re.S).group(1))
         lines.append(jsonld({"@context": "https://schema.org", "@type": "Service", "name": h1, "serviceType": SERVICE_PAGES[rel],
                              "description": desc, "url": url, "provider": PROVIDER, "areaServed": AREA}))
+    if rel == "kitchen-cabinet-styles.html":
+        items = []
+        for m in re.finditer(r'<a class="cab-card" href="([^"]+)"><img[^>]*\balt="([^"]*)"', h):
+            items.append({"@type": "ListItem", "position": len(items) + 1, "url": page_url(m.group(1)), "name": html.unescape(m.group(2)).replace(", digital render", "")})
+        h1 = strip_tags(re.search(r"<h1[^>]*>(.*?)</h1>", h, re.S).group(1))
+        lines.append(jsonld({"@context": "https://schema.org", "@type": "CollectionPage", "name": h1, "url": url, "description": desc,
+                             "mainEntity": {"@type": "ItemList", "numberOfItems": len(items), "itemListElement": items}}))
     if is_article:
         h1 = strip_tags(re.search(r"<h1[^>]*>(.*?)</h1>", h, re.S).group(1))
         lines.append(jsonld({"@context": "https://schema.org", "@type": "Article", "headline": h1, "description": desc,

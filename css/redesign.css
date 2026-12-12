@@ -465,3 +465,45 @@ html[data-theme="light"] .section-dark .form-label-note{color:#57524A}
 html[data-theme="light"] .tenders-contact-block{background:#F5F2EB;border-color:rgba(16,17,17,.1)}
 html[data-theme="light"] .contact-form{background:#FFFFFF;color:#101111;border-color:rgba(16,17,17,.1)}
 html[data-theme="light"] .section-dark .service-card,html[data-theme="light"] .section-dark .stat-card,html[data-theme="light"] .section-dark .testimonial-card{background:#F5F2EB;border-color:rgba(16,17,17,.1);color:#101111}
+
+/* ===== CABINET CATALOGUE (kitchen-cabinet-styles.html and cabinets/*.html) ===== */
+.cab-filters{margin:1.4rem 0 .6rem}
+.cab-filter-group{display:flex;flex-wrap:wrap;gap:.45rem;margin:.35rem 0 .9rem;align-items:center}
+.cab-filter-label{flex:0 0 100%;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:#6A6459;margin:0 0 .1rem}
+.cab-chip{appearance:none;border:1px solid rgba(16,17,17,.28);background:transparent;color:#101111;padding:.48rem .95rem;border-radius:999px;font:inherit;font-size:.88rem;line-height:1.1;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.cab-chip:hover{border-color:#7A6232}
+.cab-chip[aria-pressed="true"]{background:#101111;color:#F5F2EB;border-color:#101111}
+.cab-count{font-size:.9rem;color:#57524A;margin:.2rem 0 1rem}
+.cab-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cab-grid>li[hidden]{display:none!important}
+@media (min-width:760px){.cab-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+@media (min-width:1100px){.cab-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}}
+.cab-card{display:flex;flex-direction:column;height:100%;background:#FFFFFF;border:1px solid rgba(16,17,17,.1);border-radius:16px;overflow:hidden;color:#101111;text-decoration:none;transition:border-color .2s,transform .2s}
+.cab-card:hover,.cab-card:focus-visible{border-color:#AD8D52;transform:translateY(-2px)}
+.cab-card img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;background:#E9E5DC}
+.cab-meta{padding:.7rem .8rem .95rem;display:flex;flex-direction:column;gap:.15rem}
+.cab-kicker{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:#7A6232;line-height:1.35}
+.cab-card h3{font-size:1.18rem;line-height:1.2;margin:.1rem 0 0;color:#101111}
+.cab-colour{font-size:.88rem;color:#57524A;line-height:1.35}
+.cab-view{margin-top:.45rem;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:#7A6232;font-weight:600}
+.cab-empty{padding:1.4rem;border:1px dashed rgba(16,17,17,.25);border-radius:14px;color:#57524A}
+.cab-grid--six{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:760px){.cab-grid--six{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1100px){.cab-grid--six{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.cab-grid--six .cab-card h3{font-size:1.02rem}
+.cab-hero{display:grid;grid-template-columns:minmax(0,1fr);gap:1.6rem;margin:1.2rem 0 0}
+@media (min-width:860px){.cab-hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2.4rem;align-items:start}}
+.cab-figure{margin:0}
+.cab-figure img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:20px;border:1px solid rgba(16,17,17,.1);background:#E9E5DC}
+.cab-figure figcaption{font-size:.84rem;color:#57524A;margin-top:.55rem}
+.cab-spec{list-style:none;margin:1.2rem 0 1.4rem;padding:0;border-top:1px solid rgba(16,17,17,.14)}
+.cab-spec li{display:flex;justify-content:space-between;gap:1.2rem;padding:.7rem 0;border-bottom:1px solid rgba(16,17,17,.14)}
+.cab-spec .k{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:#6A6459;padding-top:.2rem;flex:0 0 auto}
+.cab-spec .v{text-align:right;color:#101111}
+.cab-body h2{margin-top:2rem}
+.cab-links a{margin-right:.9rem}
+.cab-guide-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+@media (min-width:860px){.cab-guide-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+html[data-theme="light"] .cab-card{background:#FFFFFF}
+.service-page a.cab-card,.service-page a.cab-card *{text-decoration:none!important;border-bottom:0!important}
+.service-page a.cab-card:hover .cab-view{text-decoration:underline!important}

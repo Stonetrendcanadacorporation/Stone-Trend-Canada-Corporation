@@ -170,6 +170,12 @@ def build_cabinetry():
           <h2 id="styles">Styles and finishes</h2>
           <p>Tell us the look you are after, whether that is clean white shaker doors, deep navy or green, warm wood grain or something sleek and handleless, and we will go through the finishes and configurations that are available for your kitchen. The kitchens below show some of the combinations we have fabricated and installed stone for.</p>
           <p class="note-small">Available cabinet styles, colours and finishes are confirmed with you during your consultation.</p>
+          <h3>Browse cabinet styles and colours</h3>
+          <p>Not sure where to start? Look through <a href="kitchen-cabinet-styles.html">our collection of kitchen cabinet styles and colours</a>: shaker, slim shaker, slab, fluted, inset and glass-front doors in painted, natural wood and two-tone finishes. They are digital renders to show style, colour and hardware.</p>
+          <ul class="cab-grid cab-grid--six" role="list">
+            {"".join(cab_card(p, c, wrap=True, data=False) for c in [x for x in CABS if x["name"] in ("Muskoka", "Credit", "Elora", "Niagara", "Annex", "Blue Mountain")])}
+          </ul>
+          <p><a href="kitchen-cabinet-styles.html" class="btn btn-ghost-dark">See all {len(CABS)} cabinet styles</a></p>
 
           <h2>What we can help you plan</h2>
           <ul>
@@ -853,16 +859,267 @@ def build_board():
                 body, p, "my-board", "tool", extra_scripts='\n  <script src="js/my-board.js" defer></script>')
 
 
+# ---------------------------------------------------------------------------------------------------------------------
+# CABINET CATALOGUE: kitchen-cabinet-styles.html + cabinets/<slug>.html (data in cabinet_data.py)
+# ---------------------------------------------------------------------------------------------------------------------
+def _load_cab_data():
+    spec = importlib.util.spec_from_file_location("cabinet_data", pathlib.Path(__file__).with_name("cabinet_data.py"))
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+CAB = _load_cab_data()
+CABS = CAB.CABINETS
+DNAME = {
+    "kingston-white-raised-panel-cabinets": "Raised Panel", "newmarket-cream-cathedral-arch-cabinets": "Cathedral Arch",
+    "beausoleil-fog-grey-beadboard-cabinets": "Beadboard", "bancroft-cherry-raised-panel-cabinets": "Raised Panel",
+    "bracebridge-honey-oak-flat-panel-cabinets": "Flat Panel",
+}
+DISP = {"Slim shaker": "Slim Shaker", "Glass-front": "Glass-Front"}
+TITLE_COL = {"aurora-warm-white-and-oak-two-tone-slim-shaker-cabinets": "Warm White and Oak"}
+CAB_BASE = "kitchen-cabinet-styles.html"
+
+
+def cab_dname(c):
+    if c["door"] == "Traditional":
+        return DNAME[c["slug"]]
+    if c["door"] == "Inset":
+        return "Inset Beaded" if "beaded" in c["slug"] else "Inset"
+    return DISP.get(c["door"], c["door"])
+
+
+def cab_short_col(c):
+    return c["col"].split(" with ")[0]
+
+
+def cab_h1(c):
+    d, n = cab_dname(c), c["noun"]
+    skip = c["door"] in ("Glass-front", "Fluted") or d.lower() in n.lower()
+    return f"{c['name']} {cab_short_col(c)} {'' if skip else d + ' '}{n}"
+
+
+def cab_title(c):
+    t = cab_h1(c) + " | Stone Trend"
+    if len(t) > 64:
+        d, n = cab_dname(c), c["noun"].replace("Kitchen Cabinets", "Cabinets")
+        skip = c["door"] in ("Glass-front", "Fluted") or d.lower() in n.lower()
+        t = f"{c['name']} {TITLE_COL.get(c['slug'], cab_short_col(c))} {'' if skip else d + ' '}{n} | Stone Trend"
+    return t
+
+
+def cab_alt(c):
+    hw = c["hw"].lower()
+    if hw.startswith("none"):
+        extra = "no visible handles"
+    elif "handleless" in hw:
+        extra = "handleless finger-groove fronts"
+    else:
+        extra = hw
+    return f"{cab_h1(c)} with {extra}, digital render"
+
+
+def cab_card(p, c, eager=False, wrap=True, data=True):
+    d = cab_dname(c)
+    attrs = f' data-door="{c["door"]}" data-fin="{c["fin"]}" data-fam="{c["fam"]}"' if data else ""
+    inner = (f'<a class="cab-card" href="{p}cabinets/{c["slug"]}.html">'
+             f'{img(p, "images/cabinets/" + c["slug"] + "-sm.webp", cab_alt(c), 440, 550, lazy=not eager)}'
+             f'<span class="cab-meta"><span class="cab-kicker">{d} &middot; {c["fin"]}</span>'
+             f'<h3>{c["name"]}</h3><span class="cab-colour">{c["col"]}</span>'
+             f'<span class="cab-view">View style</span></span></a>')
+    return f"<li{attrs}>{inner}</li>" if wrap else inner
+
+
+def cab_quote(p, c):
+    prod = f"{c['name']} {cab_short_col(c)} {cab_dname(c)}"
+    return f"{p}index.html?type=Cabinetry&amp;product={urllib.parse.quote(prod)}#quote"
+
+
+def cab_related(c, n=4):
+    others = [x for x in CABS if x["slug"] != c["slug"]]
+    i = CABS.index(c)
+    same_door = [x for x in others if x["door"] == c["door"]]
+    same_fam = [x for x in others if x["fam"] == c["fam"] and x not in same_door]
+    start = i % max(len(same_door), 1)
+    ordered = same_door[start:] + same_door[:start]
+    sf = same_fam[i % max(len(same_fam), 1):] + same_fam[:i % max(len(same_fam), 1)] if same_fam else []
+    pool = ordered[:2] + sf[:1] + ordered[2:] + sf[1:] + others
+    out = []
+    for x in pool:
+        if x not in out and x["slug"] != c["slug"]:
+            out.append(x)
+        if len(out) == n:
+            break
+    return out
+
+
+ROOM_LINK = {"Kitchen": ("kitchen countertops", "kitchen-countertops.html"), "Kitchen island": ("waterfall islands", "waterfall-islands.html"),
+             "Bathroom vanity": ("bathroom vanity countertops", "bathroom-vanities.html"), "Pantry": ("kitchen countertops", "kitchen-countertops.html"),
+             "Laundry room": ("kitchen countertops", "kitchen-countertops.html")}
+
+
+def build_cabinet_page(c):
+    p = "../"
+    h1 = cab_h1(c)
+    stone_key = c["r"].get("stone") or c["r"].get("counter") or "white_grey"
+    phr, links = CAB.STONE_TEXT[stone_key]
+    rl_label, rl_href = ROOM_LINK[c["room"]]
+    link_html = " and ".join(f'<a href="{p}{href}">{label.lower()}</a>' for label, href in links)
+    desc = f'{c["hook"]} Stone Trend, Richmond Hill.'
+    spec = [("Door style", cab_dname(c)), ("Finish", c["fin"]), ("Colour", c["col"]), ("Hardware shown", c["hw"]),
+            ("Suited to", c["room"]), ("Stone shown", phr[0].upper() + phr[1:])]
+    spec_html = "\n".join(f'            <li><span class="k">{k}</span><span class="v">{v}</span></li>' for k, v in spec)
+    rel = "\n              ".join(cab_card(p, x, wrap=True, data=False) for x in cab_related(c))
+    bc = breadcrumb(p, [("Home", "index.html"), ("Cabinets", "cabinetry.html"), ("Kitchen cabinet styles", CAB_BASE), (c["name"], None)])
+    band = cta_band(p, f"Thinking about {c['name']}?", "Tell us about your room and we will confirm the style, colour and finish for your space. A photo or a rough idea is enough to start.", "Cabinetry", "Request a quote")
+    body = f'''        {bc}
+        <div class="cab-hero">
+          <figure class="cab-figure">
+            {img(p, "images/cabinets/" + c["slug"] + ".webp", cab_alt(c), 900, 1125, lazy=False)}
+            <figcaption>Digital render. Colours look a little different on every screen.</figcaption>
+          </figure>
+          <div class="cab-body">
+            <p class="eyebrow">{cab_dname(c)} &middot; {c["fin"]}</p>
+            <h1 class="catalogue-title">{h1}</h1>
+            <p class="page-lede">{c["lede"]}</p>
+            <ul class="cab-spec">
+{spec_html}
+            </ul>
+            <div class="btn-row">
+              <a href="{cab_quote(p, c)}" class="btn btn-cta" rel="nofollow">Ask about {c["name"]}</a>
+              <a href="tel:+1-905-512-5163" class="btn btn-ghost-dark">Call +1 (905) 512-5163</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="material-guide service-guide cab-body">
+          <h2>What you are looking at</h2>
+          <p>{c["look"]}</p>
+          <h2>Where this style works</h2>
+          <p>{c["fit"]}</p>
+          <h2>Stone that goes with it</h2>
+          <p>The render shows {phr} with this cabinet. You can browse {link_html}, or read about our <a href="{p}{rl_href}">{rl_label}</a>. Tell us which cabinet you like when you ask for a quote, and we will talk through stone options with you.</p>
+          <h2>About this picture</h2>
+          <p class="note-small">This is a digital render made to show the door style, colour and hardware. It is not a photo of a finished kitchen, and colours never match exactly from one screen to another. Your final door style, material, finish and sizes are confirmed with you during your consultation. See the full range on our <a href="{p}{CAB_BASE}">kitchen cabinet styles and colours</a> page.</p>
+
+          <h2>More cabinet styles</h2>
+          <ul class="cab-grid" role="list">
+              {rel}
+          </ul>
+{band}
+        </div>'''
+    return page(f"cabinets/{c['slug']}.html", cab_title(c), desc, body, p, "cabinet-" + c["slug"], "cabinet-style")
+
+
+CAB_FILTER_JS = """
+  <script>
+  (function(){
+    var cards=[].slice.call(document.querySelectorAll('#cab-grid > li'));
+    var state={door:'all',fin:'all',fam:'all'};
+    var count=document.getElementById('cab-count'), empty=document.getElementById('cab-empty');
+    function apply(){
+      var n=0;
+      cards.forEach(function(c){
+        var ok=(state.door==='all'||c.getAttribute('data-door')===state.door)&&(state.fin==='all'||c.getAttribute('data-fin')===state.fin)&&(state.fam==='all'||c.getAttribute('data-fam')===state.fam);
+        c.hidden=!ok; if(ok) n++;
+      });
+      count.textContent=(n===cards.length)?('Showing all '+n+' cabinet styles'):('Showing '+n+' of '+cards.length+' cabinet styles');
+      empty.hidden=n>0;
+    }
+    [].slice.call(document.querySelectorAll('.cab-chip')).forEach(function(b){
+      b.addEventListener('click',function(){
+        var g=b.getAttribute('data-group');
+        state[g]=b.getAttribute('data-value');
+        [].slice.call(document.querySelectorAll('.cab-chip[data-group="'+g+'"]')).forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+        apply();
+      });
+    });
+  })();
+  </script>"""
+
+
+def build_cabinet_catalogue():
+    p = ""
+    n = len(CABS)
+    chip = lambda g, v, label, on=False: f'<button type="button" class="cab-chip" data-group="{g}" data-value="{v}" aria-pressed="{"true" if on else "false"}">{label}</button>'
+    door_chips = "".join(chip("door", d, DISP.get(d, d)) for d in CAB.DOORS)
+    fin_chips = "".join(chip("fin", f, f) for f in CAB.FINISHES)
+    fam_chips = "".join(chip("fam", k, v) for k, v in CAB.FAMILIES)
+    cards = "\n          ".join(cab_card(p, c, eager=(i < 4)) for i, c in enumerate(CABS))
+    band = cta_band(p, "Found a style you like?", "Send us the name of the cabinet, a photo of your room or a rough idea. We will talk through colours, finishes and stone with you.", "Cabinetry", "Request a cabinetry consultation")
+    bc = breadcrumb(p, [("Home", "index.html"), ("Cabinets", "cabinetry.html"), ("Kitchen cabinet styles", None)])
+    body = f'''        {bc}
+        <div class="section-header" data-animate="fade-up">
+          <p class="eyebrow">Cabinet styles and colours</p>
+          <h1 class="catalogue-title">Kitchen Cabinet Styles and Colours</h1>
+          <p class="page-lede">{n} cabinet styles to look through before you talk to us: shaker and slim shaker, flat slab, fluted, inset and glass-front doors, in whites, greys, blues, greens, blacks and real wood tones. Pick the ones you like and we will work out what suits your kitchen. We are in Richmond Hill and serve Toronto and the GTA.</p>
+        </div>
+        <p class="note-small">These are digital renders to show style, colour and hardware, not photos of finished kitchens. Final styles, materials and finishes are confirmed with you during your consultation.</p>
+
+        <div class="cab-filters" role="group" aria-label="Filter cabinet styles">
+          <div class="cab-filter-group"><p class="cab-filter-label">Door style</p>{chip("door", "all", "All", True)}{door_chips}</div>
+          <div class="cab-filter-group"><p class="cab-filter-label">Finish</p>{chip("fin", "all", "All", True)}{fin_chips}</div>
+          <div class="cab-filter-group"><p class="cab-filter-label">Colour</p>{chip("fam", "all", "All", True)}{fam_chips}</div>
+        </div>
+        <p class="cab-count" id="cab-count" aria-live="polite">Showing all {n} cabinet styles</p>
+        <ul class="cab-grid" id="cab-grid" role="list">
+          {cards}
+        </ul>
+        <p class="cab-empty" id="cab-empty" hidden>No style matches all three filters. Try clearing one of them.</p>
+
+        <div class="material-guide service-guide cab-body">
+          <h2>Shaker, slab or fluted: how the door styles differ</h2>
+          <div class="cab-guide-grid">
+            <div class="info-card"><h3>Shaker and slim shaker</h3><p>A flat frame around a recessed centre panel. Standard shaker has a wider frame and suits traditional and transitional kitchens. Slim shaker keeps the same idea with a narrower frame, so the doors look cleaner.</p></div>
+            <div class="info-card"><h3>Slab</h3><p>A single flat panel with no frame. Slab doors suit modern kitchens and show off wood grain well. They are often paired with bar pulls, edge pulls or a finger groove instead of handles.</p></div>
+            <div class="info-card"><h3>Fluted and reeded</h3><p>Vertical rounded ridges across the door. Popular on islands, pantries and bathroom vanities, where one textured piece stands out against plainer cabinets around it.</p></div>
+            <div class="info-card"><h3>Inset</h3><p>The door sits inside the cabinet frame instead of covering it. It is more detailed and has a furniture look that suits older homes.</p></div>
+            <div class="info-card"><h3>Glass-front</h3><p>Wall cabinets with glass doors, either clear or reeded. Good for showing dishes or breaking up a long run of solid doors.</p></div>
+            <div class="info-card"><h3>Traditional doors</h3><p>Raised panel, cathedral arch, beadboard and flat panel doors. These carry more detail and suit classic and cottage kitchens.</p></div>
+          </div>
+
+          <h2>Painted, natural wood or two-tone</h2>
+          <p>Painted cabinets give you the widest colour choice, from white and greige to navy, green and black. Natural wood, such as white oak, walnut or ash, shows its grain and brings warmth. Two-tone kitchens mix two finishes, most often a darker colour or wood on the base and a lighter colour on the wall cabinets, which keeps the room bright while still adding colour.</p>
+
+          <h2>Colours and woods that are popular right now</h2>
+          <p>Warm white, greige and dove grey remain the safe neutrals. Navy, sage and forest green keep coming up in kitchen design this year, and natural wood, especially white oak and walnut, is back in a big way. Fluted fronts and slim shaker doors are the details most often paired with them. Use the filters above to see these side by side.</p>
+
+          <h2>Choosing cabinets and stone together</h2>
+          <p>Cabinet colour changes how a stone slab reads, and the reverse is also true. If you are choosing a counter at the same time, look through our <a href="quartz-slabs.html">quartz</a>, <a href="quartzite-slabs.html">quartzite</a>, <a href="marble-slabs.html">marble</a>, <a href="granite-slabs.html">granite</a> and <a href="porcelain-slabs.html">porcelain</a> slabs, or read about <a href="kitchen-countertops.html">kitchen countertops</a>, <a href="waterfall-islands.html">waterfall islands</a> and <a href="bathroom-vanities.html">bathroom vanity countertops</a>. Our <a href="cabinetry.html">cabinetry page</a> explains how a consultation works.</p>
+
+          <h2>Questions about these cabinets</h2>
+          <div class="faq-lite">
+            <details><summary>Are these photos of real kitchens?</summary><p>No. They are digital renders made to show door style, colour and hardware. Colours on screen are approximate, and your final choice is confirmed with you during your consultation.</p></details>
+            <details><summary>Can I get a style or colour that is not shown?</summary><p>These {n} are a starting point. Tell us what you have in mind through the quote form and we will confirm what is available for your kitchen.</p></details>
+            <details><summary>Do you do cabinets for bathrooms, pantries and laundry rooms?</summary><p>The collection includes vanity, pantry and laundry room styles. Choose Cabinetry in the quote form and tell us which room you are planning.</p></details>
+            <details><summary>How much do kitchen cabinets cost?</summary><p>Every kitchen is different, so we quote each project individually. We review your layout and send a proposal.</p></details>
+            <details><summary>Where do you work?</summary><p>Our office is at 40 West Beaver Creek Rd, Richmond Hill. We serve Toronto and the GTA, including Markham. See <a href="areas-we-service.html">areas we service</a>.</p></details>
+          </div>
+{band}
+        </div>'''
+    return page(CAB_BASE,
+                "Kitchen Cabinet Styles and Colours in Toronto | Stone Trend",
+                f"Browse {n} kitchen cabinet styles in shaker, slab, fluted and glass-front doors, from white and navy to white oak and walnut. Stone Trend, Richmond Hill.",
+                body, p, "cabinet-styles", "cabinet-catalogue", extra_scripts=CAB_FILTER_JS)
+
+
+def build_cabinets():
+    for c in CABS:
+        build_cabinet_page(c)
+    build_cabinet_catalogue()
+
+
 def main():
     build_board()
     build_cabinetry()
+    build_cabinets()
     build_process()
     build_edges()
     build_waterfall()
     build_outdoor()
     build_services()
     build_journal()
-    print("built: cabinetry, our-process, edge-profiles, waterfall-islands, outdoor-kitchens, the-stone-journal, %d articles" % len(ARTICLES))
+    print("built: cabinetry, %d cabinet pages + catalogue, our-process, edge-profiles, waterfall-islands, outdoor-kitchens, the-stone-journal, %d articles" % (len(CABS), len(ARTICLES)))
 
 
 if __name__ == "__main__":
