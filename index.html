@@ -33,7 +33,6 @@ img{max-width:100%;height:auto;display:block}
 .theme-toggle::after{content:"";position:absolute;inset:-5px}
 .theme-toggle:hover,.theme-toggle:focus-visible{opacity:1;background:rgba(201,173,114,.14)}
 @media(max-width:1080px){.hbar{gap:6px}}
-@media(max-width:420px){.hbar{gap:5px;padding-inline:10px}.brand{gap:7px}.mark{width:36px;height:36px}.brand span{font-size:14.5px;letter-spacing:.06em}.qb{padding:10px 11px;font-size:13.5px}.theme-toggle{width:30px;height:30px}#mb{width:40px;height:40px}}
 /* ---- light theme: white and warm ivory, gold kept as the accent. The night-time 3D walkthrough stays dark. ---- */
 html[data-theme="light"]{color-scheme:light;--k0:#FAF9F6;--k1:#FFFFFF;--k2:#F1EDE4;--ink:#101111;--stone:#3E3A34;--mute:#57524A;--line:rgba(16,17,17,.13);--goldline:rgba(122,98,50,.4);--gold:#8A6D2F;--gold3:#7A6232}
 html[data-theme="light"] .hero,html[data-theme="light"] .beat,html[data-theme="light"] .vis,html[data-theme="light"] header:not(.sc){--k0:#080909;--k1:#101111;--k2:#151616;--ink:#F5F2EB;--stone:#D6CFC3;--mute:#B8B1A5;--line:rgba(245,242,235,.14);--goldline:rgba(201,173,114,.45);--gold:#C9AD72;--gold3:#DFCCA2}
@@ -120,7 +119,9 @@ header.sc{background:rgba(8,9,9,.94);backdrop-filter:blur(12px);-webkit-backdrop
   .dd{position:static;box-shadow:none;border:0;background:none;padding:4px 0 12px 8px;min-width:0}
   .dd a{font-size:16px}
 }
-@media(max-width:420px){.brand small{display:none}.brand span{font-size:17px}}
+@media(max-width:520px){.hbar{gap:7px;padding-inline:12px}.brand{gap:8px}.mark{width:36px;height:36px}.brand span{font-size:16px;letter-spacing:.07em}.brand small{font-size:8.5px;letter-spacing:.28em;margin-top:4px}.qb{padding:10px 13px;font-size:14px;min-height:42px}.theme-toggle{width:30px;height:30px}#mb{width:40px;height:40px}}
+@media(max-width:400px){.hbar{gap:6px;padding-inline:10px}.brand small{display:none}.brand span{font-size:14.5px;letter-spacing:.05em}.qb{padding:9px 11px;font-size:13px}}
+@media(max-width:350px){.mark{width:30px;height:30px}.brand{gap:6px}.brand span{font-size:12.5px}.qb{padding:8px 9px;font-size:12px;min-height:38px}.theme-toggle{width:26px;height:26px}#mb{width:36px;height:36px}}
 #bar{position:fixed;left:0;top:0;height:2px;width:0;background:var(--gold);z-index:21}
 </style>
 <div id="bar"></div>

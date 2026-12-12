@@ -405,7 +405,9 @@ label{font-weight:500}
 .theme-toggle{order:2;flex:none;position:relative;width:36px;height:36px;margin:0 2px;padding:0;border:0;border-radius:999px;background:transparent;color:var(--ivory);display:inline-grid;place-items:center;cursor:pointer;opacity:.55;transition:opacity .2s,background .2s}
 .theme-toggle::after{content:"";position:absolute;inset:-4px}
 .theme-toggle:hover,.theme-toggle:focus-visible{opacity:1;background:rgba(201,173,114,.12)}
-@media (max-width:420px){.theme-toggle{width:32px;height:32px;margin:0}.header-inner{gap:5px;padding-inline:10px}.brand{gap:7px}.brand-text{font-size:14.5px;letter-spacing:.06em}.header-inner .btn-small{padding:0 11px;font-size:13.5px}.logo-svg--nav{width:36px;height:36px}.nav-toggle{width:40px;height:40px;min-width:40px}.theme-toggle{width:30px;height:30px}}
+@media (max-width:520px){.theme-toggle{width:30px;height:30px;margin:0}.header-inner{gap:7px;padding-inline:12px}.brand{gap:8px}.brand-text{font-size:16px;letter-spacing:.07em}.brand-text small{font-size:8.5px;letter-spacing:.28em;margin-top:4px}.header-inner .btn-small{padding:0 13px;font-size:14px;min-height:42px}.logo-svg--nav{width:36px;height:36px}.nav-toggle{width:40px;height:40px;min-width:40px;min-height:40px}}
+@media (max-width:420px){.header-inner{gap:6px;padding-inline:10px}.brand-text{font-size:14.5px;letter-spacing:.05em}.header-inner .btn-small{padding:0 11px;font-size:13px}}
+@media (max-width:350px){.logo-svg--nav{width:30px;height:30px}.brand{gap:6px}.brand-text{font-size:12.5px}.header-inner .btn-small{padding:0 9px;font-size:12px;min-height:38px}.theme-toggle{width:26px;height:26px}.nav-toggle{width:36px;height:36px;min-width:36px;min-height:36px}}
 
 /* ---------- Light theme (white and warm ivory, gold kept as the accent) ---------- */
 html[data-theme="light"]{color-scheme:light;--line:rgba(16,17,17,.13);--goldline:rgba(122,98,50,.4);--stone:#3E3A34;--mute:#57524A}
