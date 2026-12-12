@@ -526,3 +526,10 @@ html[data-theme="light"] .cab-card{background:#FFFFFF}
   .gallery-grid--kitchen .gallery-media,.gallery-item--photo .gallery-media{height:190px}
 }
 @media (min-width:721px) and (max-width:960px){.gallery-grid--kitchen{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* edge-swipe hint (js/swipe-nav.js) */
+.swipe-hint{position:fixed;top:50%;z-index:9998;width:44px;height:44px;margin-top:-22px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(16,17,17,.86);color:#D8BC7A;border:1px solid rgba(216,188,122,.55);box-shadow:0 4px 16px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .15s ease}
+.swipe-hint--left{left:6px;transform:translateX(calc(var(--p,0)*30px - 44px))}
+.swipe-hint--right{right:6px;transform:translateX(calc(44px - var(--p,0)*30px))}
+.swipe-hint.is-on{opacity:1}
+@media (prefers-reduced-motion:reduce){.swipe-hint{transition:none}}

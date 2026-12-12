@@ -52,7 +52,8 @@ def page(fname, title, desc, body, p="", section_id="", ptype="page", light_head
   <link rel="preload" href="{p}fonts/heading.woff" as="font" type="font/woff" crossorigin />
   <link rel="stylesheet" href="{p}css/redesign.css" />
   <script>try{{if(localStorage.getItem("st-theme")==="light")document.documentElement.setAttribute("data-theme","light")}}catch(e){{}}</script>
-  <script src="{p}js/theme.js" defer></script>{extra_head}
+  <script src="{p}js/theme.js" defer></script>
+  <script src="{p}js/swipe-nav.js" defer></script>{extra_head}
 </head>
 
 <body>
@@ -288,7 +289,7 @@ def build_waterfall():
           <div class="btn-row"><a href="{quote_url(p, "Waterfall island")}" class="btn btn-cta">Request a quote</a></div>
         </div>
         <figure class="hero-photo">
-          {img(p, K + "black-white-veined-waterfall-island.png", "Black waterfall island with white veining continuing down the side panel", 1024, 771, lazy=False)}
+          {img(p, "images/redesign/white-gold-veined-waterfall-island.webp", "White waterfall island with gold veining carried over the edge and down both side panels to the floor", 1080, 856, lazy=False)}
         </figure>
 
         <div class="material-guide service-guide">

@@ -49,6 +49,13 @@ def process(path):
         if n == 0:
             return "NO_THEME_HOOK"
 
+    # 1c. edge swipe = back / forward between pages (phones)
+    if "js/swipe-nav.js" not in h:
+        h, n = re.subn(r'(<script src="' + re.escape(p) + r'js/theme\.js" defer></script>)',
+                       r'\1\n  <script src="' + p + 'js/swipe-nav.js" defer></script>', h, count=1)
+        if n == 0:
+            return "NO_SWIPE_HOOK"
+
     # 2. brand wordmark
     if "brand-text" not in h:
         h, n = re.subn(r'(<a href="[^"]*index\.html" class="brand">.*?</svg>)(\s*</a>)',
