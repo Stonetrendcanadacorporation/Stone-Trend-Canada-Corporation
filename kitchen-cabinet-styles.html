@@ -347,14 +347,30 @@
       count.textContent=(n===cards.length)?('Showing all '+n+' cabinet styles'):('Showing '+n+' of '+cards.length+' cabinet styles');
       empty.hidden=n>0;
     }
+    var KEY='st-cab-filters';
+    function save(){try{sessionStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+    function paint(g){
+      [].slice.call(document.querySelectorAll('.cab-chip[data-group="'+g+'"]')).forEach(function(x){
+        x.setAttribute('aria-pressed',x.getAttribute('data-value')===state[g]?'true':'false');
+      });
+    }
     [].slice.call(document.querySelectorAll('.cab-chip')).forEach(function(b){
       b.addEventListener('click',function(){
         var g=b.getAttribute('data-group');
         state[g]=b.getAttribute('data-value');
-        [].slice.call(document.querySelectorAll('.cab-chip[data-group="'+g+'"]')).forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
-        apply();
+        paint(g); apply(); save();
       });
     });
+    // Keep the chosen filters when someone opens a cabinet and comes back.
+    try{
+      var saved=JSON.parse(sessionStorage.getItem(KEY)||'null');
+      if(saved){
+        ['door','fin','fam'].forEach(function(g){
+          if(typeof saved[g]==='string'&&document.querySelector('.cab-chip[data-group="'+g+'"][data-value="'+saved[g]+'"]')){state[g]=saved[g];paint(g);}
+        });
+        apply();
+      }
+    }catch(e){}
   })();
   </script>
 </body>

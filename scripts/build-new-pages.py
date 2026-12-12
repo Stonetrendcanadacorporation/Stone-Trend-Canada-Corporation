@@ -972,7 +972,11 @@ def build_cabinet_page(c):
     rel = "\n              ".join(cab_card(p, x, wrap=True, data=False) for x in cab_related(c))
     bc = breadcrumb(p, [("Home", "index.html"), ("Cabinets", "cabinetry.html"), ("Kitchen cabinet styles", CAB_BASE), (c["name"], None)])
     band = cta_band(p, f"Thinking about {c['name']}?", "Tell us about your room and we will confirm the style, colour and finish for your space. A photo or a rough idea is enough to start.", "Cabinetry", "Request a quote")
+    back_top = f'<p class="cab-back-row"><a class="cab-back" href="{p}{CAB_BASE}" data-cab-back><span aria-hidden="true">&larr;</span> All cabinet styles</a></p>'
+    back_float = f'<a class="cab-back cab-back--float" href="{p}{CAB_BASE}" data-cab-back aria-label="Back to all cabinet styles"><span aria-hidden="true">&larr;</span> Cabinet styles</a>'
     body = f'''        {bc}
+        {back_top}
+        {back_float}
         <div class="cab-hero">
           <figure class="cab-figure">
             {img(p, "images/cabinets/" + c["slug"] + ".webp", cab_alt(c), 900, 1125, lazy=False)}
@@ -1008,7 +1012,31 @@ def build_cabinet_page(c):
           </ul>
 {band}
         </div>'''
-    return page(f"cabinets/{c['slug']}.html", cab_title(c), desc, body, p, "cabinet-" + c["slug"], "cabinet-style")
+    return page(f"cabinets/{c['slug']}.html", cab_title(c), desc, body, p, "cabinet-" + c["slug"], "cabinet-style", extra_scripts=CAB_BACK_JS)
+
+
+CAB_BACK_JS = """
+  <script>
+  (function(){
+    // Coming from the catalogue: go back in history so the list keeps its place and filters.
+    // Anywhere else (search result, shared link, another cabinet): plain link to the catalogue.
+    try{
+      var r=document.referrer?new URL(document.referrer):null;
+      if(r&&r.origin===location.origin&&/\/kitchen-cabinet-styles(\.html)?$/.test(r.pathname)&&history.length>1){
+        [].slice.call(document.querySelectorAll('[data-cab-back]')).forEach(function(a){
+          a.addEventListener('click',function(e){e.preventDefault();history.back();});
+        });
+      }
+    }catch(e){}
+    // Floating back button: show it once the one at the top has scrolled out of view.
+    try{
+      var top=document.querySelector('.cab-back-row'),fl=document.querySelector('.cab-back--float');
+      if(top&&fl&&'IntersectionObserver' in window){
+        new IntersectionObserver(function(en){fl.classList.toggle('is-on',!en[0].isIntersecting);},{rootMargin:'-60px 0px 0px 0px'}).observe(top);
+      }else if(fl){fl.classList.add('is-on');}
+    }catch(e){}
+  })();
+  </script>"""
 
 
 CAB_FILTER_JS = """
@@ -1026,14 +1054,30 @@ CAB_FILTER_JS = """
       count.textContent=(n===cards.length)?('Showing all '+n+' cabinet styles'):('Showing '+n+' of '+cards.length+' cabinet styles');
       empty.hidden=n>0;
     }
+    var KEY='st-cab-filters';
+    function save(){try{sessionStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+    function paint(g){
+      [].slice.call(document.querySelectorAll('.cab-chip[data-group="'+g+'"]')).forEach(function(x){
+        x.setAttribute('aria-pressed',x.getAttribute('data-value')===state[g]?'true':'false');
+      });
+    }
     [].slice.call(document.querySelectorAll('.cab-chip')).forEach(function(b){
       b.addEventListener('click',function(){
         var g=b.getAttribute('data-group');
         state[g]=b.getAttribute('data-value');
-        [].slice.call(document.querySelectorAll('.cab-chip[data-group="'+g+'"]')).forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
-        apply();
+        paint(g); apply(); save();
       });
     });
+    // Keep the chosen filters when someone opens a cabinet and comes back.
+    try{
+      var saved=JSON.parse(sessionStorage.getItem(KEY)||'null');
+      if(saved){
+        ['door','fin','fam'].forEach(function(g){
+          if(typeof saved[g]==='string'&&document.querySelector('.cab-chip[data-group="'+g+'"][data-value="'+saved[g]+'"]')){state[g]=saved[g];paint(g);}
+        });
+        apply();
+      }
+    }catch(e){}
   })();
   </script>"""
 

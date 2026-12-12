@@ -142,6 +142,8 @@
           <span aria-hidden="true">/</span>
           <span>Forest Hill</span>
         </nav>
+        <p class="cab-back-row"><a class="cab-back" href="../kitchen-cabinet-styles.html" data-cab-back><span aria-hidden="true">&larr;</span> All cabinet styles</a></p>
+        <a class="cab-back cab-back--float" href="../kitchen-cabinet-styles.html" data-cab-back aria-label="Back to all cabinet styles"><span aria-hidden="true">&larr;</span> Cabinet styles</a>
         <div class="cab-hero">
           <figure class="cab-figure">
             <img src="../images/cabinets/forest-hill-dove-grey-inset-cabinets.webp" alt="Forest Hill Dove Grey Inset Kitchen Cabinets with brushed nickel cup pulls, digital render" width="900" height="1125">
@@ -280,6 +282,27 @@
   </footer>
 
   <script src="../js/main.js"></script>
+  <script>
+  (function(){
+    // Coming from the catalogue: go back in history so the list keeps its place and filters.
+    // Anywhere else (search result, shared link, another cabinet): plain link to the catalogue.
+    try{
+      var r=document.referrer?new URL(document.referrer):null;
+      if(r&&r.origin===location.origin&&/\/kitchen-cabinet-styles(\.html)?$/.test(r.pathname)&&history.length>1){
+        [].slice.call(document.querySelectorAll('[data-cab-back]')).forEach(function(a){
+          a.addEventListener('click',function(e){e.preventDefault();history.back();});
+        });
+      }
+    }catch(e){}
+    // Floating back button: show it once the one at the top has scrolled out of view.
+    try{
+      var top=document.querySelector('.cab-back-row'),fl=document.querySelector('.cab-back--float');
+      if(top&&fl&&'IntersectionObserver' in window){
+        new IntersectionObserver(function(en){fl.classList.toggle('is-on',!en[0].isIntersecting);},{rootMargin:'-60px 0px 0px 0px'}).observe(top);
+      }else if(fl){fl.classList.add('is-on');}
+    }catch(e){}
+  })();
+  </script>
 </body>
 
 </html>
