@@ -6,56 +6,20 @@ What it does (safe to re-run; each step is skipped when already applied):
   1. Adds css/redesign.css after css/styles.css in <head>, plus a font preload.
   2. Replaces the header navigation with the unified menu used on the new home page
      and adds the STONE TREND wordmark next to the logo mark.
-  3. Renames the header "Start a Project" button to "Get a Quote".
+  3. Renames the header "Start a Project" button to "Get a Quote" and moves Pay Invoice to the footer.
+  4. Rebuilds the footer directory from scripts/site_shell.py.
 
 Page content, URLs, titles, descriptions and the footer markup are left alone.
 Usage:  python3 scripts/apply-redesign.py [--dry-run]
 """
-import re, sys, pathlib
+import re, sys, pathlib, importlib.util
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SKIP = {"index.html", "email-preview.html"}   # index.html is the redesigned home page, shipped separately
 DRY = "--dry-run" in sys.argv
-
-
-def nav_html(p):
-    def a(label, href, extra=""):
-        return f'<a href="{p}{href}"{extra}>{label}</a>'
-    groups = [
-        ("Materials", [
-            ("All Materials", "materials.html"), ("Quartz", "quartz-slabs.html"), ("Quartzite", "quartzite-slabs.html"),
-            ("Marble", "marble-slabs.html"), ("Granite", "granite-slabs.html"), ("Porcelain Slabs", "porcelain-slabs.html"),
-            ("Porcelain Tiles", "porcelain-slabs.html#tiles"), ("Sintered Stone", "sintered-stone-slabs.html"),
-            ("Natural Stone", "natural-stone-slabs.html"), ("Onyx &amp; Gemstone", "onyx-gemstone-slabs.html"),
-            ("Travertine", "travertine-slabs.html"), ("Sinks &amp; Accessories", "sinks.html")]),
-        ("Services", [
-            ("Kitchen Countertops", "kitchen-countertops.html"), ("Waterfall Islands", "kitchen-countertops.html"),
-            ("Bathroom Vanities", "bathroom-vanities.html"), ("Kitchen Backsplashes", "kitchen-backsplashes.html"),
-            ("Porcelain Shower Walls", "porcelain-shower-walls.html"), ("Fireplace Surrounds", "fireplace-surrounds.html"),
-            ("Feature Walls &amp; Cladding", "feature-walls.html"), ("Tile Flooring", "tile-flooring.html"),
-            ("All Services", "index.html#services")]),
-        ("Cabinets", [("Cabinetry Overview", "index.html#cabinetry"), ("Request a Consultation", "index.html#quote")]),
-        ("Projects", [("Project Gallery", "gallery.html"), ("Featured Installations", "index.html#projects"),
-                      ("Commercial Projects", "index.html#commercial")]),
-        ("Company", [("About Stone Trend", "index.html#about"), ("Our Process", "index.html#process"),
-                     ("Areas We Service", "areas-we-service.html"), ("Frequently Asked Questions", "index.html#faq"),
-                     ("Contact", "index.html#contact")]),
-        ("Commercial", [("Commercial Division", "index.html#commercial"), ("Commercial Tenders", "commercial-tenders.html"),
-                        ("Trade Partners", "trade-partners.html"), ("Why Builders Work With Us", "why-builders-work-with-us.html"),
-                        ("Become a Partner", "partner-apply.html")]),
-    ]
-    out = ['<nav class="main-nav">', "        <ul>"]
-    for title, items in groups:
-        out.append('          <li class="has-dropdown">')
-        out.append(f"            <button>{title}</button>")
-        out.append('            <div class="dropdown">')
-        for label, href in items:
-            out.append(f"              {a(label, href)}")
-        out.append("            </div>")
-        out.append("          </li>")
-    out.append("        </ul>")
-    out.append("      </nav>")
-    return "\n".join(out)
+_spec = importlib.util.spec_from_file_location("site_shell", pathlib.Path(__file__).with_name("site_shell.py"))
+shell = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(shell)
+nav_html = shell.nav_html
 
 
 def process(path):
@@ -82,17 +46,23 @@ def process(path):
         if n == 0:
             return "NO_BRAND"
 
-    # 3. navigation
-    if 'aria-controls="d1"' not in h and "<!-- st-nav -->" not in h:
-        h, n = re.subn(r'<nav class="main-nav">\s*<ul>.*?</ul>\s*</nav>',
-                       lambda m: "<!-- st-nav -->" + nav_html(p), h, count=1, flags=re.S)
-        if n == 0:
-            return "NO_NAV"
+    # 3. navigation: always rebuilt from scripts/site_shell.py so menu changes roll out everywhere
+    h, n = re.subn(r'(?:<!-- st-nav -->)?<nav class="main-nav">\s*<ul>.*?</ul>\s*</nav>',
+                   lambda m: "<!-- st-nav -->" + nav_html(p), h, count=1, flags=re.S)
+    if n == 0:
+        return "NO_NAV"
 
-    # 4. header buttons
+    # 4. header buttons: "Get a Quote" prominent; Pay Invoice lives (discreetly) in the footer
     h = re.sub(r'(<a href="' + re.escape(p) + r'index\.html#bidding" class="btn btn-cta btn-small">)Start a Project(</a>)',
                r'\1Get a Quote\2', h, count=1)
     h = h.replace(f'href="{p}index.html#bidding" class="btn btn-cta btn-small"', f'href="{p}index.html#quote" class="btn btn-cta btn-small"', 1)
+    h = re.sub(r'\s*<a href="' + re.escape(p) + r'pay-invoice\.html" class="btn btn-outline btn-small">Pay Invoice</a>', '', h, count=1)
+
+    # 5. footer directory + legal links
+    h = re.sub(r'<nav class="footer-directory" aria-label="Site directory">.*?</nav>',
+               lambda m: shell.footer_directory_html(p), h, count=1, flags=re.S)
+    h = re.sub(r'<div class="footer-links">.*?</div>',
+               lambda m: shell.footer_links_html(p), h, count=1, flags=re.S)
 
     if h != orig and not DRY:
         path.write_text(h, encoding="utf-8")

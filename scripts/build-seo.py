@@ -1,0 +1,266 @@
+#!/usr/bin/env python3
+"""
+SEO foundation for every HTML page, plus robots.txt and the XML sitemaps.
+
+Per page (idempotent, content between <!-- st-seo --> and <!-- /st-seo --> is regenerated each run):
+  - canonical URL
+  - Open Graph + Twitter card tags, share image (product pages use their own slab photo)
+  - favicon / apple-touch-icon / theme colour
+  - BreadcrumbList structured data built from the visible breadcrumb
+  - Service structured data on service pages, Article structured data on Stone Journal articles
+  - home page: complete LocalBusiness structured data
+
+No prices, ratings, reviews, stock or offers are ever emitted. Product structured data is intentionally NOT
+emitted, because Google only supports Product rich results with offers, reviews or ratings.
+
+The public host is read from SITE_URL (env var) or scripts/seo.config.json. Change it there when the final
+domain is confirmed and re-run:   SITE_URL=https://www.example.ca python3 -I scripts/build-seo.py
+"""
+import html
+import json
+import os
+import pathlib
+import posixpath
+import re
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+CFG = json.loads((pathlib.Path(__file__).with_name("seo.config.json")).read_text())
+SITE = os.environ.get("SITE_URL", CFG["site_url"]).rstrip("/")
+PUBLISHED = CFG["journal_published"]
+DEFAULT_OG = "images/og-default.jpg"
+NOINDEX = {"email-preview.html", "my-board.html"}   # internal / personal pages                 # internal page, already noindex
+NOT_IN_SITEMAP = {"email-preview.html", "pay-invoice.html"}
+SERVICE_PAGES = {
+    "kitchen-countertops.html": "Kitchen countertops",
+    "waterfall-islands.html": "Waterfall islands",
+    "bathroom-vanities.html": "Bathroom vanity countertops",
+    "kitchen-backsplashes.html": "Kitchen backsplashes",
+    "porcelain-shower-walls.html": "Porcelain shower walls",
+    "fireplace-surrounds.html": "Fireplace surrounds",
+    "feature-walls.html": "Feature walls and cladding",
+    "tile-flooring.html": "Tile flooring",
+    "outdoor-kitchens.html": "Outdoor kitchen countertops",
+    "cabinetry.html": "Kitchen cabinetry and countertops",
+}
+BIZ_ID = SITE + "/#business"
+LOGO_URL = SITE + "/apple-touch-icon.png"
+AREA = ["Toronto", "Greater Toronto Area", "Ontario"]
+
+HOME_LD = {
+    "@context": "https://schema.org",
+    "@type": "HomeAndConstructionBusiness",
+    "@id": BIZ_ID,
+    "name": "Stone Trend Canada Corporation",
+    "alternateName": "Stone Trend",
+    "url": SITE + "/",
+    "description": "Natural and engineered stone countertops, waterfall islands, backsplashes and cabinetry, fabricated and installed across Toronto and the GTA.",
+    "telephone": "+1-905-512-5163",
+    "email": "info@stonetrendcanada.com",
+    "logo": LOGO_URL,
+    "image": SITE + "/" + DEFAULT_OG,
+    "address": {"@type": "PostalAddress", "streetAddress": "40 West Beaver Creek Rd", "addressLocality": "Richmond Hill",
+                "addressRegion": "ON", "postalCode": "L4B 3K1", "addressCountry": "CA"},
+    "openingHoursSpecification": [
+        {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "10:00", "closes": "18:00"},
+        {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "10:00", "closes": "17:00"},
+    ],
+    "areaServed": AREA,
+}
+
+
+PROVIDER = {"@type": "HomeAndConstructionBusiness", "name": "Stone Trend Canada Corporation", "url": SITE + "/",
+            "telephone": "+1-905-512-5163", "address": HOME_LD["address"]}
+
+
+def page_url(rel):
+    if rel == "index.html":
+        return SITE + "/"
+    return SITE + "/" + rel
+
+
+def abs_asset(rel_page, src):
+    if src.startswith("http"):
+        return src
+    t = posixpath.normpath(posixpath.join(posixpath.dirname(rel_page), src))
+    return SITE + "/" + t
+
+
+def jsonld(obj):
+    return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + "</script>"
+
+
+def strip_tags(s):
+    return html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", s))).strip()
+
+
+def first_main_image(h):
+    m = re.search(r"<main.*?</main>", h, re.S)
+    if not m:
+        return None
+    for im in re.finditer(r'<img\b[^>]*?\bsrc="([^"]+)"[^>]*>', m.group(0)):
+        src = im.group(1)
+        if src.startswith("data:") or src.lower().endswith(".svg") or "/logos/" in src:
+            continue
+        alt = re.search(r'\balt="([^"]*)"', im.group(0))
+        return src, (html.unescape(alt.group(1)) if alt else "")
+    return None
+
+
+def breadcrumb_ld(rel, h):
+    m = re.search(r'<nav class="slab-breadcrumb".*?</nav>', h, re.S)
+    if not m:
+        return None
+    items = []
+    for part in re.finditer(r'<a href="([^"]*)"[^>]*>(.*?)</a>|<span(?! aria-hidden)[^>]*>(.*?)</span>', m.group(0), re.S):
+        if part.group(1) is not None:
+            href, label = part.group(1), strip_tags(part.group(2))
+            if href.startswith(("http", "#")):
+                continue
+            t = posixpath.normpath(posixpath.join(posixpath.dirname(rel), href.split("#")[0] or rel))
+            url = page_url(t)
+            items.append((label, url))
+        else:
+            label = strip_tags(part.group(3))
+            if label and label != "/":
+                items.append((label, page_url(rel)))
+    seen, clean = set(), []
+    for label, url in items:           # drop duplicate targets (anchored links to the same page)
+        if url in seen and url != page_url(rel):
+            continue
+        seen.add(url)
+        clean.append((label, url))
+    if clean and clean[0][1] != SITE + "/":
+        clean.insert(0, ("Home", SITE + "/"))
+    if len(clean) < 2:
+        return None
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList",
+            "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(clean)]}
+
+
+def build_block(rel, h):
+    title = strip_tags(re.search(r"<title>(.*?)</title>", h, re.S).group(1))
+    dm = re.search(r'<meta name="description" content="(.*?)"\s*/?>', h, re.S)
+    desc = html.unescape(dm.group(1)).strip() if dm else ""
+    url = page_url(rel)
+    p = "../" * (len(rel.split("/")) - 1)
+    is_article = rel.startswith("journal/")
+    img = first_main_image(h) if rel != "index.html" else None
+    if img and not rel.startswith("journal/"):
+        og_img, og_alt = abs_asset(rel, img[0]), img[1]
+        if not re.search(r"\.(jpe?g|png|webp)(\?|$)", og_img, re.I):
+            og_img, og_alt = SITE + "/" + DEFAULT_OG, "Stone Trend Canada"
+    else:
+        og_img, og_alt = SITE + "/" + DEFAULT_OG, "Stone Trend Canada: stone countertops, waterfall islands and cabinetry"
+    e = lambda s: html.escape(s, quote=True)
+    lines = [
+        "<!-- st-seo -->",
+        f'<link rel="canonical" href="{e(url)}">',
+        '<meta property="og:site_name" content="Stone Trend Canada">',
+        '<meta property="og:locale" content="en_CA">',
+        f'<meta property="og:type" content="{"article" if is_article else "website"}">',
+        f'<meta property="og:title" content="{e(title)}">',
+    ]
+    if desc:
+        lines.append(f'<meta property="og:description" content="{e(desc)}">')
+    lines += [
+        f'<meta property="og:url" content="{e(url)}">',
+        f'<meta property="og:image" content="{e(og_img)}">',
+        f'<meta property="og:image:alt" content="{e(og_alt or title)}">',
+        '<meta name="twitter:card" content="summary_large_image">',
+        f'<link rel="icon" href="{p}favicon.svg" type="image/svg+xml">',
+        f'<link rel="icon" href="{p}favicon-32.png" sizes="32x32" type="image/png">',
+        f'<link rel="apple-touch-icon" href="{p}apple-touch-icon.png">',
+        '<meta name="theme-color" content="#080909">',
+    ]
+    if rel in NOINDEX and 'name="robots"' not in h:
+        lines.append('<meta name="robots" content="noindex">')
+    bc = breadcrumb_ld(rel, h)
+    if bc:
+        lines.append(jsonld(bc))
+    if rel in SERVICE_PAGES:
+        h1 = strip_tags(re.search(r"<h1[^>]*>(.*?)</h1>", h, re.S).group(1))
+        lines.append(jsonld({"@context": "https://schema.org", "@type": "Service", "name": h1, "serviceType": SERVICE_PAGES[rel],
+                             "description": desc, "url": url, "provider": PROVIDER, "areaServed": AREA}))
+    if is_article:
+        h1 = strip_tags(re.search(r"<h1[^>]*>(.*?)</h1>", h, re.S).group(1))
+        lines.append(jsonld({"@context": "https://schema.org", "@type": "Article", "headline": h1, "description": desc,
+                             "datePublished": PUBLISHED, "dateModified": PUBLISHED, "image": og_img, "mainEntityOfPage": url,
+                             "author": {"@type": "Organization", "name": "Stone Trend Canada Corporation", "url": SITE + "/"},
+                             "publisher": {"@type": "Organization", "name": "Stone Trend Canada Corporation", "url": SITE + "/",
+                                           "logo": {"@type": "ImageObject", "url": LOGO_URL}}}))
+    lines.append("<!-- /st-seo -->")
+    return "\n  ".join(lines)
+
+
+def process(path):
+    rel = str(path.relative_to(ROOT))
+    h = path.read_text(encoding="utf-8")
+    orig = h
+    if "<title>" not in h or "</head>" not in h:
+        return "skip"
+    # remove anything this script (or the original home page) put there before
+    h = re.sub(r"\s*<!-- st-seo -->.*?<!-- /st-seo -->", "", h, flags=re.S)
+    h = re.sub(r'\s*<link rel="canonical"[^>]*>', "", h)
+    h = re.sub(r'\s*<meta (?:property="og:[^"]*"|name="twitter:[^"]*")[^>]*>', "", h)
+    h = re.sub(r'\s*<meta name="theme-color"[^>]*>', "", h)
+    if rel == "index.html":
+        h = re.sub(r'\s*<link rel="icon" href="data:[^>]*>', "", h)
+        h = re.sub(r'<script type="application/ld\+json">.*?</script>', lambda m: jsonld(HOME_LD), h, count=1, flags=re.S)
+    block = build_block(rel, h)
+    h = h.replace("</head>", "  " + block + "\n</head>", 1)
+    if h != orig:
+        path.write_text(h, encoding="utf-8")
+        return "changed"
+    return "same"
+
+
+def all_pages():
+    for p in sorted(ROOT.rglob("*.html")):
+        r = p.relative_to(ROOT)
+        if r.parts[0] in (".git", "node_modules"):
+            continue
+        yield p
+
+
+def sitemaps():
+    groups = {}
+    for p in all_pages():
+        rel = str(p.relative_to(ROOT))
+        if rel in NOT_IN_SITEMAP or rel in NOINDEX:
+            continue
+        top = rel.split("/")[0] if "/" in rel else "pages"
+        groups.setdefault(top, []).append(rel)
+    for old in ROOT.glob("sitemap*.xml"):
+        old.unlink()
+    index = ['<?xml version="1.0" encoding="UTF-8"?>', '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    total = 0
+    for name in sorted(groups, key=lambda n: (n != "pages", n)):
+        urls = sorted(groups[name])
+        total += len(urls)
+        fname = f"sitemap-{name}.xml"
+        body = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+        for rel in urls:
+            body.append(f"  <url><loc>{html.escape(page_url(rel))}</loc></url>")
+        body.append("</urlset>")
+        (ROOT / fname).write_text("\n".join(body) + "\n", encoding="utf-8")
+        index.append(f"  <sitemap><loc>{SITE}/{fname}</loc></sitemap>")
+    index.append("</sitemapindex>")
+    (ROOT / "sitemap.xml").write_text("\n".join(index) + "\n", encoding="utf-8")
+    (ROOT / "robots.txt").write_text(
+        "User-agent: *\nAllow: /\nDisallow: /api/\n\n"
+        f"Sitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
+    return total, len(groups)
+
+
+def main():
+    counts = {}
+    for p in all_pages():
+        r = process(p)
+        counts[r] = counts.get(r, 0) + 1
+    total, n = sitemaps()
+    print(counts, f"| sitemap: {total} URLs in {n} files | site url {SITE}")
+
+
+if __name__ == "__main__":
+    main()

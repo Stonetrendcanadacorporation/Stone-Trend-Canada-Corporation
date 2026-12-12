@@ -1,0 +1,747 @@
+#!/usr/bin/env python3
+"""
+Builds the new pages added in the redesign:
+
+  cabinetry.html, our-process.html, edge-profiles.html, waterfall-islands.html, outdoor-kitchens.html,
+  the-stone-journal.html and journal/*.html (educational articles)
+
+Only facts already published on the original Stone Trend site or supplied by the owner are used.
+No prices, timelines, warranties, statistics, certifications or invented offerings.
+Safe to re-run (files are overwritten with identical output).
+Usage:  python3 -I scripts/build-new-pages.py
+"""
+import importlib.util
+import pathlib
+import urllib.parse
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+_spec = importlib.util.spec_from_file_location("site_shell", pathlib.Path(__file__).with_name("site_shell.py"))
+shell = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(shell)
+
+PUBLISHED = "2026-12-12"   # date these pages were first built
+
+
+def quote_url(p, qtype=None):
+    q = ("?type=" + urllib.parse.quote(qtype)) if qtype else ""
+    return f"{p}index.html{q}#quote"
+
+
+def breadcrumb(p, trail):
+    parts = []
+    for i, (label, href) in enumerate(trail):
+        if href:
+            parts.append(f'<a href="{p}{href}">{label}</a>')
+        else:
+            parts.append(f"<span>{label}</span>")
+        if i < len(trail) - 1:
+            parts.append('<span aria-hidden="true">/</span>')
+    return '<nav class="slab-breadcrumb" aria-label="Breadcrumb">\n          ' + "\n          ".join(parts) + "\n        </nav>"
+
+
+def page(fname, title, desc, body, p="", section_id="", ptype="page", light_header=False, extra_head="", extra_main_attrs="", extra_scripts=""):
+    html = f'''<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title}</title>
+  <meta name="description" content="{desc}" />
+  <link rel="stylesheet" href="{p}css/styles.css" />
+  <link rel="preload" href="{p}fonts/heading.woff" as="font" type="font/woff" crossorigin />
+  <link rel="stylesheet" href="{p}css/redesign.css" />{extra_head}
+</head>
+
+<body>
+  {shell.header_html(p, light_header)}
+
+  <main id="page-main">
+    <section class="section section-light service-page" data-section-id="{section_id}" data-section-type="{ptype}">
+      <div class="container">
+{body}
+      </div>
+    </section>
+  </main>
+
+  {shell.footer_html(p)}
+
+  <script src="{p}js/main.js"></script>{extra_scripts}
+</body>
+
+</html>
+'''
+    out = ROOT / fname
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(html, encoding="utf-8")
+    return out
+
+
+def cta_band(p, heading, text, qtype=None, label="Request a quote", extra=""):
+    return f'''        <div class="cta-band">
+          <h2>{heading}</h2>
+          <p>{text}</p>
+          <div class="btn-row">
+            <a href="{quote_url(p, qtype)}" class="btn btn-cta">{label}</a>
+            <a href="tel:+1-905-512-5163" class="btn btn-ghost">Call +1 (905) 512-5163</a>
+            {extra}
+          </div>
+        </div>'''
+
+
+def img(p, src, alt, w, h, cls="", lazy=True):
+    try:  # use the real pixel size so layout never shifts
+        from PIL import Image
+        w, h = Image.open(ROOT / src).size
+    except Exception:
+        pass
+    c = f' class="{cls}"' if cls else ""
+    l = ' loading="lazy" decoding="async"' if lazy else ""
+    return f'<img src="{p}{src}" alt="{alt}"{c}{l} width="{w}" height="{h}">'
+
+
+K = "images/gallery/kitchen/"
+# (file, alt, caption, w, h)
+CAB_PHOTOS = [
+    (K + "white-grey-veined-countertop-white-shaker-cabinets.png",
+     "White countertop with grey veining above white shaker-style cabinets", "Grey-veined white stone with white shaker cabinets", 1024, 768),
+    (K + "white-grey-veined-countertop-navy-base-cabinets.png",
+     "White countertop with grey veining on navy base cabinets", "Light stone on navy base cabinets", 1024, 768),
+    (K + "white-gold-veined-countertop-teal-cabinets.png",
+     "White countertop with gold veining above teal cabinets", "Gold-veined white stone with teal cabinets", 1024, 768),
+    (K + "grey-white-veined-waterfall-island-cream-cabinets.png",
+     "Grey and white veined waterfall island with cream cabinets", "Waterfall island with cream cabinets", 1024, 768),
+    (K + "white-grey-veined-countertop-dark-green-cabinets.png",
+     "White countertop with grey veining and dark green cabinets", "Grey veining with dark green cabinets", 1024, 768),
+    (K + "black-white-veined-island-white-cabinets.png",
+     "Black countertop with white veining on an island beside white cabinets", "Black veined island with white cabinets", 1024, 768),
+    (K + "white-black-veined-waterfall-island-navy-base.png",
+     "White countertop with black veining forming a waterfall island with a navy base", "Black-veined white waterfall island on a navy base", 1024, 768),
+    (K + "white-grey-veined-countertop-dark-cabinets-subway-tile.png",
+     "White countertop with grey veining, dark cabinets and a subway tile backsplash", "Light stone with dark cabinets and tile", 1024, 768),
+]
+
+WF_PHOTOS = [
+    (K + "black-white-veined-waterfall-island.png", "Black waterfall island with white veining continuing down the side panel", "Veining that runs from the top down the side panel", 1024, 771),
+    (K + "long-white-waterfall-island-grey-veining.png", "Long white waterfall island with grey veining", "A long white island with soft grey veining", 1024, 768),
+    (K + "grey-natural-stone-waterfall-island.png", "Grey natural stone waterfall island", "Natural stone waterfall island", 1024, 768),
+    (K + "grey-white-veined-waterfall-island-undermount-sink.png", "Grey and white veined waterfall island with an undermount sink", "Waterfall island with an undermount sink cutout", 1024, 768),
+]
+
+
+def photo_grid(p, photos, first_eager=False):
+    items = []
+    for f, alt, cap, w, h in photos:
+        items.append(f'            <li><figure>{img(p, f, alt, w, h)}<figcaption>{cap}</figcaption></figure></li>')
+    return '<ul class="photo-grid">\n' + "\n".join(items) + "\n          </ul>"
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# CABINETRY
+# ---------------------------------------------------------------------------------------------------------------------
+def build_cabinetry():
+    p = ""
+    body = f'''        {breadcrumb(p, [("Home", "index.html"), ("Cabinets", None), ("Cabinetry", None)])}
+        <div class="section-header" data-animate="fade-up">
+          <p class="eyebrow">Cabinetry</p>
+          <h1 class="catalogue-title">Kitchen Cabinets and Stone Countertops, Designed Together</h1>
+          <p class="page-lede">Complete your kitchen with cabinetry and stone surfaces designed to work together. Explore finishes, colours and configurations that complement your space, with our team in Richmond Hill serving Toronto and the GTA.</p>
+          <div class="btn-row">
+            <a href="{quote_url(p, "Cabinetry")}" class="btn btn-cta">Request a cabinetry consultation</a>
+            <a href="#projects" class="btn btn-ghost-dark">See cabinets with stone</a>
+          </div>
+        </div>
+        <figure class="hero-photo hero-photo--cab">
+          {img(p, "images/redesign/white-kitchen-cabinets-black-zebra-quartz-countertop.webp", "White high-gloss kitchen cabinets with a black zebra quartz countertop island", 900, 900, lazy=False)}
+        </figure>
+
+        <div class="material-guide service-guide">
+          <h2>Why plan cabinets and countertops together</h2>
+          <p>Cabinets and countertops are the two largest surfaces in a kitchen, and they are noticed together. Choosing them at the same time means the colour, veining and hardware work as one design, instead of being matched afterwards. If you are searching for kitchen cabinets and countertops in Toronto or the GTA, this is the idea we start from.</p>
+          <div class="services-grid material-guide-grid">
+            <div class="info-card"><h3>Colour and tone</h3><p>A white, grey, navy, green or wood-grain cabinet changes how a slab reads. Seeing the cabinet finish and the stone side by side avoids surprises.</p></div>
+            <div class="info-card"><h3>Veining and pattern</h3><p>A busy, boldly veined slab usually looks calmer over simple cabinet doors, while a quiet slab can carry a richer cabinet finish.</p></div>
+            <div class="info-card"><h3>Hardware and fixtures</h3><p>Pulls, handles, faucets and sinks complete the picture. Settling the metal tones early keeps the whole kitchen consistent.</p></div>
+            <div class="info-card"><h3>Layout and storage</h3><p>Islands, peninsulas and appliance runs affect both the cabinet layout and the stone. Planning them together avoids awkward seams and cutouts.</p></div>
+          </div>
+
+          <h2 id="styles">Styles and finishes</h2>
+          <p>Tell us the look you are after, whether that is clean white shaker doors, deep navy or green, warm wood grain or something sleek and handleless, and we will go through the finishes and configurations that are available for your kitchen. The kitchens below show some of the combinations we have fabricated and installed stone for.</p>
+          <p class="note-small">Available cabinet styles, colours and finishes are confirmed with you during your consultation.</p>
+
+          <h2>What we can help you plan</h2>
+          <ul>
+            <li>Kitchen cabinets and kitchen island cabinets, with stone selected to suit</li>
+            <li>Countertops and full-height backsplashes in <a href="quartz-slabs.html">quartz</a>, <a href="quartzite-slabs.html">quartzite</a>, <a href="granite-slabs.html">granite</a>, <a href="marble-slabs.html">marble</a>, <a href="porcelain-slabs.html">porcelain</a> or <a href="sintered-stone-slabs.html">sintered stone</a></li>
+            <li><a href="waterfall-islands.html">Waterfall islands</a> that carry the stone down to the floor</li>
+            <li>Sink and cooktop cutouts matched to your fixtures, including <a href="sinks.html">sinks from our catalogue</a></li>
+            <li>Bathrooms: <a href="bathroom-vanities.html">vanity countertops</a> cut to your cabinet. Ask us about cabinetry for the room when you get in touch.</li>
+          </ul>
+
+          <h2 id="projects">Cabinets and countertops together</h2>
+          <p>A selection of kitchens with Stone Trend countertops, shown with the cabinetry they sit on. These are real installations, so you can judge how colour and veining pair up in a finished room.</p>
+          {photo_grid(p, CAB_PHOTOS)}
+          <p class="note-small">Photographs show countertops fabricated and installed by Stone Trend. Cabinet details are confirmed project by project.</p>
+
+          <h2>How a cabinetry consultation works</h2>
+          <ol class="service-steps">
+            <li><strong>Tell us about the room.</strong> Send a photo, a drawing or a rough idea through the quote form and choose Cabinetry as the project type.</li>
+            <li><strong>Choose finishes and stone together.</strong> We compare cabinet finishes and slabs side by side so the combination works as one kitchen.</li>
+            <li><strong>Measure.</strong> We review your layout and send a proposal. Your countertops are templated on site once the cabinets are in place, so the stone fits the finished run exactly.</li>
+            <li><strong>Install.</strong> We deliver and install the stone, then review the finished work with you.</li>
+          </ol>
+          <p>For the full workflow from slab selection to final inspection, see <a href="our-process.html">our process</a>.</p>
+
+          <h2>Where we work</h2>
+          <p>Our office is at 40 West Beaver Creek Rd, Richmond Hill, in association with Lucent Quartz. We work with homeowners looking for kitchen cabinetry in Toronto and kitchen cabinets across the GTA, including Richmond Hill and Markham. See the full list of <a href="areas-we-service.html">areas we service</a>.</p>
+
+          <h2>Cabinetry questions</h2>
+          <div class="faq-lite">
+            <details><summary>Do you also offer kitchen cabinets?</summary><p>Yes. Choose Cabinetry in the quote form and tell us about the room.</p></details>
+            <details><summary>Can cabinets and countertops be coordinated?</summary><p>That is the idea: picking cabinet finishes and stone together, so colours, hardware and veining work as one kitchen.</p></details>
+            <details><summary>When are the countertops measured?</summary><p>Final measurements are taken on site when we template your space, once the cabinets are installed and before the stone is fabricated.</p></details>
+            <details><summary>How much do cabinets cost?</summary><p>Every kitchen is different, so we quote each project individually. We review your layout and send a proposal.</p></details>
+          </div>
+
+          <div id="consultation">
+{cta_band(p, "Request a cabinetry consultation", "Tell us about your kitchen and we will help you plan cabinets and stone together. A photo or a rough idea is enough to start.", "Cabinetry", "Request a consultation", '<a href="mailto:info@stonetrendcanada.com" class="btn btn-ghost">Email us</a>')}
+          </div>
+          <ul class="contact-list note-small">
+            <li>40 West Beaver Creek Rd, Richmond Hill, ON L4B 3K1</li>
+            <li>Monday to Friday 10 am to 6 pm, Saturday 10 am to 5 pm, closed Sunday</li>
+          </ul>
+        </div>'''
+    return page("cabinetry.html",
+                "Kitchen Cabinets &amp; Countertops in Toronto &amp; the GTA | Stone Trend",
+                "Kitchen cabinetry and stone countertops planned together. Request a cabinetry consultation with Stone Trend in Richmond Hill, serving Toronto, the GTA and Markham.",
+                body, p, "cabinetry", "service")
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# PROCESS
+# ---------------------------------------------------------------------------------------------------------------------
+def build_process():
+    p = ""
+    body = f'''        {breadcrumb(p, [("Home", "index.html"), ("Company", None), ("Our Process", None)])}
+        <div class="section-header" data-animate="fade-up">
+          <p class="eyebrow">Our process</p>
+          <h1 class="catalogue-title">How Stone Trend Works, From Slab to Installation</h1>
+          <p class="page-lede">Four steps to a new counter. Here is what happens inside each one, so you know what to expect before you start.</p>
+          <div class="btn-row"><a href="{quote_url(p)}" class="btn btn-cta">Request a quote</a></div>
+        </div>
+
+        <div class="material-guide service-guide">
+          <ol class="process-list">
+            <li>
+              <h3>Pick your stone</h3>
+              <p>Browse the collections, see the actual slab, and tell us what you like. A photo or a rough idea is enough to start.</p>
+              <ul>
+                <li><strong>Material selection.</strong> Compare quartz, quartzite, marble, granite, porcelain, sintered stone, natural stone, onyx and travertine on our <a href="materials.html">materials page</a>. We help you weigh looks, care and where the stone will be used.</li>
+                <li><strong>Slab viewing.</strong> With natural stone we recommend seeing the actual slab, because colour and veining vary from slab to slab. Our office is at 40 West Beaver Creek Rd in Richmond Hill, in association with Lucent Quartz. <a href="index.html#contact">Get in touch</a> to arrange a time.</li>
+              </ul>
+            </li>
+            <li>
+              <h3>Measure</h3>
+              <p>We review your layout and send a proposal. Before fabrication, we template your space on site.</p>
+              <ul>
+                <li><strong>Quotation.</strong> Share your plans or drawings and tell us the material and the rooms involved. Your proposal comes with a schedule.</li>
+                <li><strong>Measurements and templating.</strong> Once the cabinets are installed, we measure on site and create an accurate template of your countertops. We also confirm the details that make a countertop feel custom: edge profile, sink and cooktop cutouts, thickness, and where the seams fall.</li>
+              </ul>
+            </li>
+            <li>
+              <h3>Cut and finish</h3>
+              <p>Your slab is laid out digitally, cut on CNC and waterjet machines, and finished by hand.</p>
+              <ul>
+                <li><strong>Digital slab layout.</strong> We plan seam locations and vein direction before any cutting, so the finished countertop flows naturally.</li>
+                <li><strong>CNC fabrication and waterjet cutting.</strong> Each piece is cut to your template, with cutouts for sinks, cooktops and faucets made to your fixture specifications.</li>
+                <li><strong>Edge and hand finishing.</strong> Edges are shaped to the <a href="edge-profiles.html">profile you chose</a>, then finished by hand.</li>
+              </ul>
+            </li>
+            <li>
+              <h3>Install</h3>
+              <p>We deliver, install and review the finished work with you. Then you cook.</p>
+              <ul>
+                <li><strong>Delivery and installation.</strong> Our installers set and level the countertops and seal them where the material requires it.</li>
+                <li><strong>Final review.</strong> We walk through the finished work with you, and explain how to care for your stone.</li>
+              </ul>
+            </li>
+          </ol>
+
+          <h2>What to have ready</h2>
+          <ul>
+            <li>Photos, drawings or a rough layout of the room</li>
+            <li>The material or look you have in mind, if you have one (<a href="quartz-slabs.html">quartz</a>, <a href="marble-slabs.html">marble</a>, <a href="porcelain-slabs.html">porcelain</a> and so on)</li>
+            <li>Sink, faucet and cooktop specifications, if you have chosen them</li>
+            <li>Any questions about care, edges or seams. We are happy to go through them.</li>
+          </ul>
+
+          <h2>Related</h2>
+          <ul class="related-list">
+            <li><a href="kitchen-countertops.html">Kitchen countertops</a></li>
+            <li><a href="cabinetry.html">Cabinetry and stone, planned together</a></li>
+            <li><a href="journal/how-countertop-templating-works.html">How countertop templating works</a></li>
+            <li><a href="index.html#faq">Frequently asked questions</a></li>
+          </ul>
+{cta_band(p, "Ready to start?", "Send us your layout or drawings and we will help you choose the right material and prepare a proposal for supply, fabrication and installation.")}
+        </div>'''
+    return page("our-process.html",
+                "Our Process: From Slab Selection to Installation | Stone Trend",
+                "How Stone Trend works: pick your stone, measure and template on site, digital layout, CNC and waterjet cutting, hand finishing and installation across Toronto and the GTA.",
+                body, p, "our-process", "process")
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# EDGE PROFILES
+# ---------------------------------------------------------------------------------------------------------------------
+EDGES = [
+    ("Eased", "Square, softened corners",
+     '<line x1="-4" y1="12" x2="88" y2="12"/><path d="M0 12H76Q80 12 80 16V44Q80 48 76 48H0Z"/>',
+     "A square edge with the sharp corner taken off. It reads clean and modern and keeps the slab looking thin and crisp.",
+     "Contemporary kitchens, minimal designs, waterfall islands."),
+    ("Bevel", "A clean angled cut",
+     '<line x1="-4" y1="12" x2="88" y2="12"/><path d="M0 12H68L80 24V48H0Z"/>',
+     "A straight angled cut along the top edge. It adds a fine shadow line without softening the look.",
+     "Modern and transitional spaces where you want a defined edge."),
+    ("Half Bullnose", "Rounded on top",
+     '<line x1="-4" y1="12" x2="88" y2="12"/><path d="M0 12H60A20 20 0 0 1 80 32V48H0Z"/>',
+     "The top edge is rounded over while the bottom stays square. It feels softer to the touch and is a familiar, forgiving choice.",
+     "Family kitchens, islands with seating, vanities."),
+    ("Full Bullnose", "Rounded top and bottom",
+     '<line x1="-4" y1="12" x2="88" y2="12"/><path d="M0 12H62A18 18 0 0 1 62 48H0Z"/>',
+     "Fully rounded from top to bottom for a soft, substantial look.",
+     "Traditional and transitional kitchens, thicker-looking countertops."),
+    ("Ogee", "A carved S-curve",
+     '<line x1="-4" y1="12" x2="88" y2="12"/><path d="M0 12H62C72 12 70 24 76 27C82 30 80 37 80 40V48H0Z"/>',
+     "A carved S-shaped profile with a decorative, layered shadow line.",
+     "Traditional and classic interiors, fireplace surrounds."),
+]
+
+
+def build_edges():
+    p = ""
+    cards = []
+    for name, tag, svg, desc, suits in EDGES:
+        cards.append(f'''          <article class="edge-card">
+            <svg viewBox="-4 4 92 52" role="img" aria-label="{name} edge cross-section">{svg}</svg>
+            <h3>{name}</h3>
+            <p><em>{tag}</em></p>
+            <p>{desc}</p>
+            <p class="suits"><b>Often chosen for:</b> {suits}</p>
+          </article>''')
+    body = f'''        {breadcrumb(p, [("Home", "index.html"), ("Services", "index.html#services"), ("Edge Profiles", None)])}
+        <div class="section-header" data-animate="fade-up">
+          <p class="eyebrow">Edge profiles</p>
+          <h1 class="catalogue-title">Countertop Edge Profiles: A Plain-English Guide</h1>
+          <p class="page-lede">The edge changes the whole look. Here are the profiles shown in cross-section, with a straightforward note on what each one looks and feels like.</p>
+          <div class="btn-row"><a href="{quote_url(p)}" class="btn btn-cta">Request a quote</a></div>
+        </div>
+
+        <div class="material-guide service-guide">
+          <h2>The five profiles</h2>
+          <p>Drawn side-on, with the countertop surface along the top.</p>
+          <div class="edge-guide">
+{chr(10).join(cards)}
+          </div>
+
+          <h2>Mitred edges</h2>
+          <p>A mitred edge joins two pieces at an angle so the stone looks thicker and the veining wraps around the corner. It is the technique behind a <a href="waterfall-islands.html">waterfall island</a>, where the slab continues down the side to the floor.</p>
+
+          <h2>How to choose</h2>
+          <ul>
+            <li><strong>Think about the room.</strong> Square and clean edges suit modern kitchens. Rounded and carved edges suit softer or more traditional ones.</li>
+            <li><strong>Think about use.</strong> Edges that are rounded over feel gentler on an island where people lean or sit.</li>
+            <li><strong>Check material and thickness.</strong> Which edges suit a slab depends on the material and the thickness you choose, so ask us before you decide.</li>
+            <li><strong>Custom profiles.</strong> If you want something that is not shown here, ask. We can discuss custom edge profiles for your project.</li>
+          </ul>
+          <p>We confirm your edge with you before fabrication. For more on choosing, read <a href="journal/choosing-a-countertop-edge-profile.html">Choosing a countertop edge profile</a> in The Stone Journal.</p>
+
+          <h2>Related</h2>
+          <ul class="related-list">
+            <li><a href="kitchen-countertops.html">Kitchen countertops</a></li>
+            <li><a href="bathroom-vanities.html">Bathroom vanities</a></li>
+            <li><a href="fireplace-surrounds.html">Fireplace surrounds</a></li>
+            <li><a href="our-process.html">Our process</a></li>
+          </ul>
+{cta_band(p, "Not sure which edge suits your kitchen?", "Tell us about the room and the material you like, and we will talk you through the options before anything is cut.")}
+        </div>'''
+    return page("edge-profiles.html",
+                "Countertop Edge Profiles: Eased, Bevel, Bullnose, Ogee | Stone Trend",
+                "Compare countertop edge profiles: eased, bevel, half bullnose, full bullnose and ogee. A plain-English guide from Stone Trend in Richmond Hill, serving Toronto and the GTA.",
+                body, p, "edge-profiles", "guide")
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# WATERFALL ISLANDS
+# ---------------------------------------------------------------------------------------------------------------------
+def build_waterfall():
+    p = ""
+    body = f'''        {breadcrumb(p, [("Home", "index.html"), ("Services", "index.html#services"), ("Waterfall Islands", None)])}
+        <div class="section-header" data-animate="fade-up">
+          <p class="eyebrow">Waterfall islands</p>
+          <h1 class="catalogue-title">Custom Waterfall Kitchen Islands in Toronto and the GTA</h1>
+          <p class="page-lede">We fabricate mitred waterfall edges that carry the slab down to the floor, with the veining continuing down the side panels.</p>
+          <div class="btn-row"><a href="{quote_url(p, "Waterfall island")}" class="btn btn-cta">Request a quote</a></div>
+        </div>
+        <figure class="hero-photo">
+          {img(p, K + "black-white-veined-waterfall-island.png", "Black waterfall island with white veining continuing down the side panel", 1024, 771, lazy=False)}
+        </figure>
+
+        <div class="material-guide service-guide">
+          <h2>What makes it a waterfall island</h2>
+          <p>On a waterfall island the countertop does not stop at the edge. The stone turns the corner and continues down to the floor as one or two side panels, so the island looks like a single block of stone. The corner is a mitred joint, cut so the veining carries around it.</p>
+
+          <h2>Choosing the stone</h2>
+          <p>Veining is the star of a waterfall, so look closely at the slab itself.</p>
+          <ul>
+            <li><strong>Bold or soft veining.</strong> Dramatic veining makes a strong statement down the side. Quieter patterns give a calmer, more uniform island.</li>
+            <li><strong>Natural or engineered.</strong> <a href="quartzite-slabs.html">Quartzite</a> is a popular choice for statement islands and waterfall edges. <a href="marble-slabs.html">Marble</a> brings classic character but is softer. <a href="quartz-slabs.html">Quartz</a>, <a href="porcelain-slabs.html">porcelain</a> and <a href="sintered-stone-slabs.html">sintered stone</a> offer more consistent patterns.</li>
+            <li><strong>See the slab.</strong> With natural stone, colour and veining vary from slab to slab, so we recommend viewing the actual slab.</li>
+          </ul>
+
+          <h2>Planning details</h2>
+          <div class="services-grid material-guide-grid">
+            <div class="info-card"><h3>Vein matching</h3><p>We lay the slab out digitally and plan seams and vein direction so the pattern flows from the top onto the side panel.</p></div>
+            <div class="info-card"><h3>Seating overhang</h3><p>Tell us if the island will have stools. We plan the overhang for seating and breakfast bars as part of the layout.</p></div>
+            <div class="info-card"><h3>Sinks and cooktops</h3><p>Cutouts are made to your fixture specifications. Browse the <a href="sinks.html">sink catalogue</a> or tell us what you have chosen.</p></div>
+            <div class="info-card"><h3>Templating</h3><p>Once your cabinets are installed we measure on site, so the stone fits the finished island exactly.</p></div>
+          </div>
+
+          <h2>Waterfall islands we have fabricated</h2>
+          {photo_grid(p, WF_PHOTOS)}
+
+          <h2>Related</h2>
+          <ul class="related-list">
+            <li><a href="kitchen-countertops.html">Kitchen countertops</a></li>
+            <li><a href="kitchen-backsplashes.html">Full-height backsplashes</a> cut from the same slab</li>
+            <li><a href="cabinetry.html">Cabinetry and stone, planned together</a></li>
+            <li><a href="journal/choosing-a-waterfall-kitchen-island.html">Choosing a waterfall kitchen island</a></li>
+            <li><a href="edge-profiles.html">Edge profiles</a></li>
+          </ul>
+{cta_band(p, "Planning a waterfall island?", "Send us your layout or a photo of the room and we will help you choose the slab and prepare a quote for supply, fabrication and installation.", "Waterfall island")}
+        </div>'''
+    return page("waterfall-islands.html",
+                "Custom Waterfall Kitchen Islands in Toronto &amp; the GTA | Stone Trend",
+                "Mitred waterfall islands with veining that flows down the side panels, fabricated and installed in quartz, quartzite, marble, porcelain and sintered stone across Toronto and the GTA.",
+                body, p, "waterfall-islands", "service")
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# OUTDOOR KITCHENS
+# ---------------------------------------------------------------------------------------------------------------------
+def build_outdoor():
+    p = ""
+    body = f'''        {breadcrumb(p, [("Home", "index.html"), ("Services", "index.html#services"), ("Outdoor Kitchens", None)])}
+        <div class="section-header" data-animate="fade-up">
+          <p class="eyebrow">Outdoor kitchens</p>
+          <h1 class="catalogue-title">Outdoor Kitchen Countertops in Toronto and the GTA</h1>
+          <p class="page-lede">Outdoor kitchens need a surface that can handle sun, weather and heavy use. We supply and fabricate stone countertops for outdoor kitchens across Toronto and the GTA.</p>
+          <div class="btn-row"><a href="{quote_url(p, "Outdoor kitchen")}" class="btn btn-cta">Request a quote</a></div>
+        </div>
+
+        <div class="material-guide service-guide">
+          <h2>Choosing a material for outdoors</h2>
+          <p>Not every countertop material is made for the outdoors. Quartz is made for indoor use, so for outdoor kitchens or sunny spots we point homeowners to the options below.</p>
+          <div class="services-grid material-guide-grid">
+            <div class="info-card">
+              <figure class="service-figure">{img(p, "images/redesign/mat-granite.webp", "Sample of granite, a hard-wearing natural stone", 800, 600)}</figure>
+              <h3>Granite</h3>
+              <p>A hard-wearing natural stone with a wide range of colours and movement. A common choice for high-use kitchens, indoors and out. Seal it from time to time. <a href="granite-slabs.html">View granite slabs</a>.</p>
+            </div>
+            <div class="info-card">
+              <figure class="service-figure">{img(p, "images/redesign/mat-sintered.webp", "Sample of sintered stone, a resin-free large-format surface", 800, 600)}</figure>
+              <h3>Sintered stone</h3>
+              <p>A resin-free surface made by fusing natural minerals under extreme heat and pressure, with high heat, scratch and UV resistance. <a href="sintered-stone-slabs.html">View sintered stone slabs</a>.</p>
+            </div>
+          </div>
+
+          <h2>What we plan with you</h2>
+          <ul>
+            <li>Countertop layout for your outdoor cabinetry or masonry base</li>
+            <li>Cutouts for sinks and cooktops, made to your fixture specifications</li>
+            <li>Edge profile and thickness, confirmed before fabrication (see <a href="edge-profiles.html">edge profiles</a>)</li>
+            <li>On-site measurements and templating before the stone is cut</li>
+          </ul>
+          <p>Tell us what you have in mind and we will go through the material options for your space.</p>
+
+          <h2>Related</h2>
+          <ul class="related-list">
+            <li><a href="kitchen-countertops.html">Kitchen countertops</a></li>
+            <li><a href="materials.html">All materials</a></li>
+            <li><a href="our-process.html">Our process</a></li>
+          </ul>
+{cta_band(p, "Planning an outdoor kitchen?", "Send us a photo or sketch of the space and the look you want, and we will help you choose a suitable stone and prepare a quote.", "Outdoor kitchen")}
+        </div>'''
+    return page("outdoor-kitchens.html",
+                "Outdoor Kitchen Countertops in Toronto &amp; the GTA | Stone Trend",
+                "Granite and sintered stone countertops for outdoor kitchens, supplied, fabricated and installed by Stone Trend across Toronto and the GTA.",
+                body, p, "outdoor-kitchens", "service")
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# JOURNAL
+# ---------------------------------------------------------------------------------------------------------------------
+ARTICLES = []   # (slug, category, title, summary, meta description, body html)
+
+
+def art(slug, category, title, summary, desc, body):
+    ARTICLES.append((slug, category, title, summary, desc, body))
+
+
+art("quartz-vs-quartzite", "Materials", "Quartz vs Quartzite: What's the Difference?",
+    "The names are almost identical, but the two materials are not. Here is how they differ in make-up, look, care and where they work best.",
+    "Quartz vs quartzite countertops explained: how each is made, how they look, how to care for them and which suits your kitchen.",
+    '''<p>Quartz and quartzite sound like the same thing, and they are often confused. They are two different materials with different strengths. Knowing the difference makes it much easier to choose.</p>
+<h2>What each one is</h2>
+<p><strong>Quartz</strong> is engineered. It is made from ground quartz and resin, so colour and pattern stay consistent from slab to slab. <strong>Quartzite</strong> is a natural stone formed from compressed sandstone. It often looks like marble but is harder than granite, and every slab is one of a kind.</p>
+<div class="compare-wrap"><table class="compare">
+<thead><tr><th></th><th>Quartz</th><th>Quartzite</th></tr></thead>
+<tbody>
+<tr><th>Made from</th><td>Ground quartz and resin</td><td>Natural stone, compressed sandstone</td></tr>
+<tr><th>Look</th><td>Consistent colour and pattern</td><td>Natural veining, no two slabs alike</td></tr>
+<tr><th>Sealing</th><td>Non-porous, no sealing needed</td><td>Should be sealed</td></tr>
+<tr><th>Heat</th><td>Use trivets and keep hot pans off it</td><td>Good heat and scratch resistance</td></tr>
+<tr><th>Where</th><td>Busy kitchens, islands, vanities. Made for indoor use</td><td>Kitchen countertops, waterfall islands</td></tr>
+</tbody></table></div>
+<h2>How to decide</h2>
+<ul>
+<li><strong>You want predictability.</strong> Choose quartz. What you see in the sample is very close to what you get, and day-to-day care is simple.</li>
+<li><strong>You want natural character.</strong> Choose quartzite. It can give you the look of marble with more hardness, and a slab no one else will have.</li>
+<li><strong>You care about sealing.</strong> Quartz does not need it. Quartzite should be sealed, and sealing needs vary by slab, so we advise on care.</li>
+</ul>
+<p>Because quartzite colour and veining vary, we recommend seeing the actual slab before it is cut.</p>
+<p>Browse <a href="../quartz-slabs.html">quartz slabs</a> and <a href="../quartzite-slabs.html">quartzite slabs</a>, or read about <a href="../kitchen-countertops.html">kitchen countertops</a>.</p>''')
+
+art("granite-vs-quartz-countertops", "Materials", "Granite vs Quartz Countertops: Which to Choose?",
+    "A natural stone and an engineered surface, compared on appearance, care, heat and where each one works best.",
+    "Granite vs quartz countertops compared on look, care, heat and use, from Stone Trend in Richmond Hill serving Toronto and the GTA.",
+    '''<p>Granite and quartz are two of the most popular countertop materials, and for good reasons. They suit different homeowners.</p>
+<h2>Appearance</h2>
+<p>Granite is dense natural stone with mineral depth, from solid blacks to busy, crystalline patterns. No two slabs are the same. Quartz is engineered from ground quartz and resin, so colour and pattern are consistent from slab to slab, including many marble-look designs and solid colours.</p>
+<h2>Care</h2>
+<p>Granite should be sealed from time to time. Quartz is non-porous and does not need sealing. With either, use a trivet for hot pans. Quartz in particular should be kept away from direct heat.</p>
+<h2>Everyday durability</h2>
+<p>Granite is a hard-wearing natural stone and a durable, heat-tolerant choice for busy family kitchens. Quartz is easy to live with in a busy kitchen because it is non-porous and consistent.</p>
+<h2>Indoors and outdoors</h2>
+<p>Quartz is made for indoor use. Granite is also used for outdoor kitchens, along with sintered stone. See <a href="../outdoor-kitchens.html">outdoor kitchens</a>.</p>
+<h2>A simple way to choose</h2>
+<ul>
+<li>If you want a specific, consistent look, start with quartz.</li>
+<li>If you want natural depth and are happy to seal occasionally, start with granite.</li>
+<li>If you are drawn to a particular slab, view it in person. Natural stone varies.</li>
+</ul>
+<p>Browse <a href="../granite-slabs.html">granite slabs</a> and <a href="../quartz-slabs.html">quartz slabs</a>, or compare everything on the <a href="../materials.html">materials page</a>.</p>''')
+
+art("porcelain-vs-sintered-stone", "Materials", "Porcelain vs Sintered Stone: Large Slabs Compared",
+    "Both are dense, mineral-based and made in large sizes. Here is how they differ and where each is used.",
+    "Porcelain vs sintered stone: how large-format slabs differ, and where each works best for countertops, shower walls, backsplashes and floors.",
+    '''<p>Porcelain and sintered stone are often mentioned together. Both are dense, mineral-based surfaces made in large formats, with far fewer seams than traditional stone.</p>
+<h2>Sintered stone</h2>
+<p>Sintered stone is a resin-free mineral slab made by fusing natural minerals under extreme heat and pressure. It is chosen for countertops, full-height backsplashes and cladding, and is known for high heat, scratch and UV resistance. It comes in large-format slabs, in matte and polished finishes.</p>
+<h2>Porcelain</h2>
+<p>Porcelain comes as slabs and tiles, with stone and marble looks. It is widely used for shower walls, backsplashes and floors. It stands up to moisture and stains, and large slabs mean fewer grout lines. Slabs suit counters and walls, while tiles suit floors.</p>
+<h2>Where each one fits</h2>
+<div class="compare-wrap"><table class="compare">
+<thead><tr><th>Project</th><th>Often a good fit</th></tr></thead>
+<tbody>
+<tr><td>Countertops and islands</td><td>Sintered stone or porcelain slabs</td></tr>
+<tr><td>Full-height backsplashes</td><td>Either, to carry the pattern up the wall</td></tr>
+<tr><td>Shower walls</td><td>Porcelain slabs</td></tr>
+<tr><td>Floors</td><td>Porcelain tiles</td></tr>
+<tr><td>Outdoor kitchens</td><td>Sintered stone</td></tr>
+</tbody></table></div>
+<p>Neither needs sealing, because both are non-porous. If you are unsure, tell us what you are building and we will recommend the better fit.</p>
+<p>Browse <a href="../porcelain-slabs.html">porcelain slabs and tiles</a>, <a href="../sintered-stone-slabs.html">sintered stone slabs</a> and <a href="../porcelain-shower-walls.html">porcelain shower walls</a>.</p>''')
+
+art("choosing-a-countertop-edge-profile", "Design", "Choosing a Countertop Edge Profile",
+    "Eased, bevel, half bullnose, full bullnose or ogee. A short guide to picking the edge that suits your kitchen.",
+    "How to choose a countertop edge profile: eased, bevel, half bullnose, full bullnose and ogee explained in plain English.",
+    '''<p>The edge is a small detail with a big effect. It changes how a countertop looks, how it feels under your hand and how it suits the room.</p>
+<h2>The five profiles</h2>
+<ul>
+<li><strong>Eased.</strong> A square edge with softened corners. Clean and modern.</li>
+<li><strong>Bevel.</strong> A clean angled cut along the top edge.</li>
+<li><strong>Half bullnose.</strong> Rounded on top, square underneath. Softer to the touch.</li>
+<li><strong>Full bullnose.</strong> Rounded top and bottom for a soft, substantial look.</li>
+<li><strong>Ogee.</strong> A carved S-curve, traditional in feel.</li>
+</ul>
+<h2>Questions to ask yourself</h2>
+<ul>
+<li>Is the room modern, transitional or traditional? Square edges lean modern. Rounded and carved ones lean softer and more traditional.</li>
+<li>Will the island have seating? Rounded-over edges are gentler where people lean or sit.</li>
+<li>What is the material and thickness? These affect which edges suit the slab, so confirm them with us before you decide.</li>
+</ul>
+<p>We confirm your edge with you before fabrication. See all five drawn in cross-section in our <a href="../edge-profiles.html">edge profile guide</a>, or learn about mitred edges on <a href="../waterfall-islands.html">waterfall islands</a>.</p>''')
+
+art("choosing-a-waterfall-kitchen-island", "Design", "Choosing a Waterfall Kitchen Island",
+    "What to think about before you commit to a waterfall: the slab, the veining, the layout and the details.",
+    "What to consider when choosing a waterfall kitchen island: slab and veining, seating, sinks and templating.",
+    '''<p>A waterfall island continues the countertop down the sides to the floor, so the island looks like one piece of stone. It is a bold choice. A few decisions make it a good one.</p>
+<h2>Start with the slab</h2>
+<p>The veining runs down the side panel, so the pattern is visible from two directions. Bold veining makes a dramatic statement. Quieter patterns look calmer. View the actual slab, because natural stone varies from slab to slab.</p>
+<h2>Pick a material that suits the job</h2>
+<p>Quartzite is popular for statement islands. Marble has classic character but is softer and can etch from acids like lemon juice. Quartz, porcelain and sintered stone give more consistent patterns.</p>
+<h2>Plan the layout</h2>
+<ul>
+<li><strong>Seating.</strong> Decide whether you want stools and plan the overhang for them.</li>
+<li><strong>Sink or cooktop.</strong> Cutouts are matched to your fixture specifications.</li>
+<li><strong>Seams.</strong> On large islands we plan where seams fall and how veining continues across them.</li>
+</ul>
+<h2>Measure at the right time</h2>
+<p>We template on site once your cabinets are installed, so the stone fits the finished island.</p>
+<p>See <a href="../waterfall-islands.html">waterfall islands</a> we have fabricated, or read about <a href="../kitchen-countertops.html">kitchen countertops</a>.</p>''')
+
+art("full-height-stone-backsplashes", "Design", "Full-Height Stone Backsplashes: A Guide",
+    "Carry the countertop up the wall for one continuous look. Here is what to know before you choose.",
+    "Full-height stone backsplashes explained: matching your countertop, material choices and planning behind the range and under windows.",
+    '''<p>A full-height backsplash runs from the countertop to the underside of the upper cabinets, or all the way to the ceiling. Cut from the same material as the countertop, it carries the stone up the wall for one continuous look.</p>
+<h2>Why choose one</h2>
+<ul>
+<li><strong>A seamless look.</strong> The veining and colour match the counter.</li>
+<li><strong>Fewer lines.</strong> Large slabs mean far fewer joints than tile and grout.</li>
+<li><strong>A focal point.</strong> Behind the range, a dramatic slab can really be seen.</li>
+</ul>
+<h2>Materials</h2>
+<p>Quartz, quartzite, marble, natural stone, porcelain and sintered stone can all be used. Large-format porcelain and sintered stone slabs are popular for walls. If you choose marble, remember acids can etch it.</p>
+<h2>Planning details</h2>
+<ul>
+<li>Outlets, switches and range hood positions need to be marked before the stone is cut.</li>
+<li>Windows and corners are templated on site.</li>
+<li>Where you want a pattern to flow from counter to wall, we plan the layout digitally.</li>
+</ul>
+<p>See our <a href="../kitchen-backsplashes.html">kitchen backsplash</a> page, or browse <a href="../materials.html">all materials</a>.</p>''')
+
+art("matching-countertops-with-kitchen-cabinets", "Design", "Matching Countertops with Kitchen Cabinets",
+    "How to choose cabinet colour and stone as a pair, so the kitchen feels designed rather than assembled.",
+    "How to match countertops with kitchen cabinets: colour, veining, hardware and finishes that work together.",
+    '''<p>The most successful kitchens treat cabinets and countertops as a pair. Here are a few ways to choose them together.</p>
+<h2>Balance bold and quiet</h2>
+<p>If the stone has strong veining, keep the cabinets simple. If the stone is quiet, you can afford a richer cabinet colour or a wood grain.</p>
+<h2>Look at undertones</h2>
+<p>White is not just white. Cabinet whites and stone whites can lean warm or cool, and putting them side by side shows whether they agree.</p>
+<h2>Decide on dark or light</h2>
+<ul>
+<li><strong>Light stone on dark cabinets</strong> gives contrast and makes the counter pop.</li>
+<li><strong>Dark stone on light cabinets</strong> gives a graphic, modern look.</li>
+<li><strong>Tone on tone</strong> feels calm and cohesive.</li>
+</ul>
+<h2>Do not forget hardware</h2>
+<p>Handles, pulls and faucets set the tone. Choose the metal finish early so the rest of the room follows.</p>
+<h2>See them together</h2>
+<p>Colours change with light. Compare finishes and slabs side by side, in the room's light, before you decide. Our <a href="../cabinetry.html">cabinetry page</a> shows kitchens with different pairings, and you can request a cabinetry consultation there.</p>''')
+
+art("how-countertop-templating-works", "Process", "How Countertop Templating Works",
+    "Templating is when your space is measured on site. Here is what happens, and why it comes after your cabinets are in.",
+    "How countertop templating works: on-site measurement, planning seams and cutouts, and what to prepare before your template appointment.",
+    '''<p>Templating is the step that turns a plan into a countertop that fits. It happens before fabrication, in your home.</p>
+<h2>Why it comes after the cabinets</h2>
+<p>Once your cabinets are installed, we measure on site and create an accurate template of your countertops. Measuring the finished cabinets means the stone matches what is actually there, not what was drawn.</p>
+<h2>What is decided</h2>
+<ul>
+<li><strong>Edges</strong> and thickness</li>
+<li><strong>Cutouts</strong> for sinks, cooktops, faucets and soap dispensers, matched to your fixtures</li>
+<li><strong>Seams</strong> and vein direction, which we plan so the finished countertop flows naturally</li>
+</ul>
+<h2>What to have ready</h2>
+<ul>
+<li>Your sink, faucet and cooktop specifications, if chosen</li>
+<li>Your chosen material and edge, or questions about them</li>
+</ul>
+<h2>What happens next</h2>
+<p>Your slab is laid out digitally, cut on CNC and waterjet machines and finished by hand. Then we deliver and install. See <a href="../our-process.html">our process</a> for every step.</p>''')
+
+art("caring-for-natural-stone", "Care", "Caring for Natural Stone Countertops",
+    "Marble, granite, quartzite and travertine each have their own habits. Here are the basics for keeping them looking good.",
+    "How to care for natural stone countertops: sealing, spills, cleaning and everyday habits for marble, granite, quartzite and travertine.",
+    '''<p>Natural stone is durable and beautiful, and it rewards a little care.</p>
+<h2>Seal it from time to time</h2>
+<p>Natural stones like marble, granite, quartzite and travertine should be sealed from time to time. Sealing needs vary by slab, so we advise on care when we install. Quartz, porcelain and sintered stone are non-porous and do not need sealing.</p>
+<h2>Wipe up spills</h2>
+<p>Marble is soft and luminous, and acids like lemon juice or wine can etch it. Wiping spills quickly helps, especially on marble and travertine.</p>
+<h2>Everyday habits</h2>
+<ul>
+<li>Use a soft cloth and a mild, stone-safe cleaner. Avoid harsh or abrasive products.</li>
+<li>Use trivets for hot pans and cutting boards for knives.</li>
+<li>Use coasters under glasses with acidic drinks.</li>
+</ul>
+<h2>Know the stone you chose</h2>
+<p>Different stones behave differently. Ask us about the specific slab you have chosen, and we will tell you how to look after it.</p>
+<p>See <a href="../marble-slabs.html">marble</a>, <a href="../granite-slabs.html">granite</a>, <a href="../quartzite-slabs.html">quartzite</a> and <a href="../travertine-slabs.html">travertine</a>.</p>''')
+
+
+def build_journal():
+    p_idx = ""
+    cards = []
+    for slug, cat, title, summary, desc, body in ARTICLES:
+        cards.append(f'''            <a class="journal-card" href="journal/{slug}.html">
+              <span class="cat">{cat}</span>
+              <h2>{title.replace("&", "&amp;")}</h2>
+              <p>{summary}</p>
+              <span class="go">Read the article →</span>
+            </a>''')
+    idx_body = f'''        {breadcrumb(p_idx, [("Home", "index.html"), ("Company", None), ("The Stone Journal", None)])}
+        <div class="section-header" data-animate="fade-up">
+          <p class="eyebrow">The Stone Journal</p>
+          <h1 class="catalogue-title">The Stone Journal</h1>
+          <p class="page-lede">Practical guides on choosing, planning and caring for stone surfaces, written by the Stone Trend team in Richmond Hill.</p>
+        </div>
+        <div class="journal-grid">
+{chr(10).join(cards)}
+        </div>
+{cta_band(p_idx, "Have a question that is not covered here?", "Ask it in the quote form or call us. We are happy to talk through materials, edges, layouts and care.")}'''
+    page("the-stone-journal.html",
+         "The Stone Journal: Countertop and Stone Guides | Stone Trend",
+         "Practical guides on quartz vs quartzite, granite vs quartz, edge profiles, waterfall islands, backsplashes, templating and stone care from Stone Trend in Richmond Hill.",
+         idx_body, p_idx, "journal", "journal")
+
+    for i, (slug, cat, title, summary, desc, body) in enumerate(ARTICLES):
+        p = "../"
+        others = [a for a in ARTICLES if a[0] != slug][:3]
+        more = "\n".join(f'            <li><a href="{o[0]}.html">{o[2].replace("&", "&amp;")}</a></li>' for o in others)
+        t = title.replace("&", "&amp;")
+        a_body = f'''        {breadcrumb(p, [("Home", "index.html"), ("The Stone Journal", "the-stone-journal.html"), (t, None)])}
+        <article class="article">
+          <header class="section-header">
+            <p class="eyebrow">{cat}</p>
+            <h1 class="catalogue-title">{t}</h1>
+            <p class="page-lede">{summary}</p>
+          </header>
+          {body}
+          <h2>Keep reading</h2>
+          <ul class="related-list">
+{more}
+            <li><a href="../the-stone-journal.html">All articles in The Stone Journal</a></li>
+          </ul>
+        </article>
+{cta_band(p, "Planning a project?", "Send us your layout or a photo of the room and we will help you choose the right stone and prepare a quote.")}'''
+        ex = (f'\n  <meta name="st:article" content="{PUBLISHED}" />')
+        page(f"journal/{slug}.html", f"{t} | Stone Trend", desc.replace("&", "&amp;"), a_body, p,
+             f"journal-{slug}", "article", extra_head=ex)
+
+
+def build_board():
+    p = ""
+    body = f'''        {breadcrumb(p, [("Home", "index.html"), ("My Material Board", None)])}
+        <div class="section-header" data-animate="fade-up">
+          <p class="eyebrow">My Material Board</p>
+          <h1 class="catalogue-title">My Material Board</h1>
+          <p class="page-lede">Save the slabs you like, compare them side by side, share the board with someone, or send the whole selection with your quote request. Your board stays in this browser. No account needed.</p>
+        </div>
+        <div id="board-root"><noscript><p>My Material Board needs JavaScript. You can still <a href="materials.html">browse all materials</a> and <a href="index.html#quote">request a quote</a>.</p></noscript></div>'''
+    return page("my-board.html", "My Material Board | Stone Trend",
+                "Save favourite slabs, compare specifications and send your selection to Stone Trend with a quote request.",
+                body, p, "my-board", "tool", extra_scripts='\n  <script src="js/my-board.js" defer></script>')
+
+
+def main():
+    build_board()
+    build_cabinetry()
+    build_process()
+    build_edges()
+    build_waterfall()
+    build_outdoor()
+    build_journal()
+    print("built: cabinetry, our-process, edge-profiles, waterfall-islands, outdoor-kitchens, the-stone-journal, %d articles" % len(ARTICLES))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,11 @@
+#!/bin/sh
+# Re-applies every site-wide step in the right order. Run after regenerating any pages (e.g. generate-*-detail-pages.py).
+# Order matters: shell -> new pages -> kitchen preview -> quote prefill -> product tools -> SEO (last, it reads the finished pages).
+set -e
+cd "$(dirname "$0")/.."
+python3 -I scripts/apply-redesign.py
+python3 -I scripts/build-new-pages.py
+python3 -I scripts/add-kitchen-preview.py
+python3 -I scripts/add-quote-prefill.py
+python3 -I scripts/add-product-tools.py
+python3 -I scripts/build-seo.py
