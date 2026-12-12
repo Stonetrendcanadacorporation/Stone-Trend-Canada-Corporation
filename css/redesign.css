@@ -362,3 +362,41 @@ label{font-weight:500}
 .sink-finish-swatch{position:relative}
 .sink-finish-swatch::after{content:"";position:absolute;inset:-8px}
 .footer-list a{display:inline-block;padding:.3rem 0}
+
+/* catalogue grids: compact cards on tablets, a four-across swatch grid on phones, full cards on desktop */
+@media (max-width:1024px){
+[data-section-type="catalogue"] .gallery-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+[data-section-type="catalogue"] .gallery-item{border-radius:16px;contain-intrinsic-size:auto 330px}
+[data-section-type="catalogue"] .gallery-item img{border-radius:12px}
+[data-section-type="catalogue"] .gallery-info{padding:10px 12px 12px}
+[data-section-type="catalogue"] .gallery-info h3{font-size:1.12rem;line-height:1.2;margin:0 0 6px}
+[data-section-type="catalogue"] .gallery-info p{font-size:.82rem;line-height:1.4;margin:0 0 6px}
+[data-section-type="catalogue"] .gallery-info p:not([aria-label]){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden}
+[data-section-type="catalogue"] .gallery-info [class$="-view-details"],[data-section-type="catalogue"] .gallery-info [class$="-view-detail"]{font-size:.85rem}
+}
+@media (max-width:560px){
+[data-section-type="catalogue"] .gallery-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+[data-section-type="catalogue"] .gallery-item{border-radius:10px;contain-intrinsic-size:auto 140px}
+[data-section-type="catalogue"] .gallery-item img{border-radius:8px}
+[data-section-type="catalogue"] .gallery-info{padding:6px 6px 8px}
+[data-section-type="catalogue"] .gallery-info h3{font-size:.8rem;line-height:1.15;margin:0;overflow-wrap:anywhere}
+[data-section-type="catalogue"] .gallery-info p,[data-section-type="catalogue"] .gallery-info [class*="swatches"]{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;-webkit-line-clamp:unset;display:block}
+[data-section-type="catalogue"] .gallery-info [class$="-view-details"],[data-section-type="catalogue"] .gallery-info [class$="-view-detail"]{display:none}
+/* sinks have long names and sizes that matter, so they stay two across */
+[data-section-type="catalogue"] .gallery-grid[id^="sinks-"]{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+[data-section-type="catalogue"] .gallery-grid[id^="sinks-"] .gallery-item{contain-intrinsic-size:auto 300px;border-radius:14px}
+[data-section-type="catalogue"] .gallery-grid[id^="sinks-"] .gallery-info{padding:10px 10px 12px}
+[data-section-type="catalogue"] .gallery-grid[id^="sinks-"] .gallery-info h3{font-size:.95rem;line-height:1.2;margin:0 0 6px}
+[data-section-type="catalogue"] .gallery-grid[id^="sinks-"] .gallery-info p,[data-section-type="catalogue"] .gallery-grid[id^="sinks-"] .gallery-info [class*="swatches"]{position:static;width:auto;height:auto;margin:0 0 6px;overflow:visible;clip:auto;white-space:normal;font-size:.8rem}
+[data-section-type="catalogue"] .gallery-grid[id^="sinks-"] .gallery-info [class$="-view-detail"]{display:inline-flex;font-size:.82rem}
+}
+
+/* related products on product pages: half-size tiles */
+.related-products-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem}
+.related-product{gap:.4rem}
+.related-product img{height:auto;aspect-ratio:1;border-radius:10px;box-shadow:none}
+.related-product span{font-size:.8rem;line-height:1.2;overflow-wrap:anywhere}
+@media (min-width:768px){
+.related-products-grid{grid-template-columns:repeat(4,minmax(0,140px));gap:1rem}
+.related-product span{font-size:.9rem}
+}

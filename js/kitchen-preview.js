@@ -150,7 +150,7 @@
   }
 
   /*
-   * A live kitchen with this slab. Drag to orbit, buttons or +/- keys to zoom, arrow keys to turn.
+   * A live kitchen with this slab. Drag to orbit, pinch or buttons or +/- keys to zoom, arrow keys to turn.
    * It draws only while it is on screen and moving, so it costs nothing when idle.
    */
   function createKitchen(photoSrc, opts) {
@@ -173,7 +173,7 @@
 
       function clamp(x, lo, hi) { return Math.max(lo, Math.min(hi, x)); }
       function place() {
-        v.az = clamp(v.az, -1.15, 1.15); v.el = clamp(v.el, 0.05, 0.75); v.r = clamp(v.r, 3.2, 7.2);
+        v.az = clamp(v.az, -1.15, 1.15); v.el = clamp(v.el, 0.05, 0.75); v.r = clamp(v.r, 2.6, 7.2);
         var az = v.az + swayAz, ce = Math.cos(v.el);
         cam.position.set(
           clamp(TGT.x + v.r * Math.sin(az) * ce, -5.6, 5.6),
@@ -205,19 +205,45 @@
       }
       function wake() { if (!loopOn && active) { loopOn = true; requestAnimationFrame(tick); } }
 
+      /* One finger or the mouse turns the view; two fingers pinch to zoom; a trackpad pinch or Ctrl + wheel zooms too. */
+      var pts = {}, pinch = null;
+      function pcount() { var n = 0; for (var id in pts) n++; return n; }
+      function two() { var a = [], id; for (id in pts) a.push(pts[id]); return a.length > 1 ? a : null; }
+      function gap() { var a = two(); return a ? Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y) : 0; }
       canvas.addEventListener("pointerdown", function (e) {
-        dragging = true; last = { x: e.clientX, y: e.clientY }; vAz = vEl = 0; use();
+        pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+        vAz = vEl = 0; use();
         try { canvas.setPointerCapture(e.pointerId); } catch (x) {}
-        canvas.style.cursor = "grabbing"; wake();
+        if (pcount() >= 2) { dragging = false; pinch = { d: Math.max(gap(), 1), r: v.r }; }
+        else { dragging = true; last = { x: e.clientX, y: e.clientY }; canvas.style.cursor = "grabbing"; }
+        wake();
       });
       canvas.addEventListener("pointermove", function (e) {
+        if (!pts[e.pointerId]) return;
+        pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+        if (pinch && two()) { v.r = pinch.r * pinch.d / Math.max(gap(), 1); dirty = true; wake(); return; }
         if (!dragging) return;
         var dx = e.clientX - last.x, dy = e.clientY - last.y; last = { x: e.clientX, y: e.clientY };
         var daz = -dx * 0.0065, del = e.pointerType === "touch" ? 0 : dy * 0.0045;
         v.az += daz; v.el += del; vAz = daz; vEl = del; dirty = true; wake();
       });
-      var end = function () { dragging = false; canvas.style.cursor = ""; wake(); };
+      var end = function (e) {
+        delete pts[e.pointerId];
+        var n = pcount();
+        if (n < 2) pinch = null;
+        if (n === 1) { var id; for (id in pts) { last = { x: pts[id].x, y: pts[id].y }; } dragging = true; vAz = vEl = 0; }
+        else { dragging = false; canvas.style.cursor = ""; }
+        wake();
+      };
       canvas.addEventListener("pointerup", end); canvas.addEventListener("pointercancel", end);
+      /* keep the browser from taking a two-finger gesture for itself (page zoom or scroll) */
+      canvas.addEventListener("touchstart", function (e) { if (e.touches.length > 1 && e.cancelable) e.preventDefault(); }, { passive: false });
+      canvas.addEventListener("touchmove", function (e) { if (e.touches.length > 1 && e.cancelable) e.preventDefault(); }, { passive: false });
+      canvas.addEventListener("gesturestart", function (e) { e.preventDefault(); });
+      canvas.addEventListener("wheel", function (e) {
+        if (!e.ctrlKey) return;
+        e.preventDefault(); v.r *= Math.exp(clamp(e.deltaY, -60, 60) * 0.01); use(); dirty = true; wake();
+      }, { passive: false });
       canvas.addEventListener("keydown", function (e) {
         var k = e.key, hit = true;
         if (k === "ArrowLeft") v.az -= 0.09; else if (k === "ArrowRight") v.az += 0.09;
@@ -278,7 +304,7 @@
     var note = document.createElement("p");
     note.className = "kitchen-note";
     note.hidden = true;
-    note.textContent = "Digital 3D visualization of " + short + " on a sample kitchen. " + (coarse ? "Swipe sideways" : "Drag") + " to look around. Colour and veining vary from slab to slab.";
+    note.textContent = "Digital 3D visualization of " + short + " on a sample kitchen. " + (coarse ? "Swipe sideways to look around and pinch to zoom." : "Drag to look around.") + " Colour and veining vary from slab to slab.";
     viewport.insertAdjacentElement("afterend", note);
 
     var wait = document.createElement("div");
@@ -303,7 +329,7 @@
     var hint = document.createElement("div");
     hint.className = "kitchen-hint";
     hint.hidden = true;
-    hint.textContent = coarse ? "Swipe sideways to look around" : "Drag to look around";
+    hint.textContent = coarse ? "Swipe to look around, pinch to zoom" : "Drag to look around";
     viewport.appendChild(hint);
 
     function total() { return slides.length + (state === "failed" ? 0 : 1); }
@@ -343,7 +369,7 @@
       c.className = "kitchen-canvas";
       c.tabIndex = 0;
       c.setAttribute("role", "img");
-      c.setAttribute("aria-label", "Interactive 3D kitchen with " + title + ". Drag, or use the arrow keys, to look around. Plus and minus zoom.");
+      c.setAttribute("aria-label", "Interactive 3D kitchen with " + title + ". Drag, or use the arrow keys, to look around. Pinch, or use plus and minus, to zoom.");
       viewport.insertBefore(c, wait);
       kitchen.onuse = function () { kitchen.used = true; hint.hidden = true; };
       kitchen.onlost = function () { sync(); };
