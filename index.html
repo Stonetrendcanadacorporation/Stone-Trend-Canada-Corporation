@@ -313,7 +313,7 @@ main{position:relative;z-index:1}
         <a class="sv" href="fireplace-surrounds.html"><h3>Fireplaces and feature walls</h3><p>Surrounds, accent walls and cladding where a dramatic slab can really be seen.</p></a>
       </div>
       <p class="fab"><b>Also:</b> <a href="outdoor-kitchens.html">outdoor kitchens</a>, slab supply, sink cutouts and integrated sinks, and custom edge profiles. Fabrication runs on CNC and waterjet cutting, finished by hand.</p>
-      <a class="more" href="index.html#services">View All Services →</a>
+      <a class="more mc" href="index.html#services">View All Services →</a>
     </div>
   </section>
 
@@ -362,7 +362,7 @@ main{position:relative;z-index:1}
         <li><span class="n">03</span><h3>Cut and finish</h3><p>Your slab is laid out digitally, cut on CNC and waterjet machines, and finished by hand.</p></li>
         <li><span class="n">04</span><h3>Install</h3><p>We deliver, install and review the finished work with you. Then you cook.</p></li>
       </ol>
-      <a class="more" href="our-process.html">See the full process →</a>
+      <a class="more mc" href="our-process.html">See the full process →</a>
     </div>
   </section>
 
@@ -389,7 +389,7 @@ main{position:relative;z-index:1}
         <figure><svg viewBox="-4 4 92 52" role="img" aria-label="Full bullnose edge cross-section"><line x1="-4" y1="12" x2="88" y2="12"/><path d="M0 12H62A18 18 0 0 1 62 48H0Z"/></svg><figcaption>Full Bullnose<small>Rounded top and bottom</small></figcaption></figure>
         <figure><svg viewBox="-4 4 92 52" role="img" aria-label="Ogee edge cross-section"><line x1="-4" y1="12" x2="88" y2="12"/><path d="M0 12H62C72 12 70 24 76 27C82 30 80 37 80 40V48H0Z"/></svg><figcaption>Ogee<small>A carved S-curve</small></figcaption></figure>
       </div>
-      <a class="more" href="edge-profiles.html">Read the edge profile guide →</a>
+      <a class="more mc" href="edge-profiles.html">Read the edge profile guide →</a>
     </div>
   </section>
 
@@ -414,7 +414,7 @@ main{position:relative;z-index:1}
         <figure><img src="images/redesign/g-porcelain.webp" alt="Bathroom with white marble-look porcelain walls and floor and a floating black vanity" width="819" height="1024" loading="lazy"><figcaption>Porcelain Bathroom<small>Marble-look walls and floor</small></figcaption></figure>
         <figure><img src="images/redesign/g-island2.webp" alt="White waterfall island with grey veining beside dark kitchen cabinets" width="1024" height="768" loading="lazy"><figcaption>Waterfall Island<small>White with grey veining</small></figcaption></figure>
       </div>
-      <a class="more" href="gallery.html">View All Projects →</a>
+      <a class="more mc" href="gallery.html">View All Projects →</a>
     </div>
   </section>
 
@@ -568,6 +568,7 @@ details.opt .row,details.opt label{margin-top:10px}
           <label>City or postal code *<input name="location" autocomplete="postal-code" required></label>
         </div>
         <label>Project type *<select name="project-type" id="pt" required><option value="">Select a project type</option><option>Kitchen countertops</option><option>Waterfall island</option><option>Bathroom vanity</option><option>Backsplash</option><option>Shower walls</option><option>Fireplace</option><option>Flooring</option><option>Cabinetry</option><option>Outdoor kitchen</option><option>Slab supply</option><option>Commercial project</option><option>Other</option></select></label>
+        <details class="opt"><summary>Add more project types (optional)</summary><fieldset class="chips" aria-label="Additional project types"><label><input type="checkbox" name="project-type" value="Kitchen countertops"><span>Kitchen countertops</span></label><label><input type="checkbox" name="project-type" value="Waterfall island"><span>Waterfall island</span></label><label><input type="checkbox" name="project-type" value="Bathroom vanity"><span>Bathroom vanity</span></label><label><input type="checkbox" name="project-type" value="Backsplash"><span>Backsplash</span></label><label><input type="checkbox" name="project-type" value="Shower walls"><span>Shower walls</span></label><label><input type="checkbox" name="project-type" value="Fireplace"><span>Fireplace</span></label><label><input type="checkbox" name="project-type" value="Flooring"><span>Flooring</span></label><label><input type="checkbox" name="project-type" value="Cabinetry"><span>Cabinetry</span></label><label><input type="checkbox" name="project-type" value="Outdoor kitchen"><span>Outdoor kitchen</span></label><label><input type="checkbox" name="project-type" value="Slab supply"><span>Slab supply</span></label><label><input type="checkbox" name="project-type" value="Commercial project"><span>Commercial project</span></label><label><input type="checkbox" name="project-type" value="Other"><span>Other</span></label></fieldset></details>
         <div class="row">
           <label>Preferred material<select name="material" id="mat"><option>Not sure yet</option><option>Quartz</option><option>Quartzite</option><option>Marble</option><option>Granite</option><option>Porcelain slabs &amp; tiles</option><option>Sintered stone</option><option>Natural stone</option><option>Onyx &amp; gemstone</option><option>Travertine</option></select></label>
           <label>Selected product<input name="product" id="prod" placeholder="e.g. Carrara Gold"></label>
@@ -767,7 +768,7 @@ const newCap=()=>{const x=2+rnd(8),y=2+rnd(8);if(rnd(2)){capAns=x+y;$('#capq').t
 const EMAIL='info@stonetrendcanada.com';
 const quoteRef=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0'),ch='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',b=new Uint8Array(4);crypto.getRandomValues(b);let r='';for(const x of b)r+=ch[x%ch.length];return 'ST-'+String(d.getFullYear()).slice(2)+p(d.getMonth()+1)+p(d.getDate())+'-'+r};
 const mailto=()=>{const v=n=>(f.elements[n]?f.elements[n].value:'').trim();
-  const body=['Project submission from Stone Trend website','','Name: '+v('name'),'Phone: '+v('phone'),'Email: '+v('email'),'City or postal code: '+v('location'),'Project type: '+v('project-type'),'Preferred material: '+v('material'),'Selected product: '+v('product'),'Timeline: '+v('timeline'),'','Project details:',v('details')].join('\n');
+  const body=['Project submission from Stone Trend website','','Name: '+v('name'),'Phone: '+v('phone'),'Email: '+v('email'),'City or postal code: '+v('location'),'Project type: '+[...new Set(new FormData(f).getAll('project-type'))].filter(Boolean).join(', '),'Preferred material: '+v('material'),'Selected product: '+v('product'),'Timeline: '+v('timeline'),'','Project details:',v('details')].join('\n');
   return 'mailto:'+EMAIL+'?subject='+encodeURIComponent('Stone Trend – Project submission'+(v('name')?' from '+v('name'):''))+'&body='+encodeURIComponent(body)};
 const say=(t,html)=>{msg.className=t||'';if(html)msg.innerHTML=html;else msg.textContent=''};
 f.addEventListener('submit',e=>{
@@ -780,7 +781,7 @@ f.addEventListener('submit',e=>{
   const att=$('#attachment');
   if(att&&att.files.length&&att.files[0].size>4194304){msg.textContent='That file is over the 4 MB limit. Please choose a smaller file, or email it to us after you submit.';return}
   const ref=quoteRef();$('#qref').value=ref;
-  const fd=new FormData(f);fd.delete('human-check');fd.set('form_type','quote');
+  const fd=new FormData(f);fd.delete('human-check');fd.set('form_type','quote');{const pts=[...new Set(fd.getAll('project-type'))].filter(Boolean);fd.delete('project-type');pts.forEach(t=>fd.append('project-type',t))}
   const btn=f.querySelector('button[type=submit]'),label=btn.textContent;btn.disabled=true;btn.textContent='Sending…';
   fetch('/api/send-form',{method:'POST',body:fd})
     .then(r=>{if(!r.ok)throw new Error('server');return r.json()})

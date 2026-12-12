@@ -333,3 +333,10 @@ label{font-weight:500}
 .board-note{font-weight:600;color:#7A6232}
 .board-compare{margin-top:1.6rem}
 @media (max-width:560px){.board-pill{left:10px;bottom:10px}}
+
+/* touch targets: keep the look, enlarge the tappable area (WCAG 2.2 target size) */
+.slab-breadcrumb a,.footer-area-link,.related-products-head a,.slab-detail-actions a{display:inline-flex;align-items:center;min-height:32px}
+[class$="-view-details"]{display:inline-flex;align-items:center;min-height:32px}
+.sink-finish-swatch{position:relative}
+.sink-finish-swatch::after{content:"";position:absolute;inset:-8px}
+.footer-list a{display:inline-block;padding:.3rem 0}
