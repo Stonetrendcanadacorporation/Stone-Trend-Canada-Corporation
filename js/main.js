@@ -189,9 +189,24 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     window.addEventListener("resize", () => {
-      if (window.innerWidth > 960 && mainNav.classList.contains("is-open")) {
+      if (window.innerWidth > 1080 && mainNav.classList.contains("is-open")) {
         setNavOpen(false);
       }
+    });
+
+    // In the phone/tablet menu each group opens and closes (accordion); desktop keeps hover dropdowns.
+    mainNav.classList.add("nav-acc");
+    const phoneNav = window.matchMedia("(max-width: 1080px)");
+    mainNav.querySelectorAll(".has-dropdown > button").forEach((btn) => {
+      btn.setAttribute("aria-expanded", "false");
+      btn.addEventListener("click", (e) => {
+        if (!phoneNav.matches) return;
+        e.preventDefault();
+        const li = btn.parentElement;
+        const open = !li.classList.contains("is-expanded");
+        li.classList.toggle("is-expanded", open);
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+      });
     });
   }
 
