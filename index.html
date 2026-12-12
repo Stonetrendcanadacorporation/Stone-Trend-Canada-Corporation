@@ -166,7 +166,7 @@ main{position:relative;z-index:1}
   </section>
 
 <style>
-.vis{min-height:250svh;position:relative}
+.vis{min-height:160svh;position:relative}
 .stick{position:sticky;top:0;min-height:100svh;display:flex;align-items:flex-end;padding-bottom:clamp(20px,5vh,56px)}
 .pick{max-width:580px;width:100%}
 .pick .kind{font-size:12.5px;letter-spacing:.18em;color:var(--gold);margin:0 0 8px}
@@ -935,7 +935,7 @@ try{
 
   // camera path
   const V=(x,y,z)=>new T.Vector3(x,y,z);
-  const P=new T.CatmullRomCurve3([V(11,5.2,24),V(5,3,13),V(0,1.75,5),V(0,1.65,-1.4),V(2.3,1.6,-4.4),V(1.25,1.38,-6.1)]);
+  const P=new T.CatmullRomCurve3([V(11,5.2,24),V(5,3,13),V(0,1.75,5),V(0,1.65,-1.4),V(0,1.55,-4.2),V(0,1.42,-5.9)]);
   const LK=new T.CatmullRomCurve3([V(-7,2.4,-3),V(-2,1.8,-4),V(0,1.5,-7),V(0,1.25,-9),V(0,1,-8.2),V(0,.92,-7.7)]);
   let tc=0,tg=0,ob=0,obT=0;
   const onS=()=>{const y=scrollY,top=visEl.offsetTop,len=visEl.offsetHeight-innerHeight;tg=Math.min(1,Math.max(0,y/top));obT=Math.min(1,Math.max(0,(y-top)/Math.max(1,len)))};
@@ -946,7 +946,6 @@ try{
   const loop=now=>{
     tc+=(tg-tc)*.07;ob+=(obT-ob)*.07;
     P.getPoint(tc,pos);LK.getPoint(tc,look);
-    if(ob>0){off.copy(pos).sub(look).applyAxisAngle(up,-ob*1.05);pos.copy(look).add(off)}
     cam.position.copy(pos);cam.lookAt(look);
     if(!RM){stars.rotation.y=now*.000004;trees.forEach((t,i)=>t.rotation.z=Math.sin(now*.0006+i)*.012)}
     if(scrollY<visEl.offsetTop+visEl.offsetHeight){R.render(S,cam);frames++}
