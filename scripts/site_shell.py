@@ -21,7 +21,7 @@ NAV_GROUPS = [
         ("Bathroom Vanities", "bathroom-vanities.html"), ("Kitchen Backsplashes", "kitchen-backsplashes.html"),
         ("Porcelain Shower Walls", "porcelain-shower-walls.html"), ("Fireplace Surrounds", "fireplace-surrounds.html"),
         ("Feature Walls &amp; Cladding", "feature-walls.html"), ("Tile Flooring", "tile-flooring.html"),
-        ("Outdoor Kitchens", "outdoor-kitchens.html"), ("All Services", "index.html#services")]),
+        ("Outdoor Kitchens", "outdoor-kitchens.html"), ("All Services", "our-services.html")]),
     ("Cabinets", [
         ("Cabinetry Overview", "cabinetry.html"), ("Styles and Finishes", "cabinetry.html#styles"),
         ("Cabinetry Projects", "cabinetry.html#projects"), ("Request a Consultation", "cabinetry.html#consultation")]),
@@ -51,7 +51,7 @@ FOOT_COLS = [
         ("Porcelain Shower Walls", "porcelain-shower-walls.html"), ("Fireplaces", "fireplace-surrounds.html"),
         ("Feature Walls &amp; Cladding", "feature-walls.html"), ("Tile Flooring", "tile-flooring.html"),
         ("Outdoor Kitchens", "outdoor-kitchens.html"), ("Kitchen Cabinets", "cabinetry.html"),
-        ("All Services", "index.html#services")]),
+        ("All Services", "our-services.html")]),
     ("Company", [
         ("About Stone Trend", "index.html#about"), ("Our Process", "our-process.html"),
         ("Edge Profile Guide", "edge-profiles.html"), ("The Stone Journal", "the-stone-journal.html"),

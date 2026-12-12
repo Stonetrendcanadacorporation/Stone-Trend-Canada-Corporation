@@ -3,7 +3,7 @@
 Builds the new pages added in the redesign:
 
   cabinetry.html, our-process.html, edge-profiles.html, waterfall-islands.html, outdoor-kitchens.html,
-  the-stone-journal.html and journal/*.html (educational articles)
+  the-stone-journal.html, our-services.html and journal/*.html (educational articles)
 
 Only facts already published on the original Stone Trend site or supplied by the owner are used.
 No prices, timelines, warranties, statistics, certifications or invented offerings.
@@ -478,6 +478,125 @@ def build_outdoor():
 
 
 # ---------------------------------------------------------------------------------------------------------------------
+# OUR SERVICES  (the original home-page copy, kept word for word, now lives here)
+# ---------------------------------------------------------------------------------------------------------------------
+def build_services():
+    p = ""
+    def card(title, lead, items):
+        li = "\n".join(f"                <li>{i}</li>" for i in items)
+        return f'''            <div class="info-card">
+              <h3>{title}</h3>
+              <p>{lead}</p>
+              <ul>
+{li}
+              </ul>
+            </div>'''
+    cards = "\n".join([
+        card("Residential Projects", "Natural and engineered stone fabrication for custom homes, renovations, and multi-unit residences.", [
+            '<a href="kitchen-countertops.html">Kitchen countertops</a> and waterfall islands',
+            '<a href="fireplace-surrounds.html">Fireplace surrounds</a> and <a href="feature-walls.html">accent walls</a>',
+            '<a href="bathroom-vanities.html">Bathroom vanities</a> and <a href="porcelain-shower-walls.html">porcelain shower walls</a>',
+            '<a href="tile-flooring.html">Flooring</a> and <a href="kitchen-backsplashes.html">backsplash</a> installations',
+            'Outdoor kitchens and exterior applications']),
+        card("Commercial Projects", "Stone fabrication and installation for hospitality, retail, office, institutional, and mixed-use developments.", [
+            "Restaurant kitchens and bar installations", "Lobbies, reception desks, and feature walls",
+            "Amenity and back-of-house areas", "Phased and multi-site installation programs"]),
+        card("Slab Supply &amp; Materials", "Maintained slab inventory with additional sourcing to support project requirements.", [
+            "Quartz, quartzite, granite, marble, and porcelain selections", "Stocked slabs and custom-ordered materials",
+            "Sample and mock-up coordination", "Material selection aligned with project scope"]),
+        card("Custom Fabrication", "Custom stone fabrication for detailed architectural applications.", [
+            "Complex edge profiles and mitred waterfalls", "Integrated sinks and specialty cutouts",
+            "CNC and waterjet cutting", "Hand finishing and quality review"]),
+        card("Installation", "Site-ready crews familiar with construction scheduling, coordination, and safety practices.", [
+            "Pre-install coordination and access planning", "Sequenced installation to align with site logistics",
+            "On-site trade coordination", "Post-install review and finishing"]),
+        card("Bidding &amp; Commercial Tenders", "Commercial estimating and tender support for negotiated and competitive projects.", [
+            "Scope review and quote preparation", "Material alternates and substitutions",
+            "Scheduling input and phasing coordination", "Tender documentation and specification review"]),
+    ])
+    mats = [
+        ("Quartz", "quartz-slabs.html", "Engineered stone with consistent colour, durability, and low maintenance.", "View Quartz slabs"),
+        ("Sintered Stone", "sintered-stone-slabs.html", "Resin-free mineral slabs with superior heat and UV resistance in large formats.", "View Sintered Stone slabs"),
+        ("Natural Stones", "natural-stone-slabs.html", "Premium natural stone slabs with unique veining, movement, and character for statement installations.", "View Natural Stone slabs"),
+        ("Onyx Gemstone", "onyx-gemstone-slabs.html", "Exotic onyx and gemstone slabs with translucent depth and vivid colour for luxury feature surfaces.", "View Onyx Gemstone slabs"),
+        ("Marble", "marble-slabs.html", "Timeless natural stone with elegant veining and character, ideal for kitchens.", "View Marble slabs"),
+        ("Granite", "granite-slabs.html", "Durable natural stone with unique movement and depth, ideal for high-use areas.", "View Granite slabs"),
+        ("Quartzite", "quartzite-slabs.html", "Natural stone with marble-like veining and superior hardness for high-traffic surfaces.", "View Quartzite slabs"),
+        ("Porcelain Slabs and Tiles", "porcelain-slabs.html", "Durable ceramic slabs and tiles with refined texture and strength, ideal for modern interiors.", "View Porcelain slabs and tiles"),
+        ("Travertine", "travertine-slabs.html", "Natural stone with distinctive patterning and warm tones for countertops, walls, and flooring.", "View Travertine slabs"),
+    ]
+    mat_cards = "\n".join(f'''            <div class="info-card">
+              <h3>{t}</h3>
+              <p>{d}</p>
+              <p><a href="{h}">{l}</a></p>
+            </div>''' for t, h, d, l in mats)
+    body = f'''        {breadcrumb(p, [("Home", "index.html"), ("Services", None), ("Our Services", None)])}
+        <div class="section-header" data-animate="fade-up">
+          <p class="eyebrow">Stone Trend Canada Corporation</p>
+          <h1 class="catalogue-title">Natural &amp; Engineered Stone Fabrication &amp; Installation</h1>
+          <p class="page-lede">Supporting Residential &amp; Commercial Construction Across Ontario</p>
+          <p>Stone Trend fabricates and installs natural and engineered stone surfaces for builders, developers, and homeowners. From slab selection to final installation, every project is executed through our in-house fabrication process to ensure precision, durability, and refined finish quality.</p>
+          <p>Working in association with Lucent Quartz</p>
+          <div class="btn-row"><a href="{quote_url(p)}" class="btn btn-cta">Request a Quote</a><a href="index.html#about" class="btn btn-ghost-dark">Explore Stone Trend</a></div>
+          <p><strong>Market Segments:</strong> Residential · Multi-family · Hospitality · Retail · Institutional<br><strong>Core Services:</strong> Design assist · Fabrication · Installation · Aftercare</p>
+        </div>
+
+        <div class="material-guide service-guide" id="services">
+          <h2>Our Services</h2>
+          <div class="services-grid material-guide-grid">
+{cards}
+          </div>
+
+          <h2 id="materials">Stone Materials</h2>
+          <div class="services-grid material-guide-grid">
+{mat_cards}
+          </div>
+
+          <h2 id="commercial">Commercial Division: Large-Scale Stone Programs For Builders And Developers.</h2>
+          <p>Stone Trend’s Commercial Division supports developers, general contractors, and property managers with scalable stone packages aligned to each project’s scope.</p>
+          <p>Our team works alongside design and construction stakeholders to coordinate finishes, detailing, and installation sequencing prior to site execution.</p>
+          <ul>
+            <li>Dedicated estimating and project coordination</li>
+            <li>Standardized unit types and finish packages</li>
+            <li>Shop drawings and coordination documentation</li>
+            <li>On-site installation oversight</li>
+          </ul>
+          <div class="services-grid material-guide-grid">
+            <div class="info-card"><h3>Multi-Phase</h3><p>Residential &amp; mixed-use developments</p></div>
+            <div class="info-card"><h3>Hospitality</h3><p>Hotels, restaurants &amp; amenity spaces</p></div>
+            <div class="info-card"><h3>Institutional</h3><p>Education, healthcare &amp; civic projects</p></div>
+          </div>
+
+          <h2 id="bidding">Submit Your Project for a Quote.</h2>
+          <p>Share your measurements, layouts, and project details. Our estimating team will review and provide a detailed proposal.</p>
+          <h3>How Our Process Works</h3>
+          <ol>
+            <li>Submit your project details and any drawings.</li>
+            <li>Our estimating team reviews scope and materials.</li>
+            <li>We issue a detailed proposal and schedule.</li>
+            <li>On approval, we move into templating and fabrication.</li>
+          </ol>
+          <p>For tender packages, you can also email full project documents directly to our estimating team. See contact details below.</p>
+
+          <h2>Selected Work Across Residential And Commercial.</h2>
+          <p><a href="gallery.html">View more</a></p>
+
+          <h2 id="contact">Connect With Stone Trend.</h2>
+          <p>Share upcoming work, request material information, or schedule a project review with our team.</p>
+          <div class="services-grid material-guide-grid">
+            <div class="info-card"><h3>General Inquiries</h3><p>Email: <a href="mailto:info@stonetrendcanada.com">info@stonetrendcanada.com</a><br>Phone: <a href="tel:+1-905-512-5163">+1 (905) 512-5163</a></p></div>
+            <div class="info-card"><h3>Office</h3><p>Stone Trend Canada Corporation<br>In association with Lucent Quartz<br>40 West Beaver Creek Rd<br>Richmond Hill, ON L4B 3K1</p></div>
+            <div class="info-card"><h3>Store Hours</h3><p>Monday: 10 am - 6 pm<br>Tuesday: 10 am - 6 pm<br>Wednesday: 10 am - 6 pm<br>Thursday: 10 am - 6 pm<br>Friday: 10 am - 6 pm<br>Saturday: 10 am - 5 pm<br>Sunday: Closed</p></div>
+          </div>
+{cta_band(p, "Ready to start your project?", "Share your measurements, layouts and project details and our team will get back to you.")}
+        </div>'''
+    return page("our-services.html",
+                "Our Services | Stone Countertop Fabrication &amp; Installation in Ontario | Stone Trend",
+                "Residential and commercial stone fabrication and installation across Ontario: countertops, waterfall islands, vanities, backsplashes, slab supply, tenders and more.",
+                body, p, "our-services", "service")
+
+
+# ---------------------------------------------------------------------------------------------------------------------
 # JOURNAL
 # ---------------------------------------------------------------------------------------------------------------------
 ARTICLES = []   # (slug, category, title, summary, meta description, body html)
@@ -739,6 +858,7 @@ def main():
     build_edges()
     build_waterfall()
     build_outdoor()
+    build_services()
     build_journal()
     print("built: cabinetry, our-process, edge-profiles, waterfall-islands, outdoor-kitchens, the-stone-journal, %d articles" % len(ARTICLES))
 

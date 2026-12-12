@@ -98,7 +98,7 @@ header.sc{background:rgba(8,9,9,.94);backdrop-filter:blur(12px);-webkit-backdrop
         </div></div>
       <div><button class="tl" type="button" aria-expanded="false" aria-controls="d2">Services</button>
         <div class="dd" id="d2">
-          <a href="kitchen-countertops.html">Kitchen Countertops</a><a href="waterfall-islands.html">Waterfall Islands</a><a href="bathroom-vanities.html">Bathroom Vanities</a><a href="kitchen-backsplashes.html">Kitchen Backsplashes</a><a href="porcelain-shower-walls.html">Porcelain Shower Walls</a><a href="fireplace-surrounds.html">Fireplace Surrounds</a><a href="feature-walls.html">Feature Walls and Cladding</a><a href="tile-flooring.html">Tile Flooring</a><a href="outdoor-kitchens.html">Outdoor Kitchens</a><a href="index.html#services">All Services</a>
+          <a href="kitchen-countertops.html">Kitchen Countertops</a><a href="waterfall-islands.html">Waterfall Islands</a><a href="bathroom-vanities.html">Bathroom Vanities</a><a href="kitchen-backsplashes.html">Kitchen Backsplashes</a><a href="porcelain-shower-walls.html">Porcelain Shower Walls</a><a href="fireplace-surrounds.html">Fireplace Surrounds</a><a href="feature-walls.html">Feature Walls and Cladding</a><a href="tile-flooring.html">Tile Flooring</a><a href="outdoor-kitchens.html">Outdoor Kitchens</a><a href="our-services.html">All Services</a>
         </div></div>
       <div><button class="tl" type="button" aria-expanded="false" aria-controls="d3">Cabinets</button>
         <div class="dd" id="d3">
@@ -313,7 +313,7 @@ main{position:relative;z-index:1}
         <a class="sv" href="fireplace-surrounds.html"><h3>Fireplaces and feature walls</h3><p>Surrounds, accent walls and cladding where a dramatic slab can really be seen.</p></a>
       </div>
       <p class="fab"><b>Also:</b> <a href="outdoor-kitchens.html">outdoor kitchens</a>, slab supply, sink cutouts and integrated sinks, and custom edge profiles. Fabrication runs on CNC and waterjet cutting, finished by hand.</p>
-      <a class="more mc" href="index.html#services">View All Services →</a>
+      <a class="more mc" href="our-services.html">View All Services →</a>
     </div>
   </section>
 
@@ -422,6 +422,7 @@ main{position:relative;z-index:1}
 .com>div{max-width:880px}
 .segs{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
 .segs span{border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px;color:var(--stone)}
+label[hidden]{display:none}
 .logos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden}
 @media(max-width:560px){.logos{grid-template-columns:repeat(6,minmax(0,1fr));gap:0;background:var(--k1)}.logos div{grid-column:span 2;aspect-ratio:auto;min-height:78px;box-shadow:inset -1px 0 var(--line),inset 0 -1px var(--line)}.logos div:nth-child(3n){box-shadow:inset 0 -1px var(--line)}.logos div:last-child:nth-child(3n+1){grid-column:3/span 2;box-shadow:none}}
 .logos div{background:var(--k1);display:grid;place-items:center;padding:20px 14px;aspect-ratio:3/2}
@@ -467,7 +468,7 @@ main{position:relative;z-index:1}
   <section class="sec dark" id="testimonials" aria-labelledby="testi-h">
     <div class="wrap">
       <p class="lab">CLIENT FEEDBACK</p>
-      <h2 id="testi-h">Trusted by builders, designers and owners.</h2>
+      <h2 id="testi-h">Trusted by builders, designers, and owners.</h2>
       <div class="tgrid">
         <figure class="tcard"><blockquote>From the first consultation to final installation, the entire process was straightforward. Communication was clear and the craftsmanship speaks for itself.</blockquote><figcaption>D.P., Residential Client</figcaption></figure>
         <figure class="tcard"><blockquote>We've worked with several stone suppliers over the years, but Stone Trend stands out for their attention to detail and willingness to collaborate with the project team.</blockquote><figcaption>A.C., Architect</figcaption></figure>
@@ -566,7 +567,7 @@ details.opt .row,details.opt label{margin-top:10px}
   <section class="sec quote" id="quote"><span id="bidding"></span>
     <div class="wrap qw">
       <div>
-        <p class="lab">START A PROJECT</p>
+        <p class="lab">ORDER / QUOTE</p>
         <h2>Tell us about your project.</h2>
         <p class="lede">Share your measurements, a layout or just an idea of the room. Our estimating team will review it and send a detailed proposal.</p>
         <div class="contact">
@@ -586,6 +587,7 @@ details.opt .row,details.opt label{margin-top:10px}
           <label>City or postal code *<input name="location" autocomplete="postal-code" required></label>
         </div>
         <label>Project type *<select name="project-type" id="pt" required><option value="">Select a project type</option><option>Kitchen countertops</option><option>Waterfall island</option><option>Bathroom vanity</option><option>Backsplash</option><option>Shower walls</option><option>Fireplace</option><option>Flooring</option><option>Cabinetry</option><option>Outdoor kitchen</option><option>Slab supply</option><option>Commercial project</option><option>Other</option></select></label>
+        <label id="oth" hidden>Describe your other project<input name="project-type-other" autocomplete="off"></label>
         <details class="opt"><summary>Add more project types (optional)</summary><fieldset class="chips" aria-label="Additional project types"><label><input type="checkbox" name="project-type" value="Kitchen countertops"><span>Kitchen countertops</span></label><label><input type="checkbox" name="project-type" value="Waterfall island"><span>Waterfall island</span></label><label><input type="checkbox" name="project-type" value="Bathroom vanity"><span>Bathroom vanity</span></label><label><input type="checkbox" name="project-type" value="Backsplash"><span>Backsplash</span></label><label><input type="checkbox" name="project-type" value="Shower walls"><span>Shower walls</span></label><label><input type="checkbox" name="project-type" value="Fireplace"><span>Fireplace</span></label><label><input type="checkbox" name="project-type" value="Flooring"><span>Flooring</span></label><label><input type="checkbox" name="project-type" value="Cabinetry"><span>Cabinetry</span></label><label><input type="checkbox" name="project-type" value="Outdoor kitchen"><span>Outdoor kitchen</span></label><label><input type="checkbox" name="project-type" value="Slab supply"><span>Slab supply</span></label><label><input type="checkbox" name="project-type" value="Commercial project"><span>Commercial project</span></label><label><input type="checkbox" name="project-type" value="Other"><span>Other</span></label></fieldset></details>
         <div class="row">
           <label>Preferred material<select name="material" id="mat"><option>Not sure yet</option><option>Quartz</option><option>Quartzite</option><option>Marble</option><option>Granite</option><option>Porcelain slabs &amp; tiles</option><option>Sintered stone</option><option>Natural stone</option><option>Onyx &amp; gemstone</option><option>Travertine</option></select></label>
@@ -593,7 +595,9 @@ details.opt .row,details.opt label{margin-top:10px}
         </div>
         <label>Project details<textarea name="details" placeholder="Rooms, rough sizes, edge style, sink"></textarea></label>
         <details class="opt"><summary>Add a timeline, photos or drawings (optional)</summary>
-          <label>Timeline<select name="timeline"><option value="">Choose (optional)</option><option>1 – 3 weeks</option><option>1 – 3 months</option><option>3 – 6 months</option><option>Just planning / getting quotes</option></select></label>
+          <label>Budget<select name="budget" id="bud"><option value="">Choose (optional)</option><option>Under $3,000</option><option>$3,000 – $5,000</option><option>$5,000 – $10,000</option><option>$10,000 – $20,000</option><option>$20,000+</option><option>Not sure yet</option><option>Custom amount</option></select></label>
+          <label id="budc" hidden>Your budget amount<input name="budget-custom" inputmode="decimal" placeholder="$" autocomplete="off"></label>
+          <label>Timeline<select name="timeline"><option value="">Choose (optional)</option><option>1 – 7 days (rush order)</option><option>1 – 3 weeks (average turnaround)</option><option>1 – 3 months</option><option>3 – 6 months</option><option>Just planning / getting quotes</option></select></label>
           <label>Photos, drawings or documents<input type="file" name="attachment" id="attachment" data-max-size="4194304" accept="image/*,.pdf,.doc,.docx"></label>
           <span class="small">PDF, Word or images such as plans and layouts. One file, up to 4 MB.</span>
         </details>
@@ -704,7 +708,7 @@ footer{position:relative;z-index:1;background:var(--k0);color:var(--stone);overf
           <li><a href="tile-flooring.html">Tile Flooring</a></li>
           <li><a href="outdoor-kitchens.html">Outdoor Kitchens</a></li>
           <li><a href="cabinetry.html">Kitchen Cabinets</a></li>
-          <li><a href="index.html#services">All Services</a></li>
+          <li><a href="our-services.html">All Services</a></li>
         </ul>
       </details>
       <details class="fcol" open><summary>COMPANY</summary>
@@ -767,6 +771,7 @@ const setF=()=>$$('.fcol').forEach(d=>{d.open=!fq.matches});setF();fq.addEventLi
 $$('.fcol summary').forEach(s=>s.addEventListener('click',e=>{if(!fq.matches)e.preventDefault()}));
 
 // quote prefill
+const syncOther=()=>{const on=$('#pt').value==='Other'||!!document.querySelector('#f input[type=checkbox][name=project-type][value=Other]:checked');$('#oth').hidden=!on};$('#pt').addEventListener('change',syncOther);document.querySelectorAll('#f input[name=project-type]').forEach(i=>i.addEventListener('change',syncOther));$('#bud').addEventListener('change',()=>{$('#budc').hidden=$('#bud').value!=='Custom amount'});
 const setPT=v=>{const sel=$('#pt');if([...sel.options].some(o=>o.value===v))sel.value=v};
 document.addEventListener('click',e=>{const a=e.target.closest('[data-pt]');if(a)setPT(a.dataset.pt)});
 // Arrive from a product page ("Request a quote"): ?product=Name&material=Quartz pre-fills the form
