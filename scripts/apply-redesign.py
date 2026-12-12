@@ -22,6 +22,9 @@ shell = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(shell)
 nav_html = shell.nav_html
 
 
+EARLY_THEME = '<script>try{if(localStorage.getItem("st-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>'
+
+
 def process(path):
     rel = path.relative_to(ROOT)
     depth = len(rel.parts) - 1
@@ -38,6 +41,13 @@ def process(path):
                        r'  <link rel="stylesheet" href="' + p + 'css/redesign.css" />', h, count=1)
         if n == 0:
             return "NO_STYLES_LINK"
+
+    # 1b. light / dark switch: remembered choice applied before first paint, plus the small header button
+    if "js/theme.js" not in h:
+        h, n = re.subn(r'(<link rel="stylesheet" href="' + re.escape(p) + r'css/redesign\.css"\s*/?>)',
+                       r'\1\n  ' + EARLY_THEME + '\n  <script src="' + p + 'js/theme.js" defer></script>', h, count=1)
+        if n == 0:
+            return "NO_THEME_HOOK"
 
     # 2. brand wordmark
     if "brand-text" not in h:

@@ -50,7 +50,9 @@ def page(fname, title, desc, body, p="", section_id="", ptype="page", light_head
   <meta name="description" content="{desc}" />
   <link rel="stylesheet" href="{p}css/styles.css" />
   <link rel="preload" href="{p}fonts/heading.woff" as="font" type="font/woff" crossorigin />
-  <link rel="stylesheet" href="{p}css/redesign.css" />{extra_head}
+  <link rel="stylesheet" href="{p}css/redesign.css" />
+  <script>try{{if(localStorage.getItem("st-theme")==="light")document.documentElement.setAttribute("data-theme","light")}}catch(e){{}}</script>
+  <script src="{p}js/theme.js" defer></script>{extra_head}
 </head>
 
 <body>
