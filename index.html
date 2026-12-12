@@ -251,7 +251,6 @@ main{position:relative;z-index:1}
 <style>
 .mats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:48px}
 @media(max-width:980px){.mats{grid-template-columns:repeat(2,minmax(0,1fr))}.mats>article.mat:last-of-type:nth-of-type(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 10px)}}
-@media(max-width:620px){.mats{grid-template-columns:1fr}.mats>article.mat:last-of-type:nth-of-type(odd){grid-column:auto;justify-self:stretch;width:auto}}
 .mat{background:var(--white);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .25s,transform .25s}
 .mat:hover{border-color:var(--gold2);transform:translateY(-2px)}
 .mat figure{margin:0;position:relative}
@@ -267,6 +266,7 @@ main{position:relative;z-index:1}
 .mat a{margin-top:auto;padding-top:8px;font-weight:600;text-decoration:none;color:var(--k1);min-height:44px;display:inline-flex;align-items:center;gap:6px}
 .mat a span{border-bottom:1px solid var(--gold2)}
 .mat a:hover{color:#7A6232}
+@media(max-width:620px){.mats{gap:12px;margin-top:32px}.mats>article.mat:last-of-type:nth-of-type(odd){width:calc(50% - 6px)}.mat{border-radius:16px}.mat figcaption{font-size:9.5px;padding:3px 7px;right:6px;bottom:6px}.mat>div{padding:14px 14px 6px;gap:6px}.mat h3{font-size:21px;line-height:1.1}.mat .d{font-size:13px;line-height:1.4}.mat .best,.mat ul{display:none}.mat a{font-size:13.5px;line-height:1.25;padding-top:0;padding-bottom:6px;min-height:44px}}
 .matnote{margin:22px 0 0;font-size:13px;color:var(--mute);text-align:center}
 .more.mc{display:flex;width:fit-content;margin-left:auto;margin-right:auto}
 </style>
@@ -408,7 +408,7 @@ main{position:relative;z-index:1}
       <p class="lab">RECENT WORK</p>
       <h2>Installed by our team.</h2>
       <div class="gal">
-        <figure><img src="images/redesign/g-waterfall.webp" alt="Black and white veined waterfall island in a white kitchen with oak floors" width="1024" height="768" loading="lazy"><figcaption>Waterfall Island<small>Black and white veined stone</small></figcaption></figure>
+        <figure><img src="images/redesign/g-waterfall.webp" alt="Black and white veined stone kitchen countertop on an island in a white kitchen with oak floors" width="1024" height="768" loading="lazy"><figcaption>Kitchen Countertop<small>Black and white veined stone</small></figcaption></figure>
         <figure><img src="images/redesign/g-backsplash.webp" alt="Full-height white marble-look backsplash with bold grey veining beside a range" width="819" height="1024" loading="lazy"><figcaption>Full-Height Backsplash<small>White with bold grey veining</small></figcaption></figure>
         <figure><img src="images/redesign/g-vanity.webp" alt="Double bathroom vanity with a white veined countertop under two round mirrors" width="819" height="1024" loading="lazy"><figcaption>Double Vanity<small>White veined countertop</small></figcaption></figure>
         <figure><img src="images/redesign/g-porcelain.webp" alt="Bathroom with white marble-look porcelain walls and floor and a floating black vanity" width="819" height="1024" loading="lazy"><figcaption>Porcelain Bathroom<small>Marble-look walls and floor</small></figcaption></figure>
@@ -423,7 +423,7 @@ main{position:relative;z-index:1}
 .segs{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
 .segs span{border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px;color:var(--stone)}
 .logos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden}
-@media(max-width:560px){.logos{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.logos{grid-template-columns:repeat(6,minmax(0,1fr));gap:0;background:var(--k1)}.logos div{grid-column:span 2;aspect-ratio:auto;min-height:78px;box-shadow:inset -1px 0 var(--line),inset 0 -1px var(--line)}.logos div:nth-child(3n){box-shadow:inset 0 -1px var(--line)}.logos div:last-child:nth-child(3n+1){grid-column:3/span 2;box-shadow:none}}
 .logos div{background:var(--k1);display:grid;place-items:center;padding:20px 14px;aspect-ratio:3/2}
 .logos img{max-height:46px;width:auto;object-fit:contain;filter:grayscale(1);opacity:.72;transition:opacity .2s}
 .logos img.inv{filter:grayscale(1) invert(1)}
