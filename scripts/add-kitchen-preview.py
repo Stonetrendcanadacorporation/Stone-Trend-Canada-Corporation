@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
-Add the "your slab in a 3D kitchen" picture to every slab product page.
+Add the "your slab in a 3D kitchen" picture to every slab product page (tiles and mosaics get the
+same kitchen with the tile laid on the floor).
 
 The first picture stays the real photo of the slab. A second picture, a 3D kitchen with
 that exact slab on the island, backsplash and counters, is generated in the browser by
@@ -33,11 +34,11 @@ def attr(tag, name):
     return html.unescape(m.group(1)) if m else ""
 
 
-def markup(slides):
+def markup(slides, mode="slab"):
     first = slides[0]
     data = html.escape(json.dumps(slides, ensure_ascii=False), quote=True)
     return (
-        '<div class="slab-detail-media slab-detail-media--carousel slab-detail-media--kitchen" data-kitchen-preview data-slides="%s">\n'
+        '<div class="slab-detail-media slab-detail-media--carousel slab-detail-media--kitchen" data-kitchen-preview%s data-slides="%s">\n'
         '            <div class="slab-carousel" data-slab-carousel>\n'
         '              <div class="slab-carousel-viewport">\n'
         '                <img class="slab-carousel-image slab-detail-image" src="%s" alt="%s" width="800" height="800">\n'
@@ -49,7 +50,7 @@ def markup(slides):
         '              </div>\n'
         '            </div>\n'
         '          </div>'
-    ) % (data, html.escape(first["src"], quote=True), html.escape(first["alt"], quote=True), len(slides) + 1)
+    ) % (' data-kitchen-mode="floor"' if mode == "floor" else "", data, html.escape(first["src"], quote=True), html.escape(first["alt"], quote=True), len(slides) + 1)
 
 
 def process(path, cat):
@@ -57,10 +58,13 @@ def process(path, cat):
     if "data-kitchen-preview" in h:
         return "same"
     fmt = re.search(r"<th>Format</th><td>([^<]*)</td>", h)
-    if cat not in ALWAYS_SLAB and not (fmt and fmt.group(1).strip() == "Slab"):
-        return "skip-format"
-    if fmt and fmt.group(1).strip() != "Slab":
-        return "skip-format"
+    kind = fmt.group(1).strip() if fmt else ""
+    if kind in ("Tile", "Mosaic"):
+        mode = "floor"          # tiles and mosaics: shown on the kitchen floor
+    elif kind == "Slab" or (not kind and cat in ALWAYS_SLAB):
+        mode = "slab"
+    else:
+        return "skip-format"    # trim pieces, ledger panels
     new = h
     m = SINGLE.search(h)
     if m:
@@ -68,7 +72,7 @@ def process(path, cat):
         src, alt = attr(tag, "src"), attr(tag, "alt")
         if not src:
             return "no-src"
-        new = h[:m.start()] + markup([{"src": src, "alt": alt}]) + h[m.end():]
+        new = h[:m.start()] + markup([{"src": src, "alt": alt}], mode) + h[m.end():]
     elif "slab-detail-media--carousel" in h and "var slides" in h:
         sm = SLIDES.search(h)
         raw = sm.group(1)
@@ -76,7 +80,7 @@ def process(path, cat):
         cm = CAROUSEL.search(h)
         if not cm:
             return "carousel-nomatch"
-        new = h[:cm.start()] + markup(slides) + h[cm.end():]
+        new = h[:cm.start()] + markup(slides, mode) + h[cm.end():]
         new = INLINE_CAROUSEL_JS.sub("", new)
     else:
         return "no-media"

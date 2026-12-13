@@ -250,7 +250,7 @@ label{font-weight:500}
 .kitchen-spinner{width:18px;height:18px;border-radius:50%;border:2px solid rgba(16,17,17,.15);border-top-color:var(--gold2);animation:kspin .8s linear infinite}
 @keyframes kspin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.kitchen-spinner{animation:none}}
-.kitchen-canvas{position:absolute;inset:0;width:100%;height:100%;display:none;touch-action:pan-y;cursor:grab;outline-offset:-4px}
+.kitchen-canvas{position:absolute;inset:0;width:100%;height:100%;display:none;touch-action:none;cursor:grab;outline-offset:-4px}
 .is-kitchen .kitchen-canvas{display:block}
 .is-kitchen .slab-carousel-image{visibility:hidden}
 .is-poster .kitchen-canvas{display:none}

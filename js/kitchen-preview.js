@@ -69,7 +69,60 @@
     });
   }
 
-  function buildScene(T, R, tex) {
+  /* Tile floors: lay the tile photo out as a real tile layout (grout lines, true tile size, running bond for long tiles). */
+  function floorCanvas(img, o) {
+    var tw = o.tile[0], th = o.tile[1];                         /* metres, tw >= th */
+    var w = img.naturalWidth, h = img.naturalHeight, mg = o.mosaic ? 0.05 : 0.03;
+    var sx = Math.round(w * mg), sy = Math.round(h * mg), sw = w - 2 * sx, sh = h - 2 * sy;
+    var a = document.createElement("canvas"); a.width = a.height = 8;
+    var ag = a.getContext("2d"); ag.drawImage(img, sx, sy, sw, sh, 0, 0, 8, 8);
+    var d = ag.getImageData(0, 0, 8, 8).data, r = 0, g = 0, b = 0, i;
+    for (i = 0; i < d.length; i += 4) { r += d[i]; g += d[i + 1]; b += d[i + 2]; }
+    r /= 64; g /= 64; b /= 64;
+    var lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+    var grout = lum > 0.55
+      ? "rgb(" + Math.round(r * 0.72) + "," + Math.round(g * 0.72) + "," + Math.round(b * 0.72) + ")"
+      : "rgb(" + Math.min(255, Math.round(r * 1.25 + 34)) + "," + Math.min(255, Math.round(g * 1.25 + 34)) + "," + Math.min(255, Math.round(b * 1.25 + 34)) + ")";
+
+    var ppm = Math.max(400, 56 / th); if (tw * ppm > 760) ppm = 760 / tw;
+    var cw = Math.max(8, Math.round(tw * ppm)), ch = Math.max(8, Math.round(th * ppm));
+    var ratio = tw / th, shift = o.mosaic ? 0 : (ratio >= 2.9 ? 1 / 3 : ratio >= 1.8 ? 0.5 : 0);
+    var cols = Math.max(2, Math.ceil(2.4 / tw)), rows = Math.max(2, Math.ceil(2.4 / th));
+    while (cols * cw > 2048 && cols > 1) cols--;
+    while (rows * ch > 2048 && rows > 1) rows--;
+    if (shift && rows % 2) rows++;
+    var gap = o.mosaic ? 1 : Math.max(2, Math.round(0.004 * ppm));
+    var canRot = ratio < 1.15 && !o.wood;
+
+    var cv = document.createElement("canvas"); cv.width = cols * cw; cv.height = rows * ch;
+    var c2 = cv.getContext("2d"); c2.fillStyle = grout; c2.fillRect(0, 0, cv.width, cv.height);
+    var seed = 11; function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+    function put(x, y, k) {
+      c2.save();
+      c2.beginPath(); c2.rect(x + gap / 2, y + gap / 2, cw - gap, ch - gap); c2.clip();
+      c2.translate(x + cw / 2, y + ch / 2);
+      if (canRot) c2.rotate([0, Math.PI / 2, Math.PI, -Math.PI / 2][k]);
+      else c2.scale((k === 1 || k === 2) ? -1 : 1, k >= 2 ? -1 : 1);
+      var sc = Math.max(cw / sw, ch / sh);
+      c2.drawImage(img, sx, sy, sw, sh, -sw * sc / 2, -sh * sc / 2, sw * sc, sh * sc);
+      c2.restore();
+    }
+    for (var rr = 0; rr < rows; rr++) {
+      var off = (rr % 2) * shift * cw;
+      for (var cc = 0; cc < cols; cc++) {
+        var k = Math.floor(rnd() * 4), x = cc * cw + off;
+        put(x, rr * ch, k);
+        if (x + cw > cv.width) put(x - cv.width, rr * ch, k);
+      }
+    }
+    /* power-of-two size, so repeating works on every GPU */
+    function pot(n) { var p = 64; while (p < n && p < 2048) p *= 2; return p; }
+    var out = document.createElement("canvas"); out.width = pot(cv.width); out.height = pot(cv.height);
+    out.getContext("2d").drawImage(cv, 0, 0, out.width, out.height);
+    return { canvas: out, spanW: cols * cw / ppm, spanH: rows * ch / ppm };
+  }
+
+  function buildScene(T, R, tex, opts, img) {
     var S = new T.Scene();
     S.background = new T.Color(0x14120f);
 
@@ -87,7 +140,7 @@
     box(12.6, 3.6, 0.3, wall, 0, 1.8, -12.15);
     box(0.3, 3.6, 12.3, wall, -6.15, 1.8, -6);
     box(0.3, 3.6, 12.3, wall, 6.15, 1.8, -6);
-    box(12.6, 0.32, 12.6, wall, 0, 3.76, -6);
+    S.userData.ceil = box(12.6, 0.32, 12.6, wall, 0, 3.76, -6);     /* hidden when the camera rises above it, so the room can be seen from overhead */
 
     /* stone: one material per face shape so the veining keeps a believable scale */
     var mk = function (flat) { return new T.MeshPhysicalMaterial({ color: 0xffffff, roughness: flat ? 0.32 : 0.17, clearcoat: flat ? 0.12 : 0.5, clearcoatRoughness: flat ? 0.3 : 0.12 }); };
@@ -135,8 +188,20 @@
     spot.castShadow = true; spot.shadow.mapSize.set(1024, 1024); spot.shadow.bias = -0.0004;
     S.add(spot); S.add(spot.target);
 
-    /* apply the slab */
     var maxA = R.capabilities.getMaxAnisotropy();
+    if (opts && opts.floor) {
+      /* tile floor: plain pale stone on the counters, so the tile is what you look at */
+      faces.forEach(function (f) { f[0].color.set(0xe7e2d9); f[0].roughness = 0.3; f[0].needsUpdate = true; });
+      var fc = floorCanvas(img, opts);
+      var ft = new T.CanvasTexture(fc.canvas);
+      ft.wrapS = ft.wrapT = T.RepeatWrapping; ft.encoding = T.sRGBEncoding; ft.anisotropy = maxA;
+      ft.repeat.set(12.3 / fc.spanW, 12.3 / fc.spanH);
+      var fm = new T.MeshPhysicalMaterial({ map: ft, roughness: opts.gloss ? 0.22 : 0.62, clearcoat: opts.gloss ? 0.35 : 0, clearcoatRoughness: 0.2 });
+      var fl = new T.Mesh(new T.PlaneGeometry(12.3, 12.3), fm);
+      fl.rotation.x = -Math.PI / 2; fl.position.set(0, 0.102, -6); fl.receiveShadow = true; S.add(fl);
+      return S;
+    }
+    /* apply the slab */
     var base = new T.CanvasTexture(tex);
     faces.forEach(function (f) {
       var m = f[0], fw = f[1], fh = f[2];
@@ -156,15 +221,15 @@
   function createKitchen(photoSrc, opts) {
     opts = opts || {};
     return Promise.all([loadThree(), loadImage(photoSrc)]).then(function (r) {
-      var T = r[0], tex = cropTexture(r[1], opts);
+      var T = r[0], tex = opts.floor ? null : cropTexture(r[1], opts);
       var canvas = document.createElement("canvas");
       var R = new T.WebGLRenderer({ canvas: canvas, antialias: true });
       R.outputEncoding = T.sRGBEncoding; R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.0;
       R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap;
-      var S = buildScene(T, R, tex);
+      var S = buildScene(T, R, tex, opts, r[1]);
       var cam = new T.PerspectiveCamera(48, 1, 0.05, 80);
-      var TGT = new T.Vector3(0, 0.9, -8.3);
-      var HOME = { az: 0.26, el: 0.2, r: 5.6 };
+      var TGT = opts.floor ? new T.Vector3(0, 0.3, -7.6) : new T.Vector3(0, 0.9, -8.3);
+      var HOME = opts.floor ? { az: 0.24, el: 0.52, r: 6.4 } : { az: 0.26, el: 0.2, r: 5.6 };
       var v = { az: HOME.az, el: HOME.el, r: HOME.r };
       var api = { canvas: canvas, poster: "", lost: false, onuse: null, onlost: null };
       var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -173,12 +238,13 @@
 
       function clamp(x, lo, hi) { return Math.max(lo, Math.min(hi, x)); }
       function place() {
-        v.az = clamp(v.az, -1.15, 1.15); v.el = clamp(v.el, 0.05, 0.75); v.r = clamp(v.r, 2.6, 7.2);
+        v.az = clamp(v.az, -1.15, 1.15); v.el = clamp(v.el, 0.03, 1.12); v.r = clamp(v.r, 2.6, 7.2);
         var az = v.az + swayAz, ce = Math.cos(v.el);
         cam.position.set(
           clamp(TGT.x + v.r * Math.sin(az) * ce, -5.6, 5.6),
-          clamp(TGT.y + v.r * Math.sin(v.el), 0.7, 3.3),
+          clamp(TGT.y + v.r * Math.sin(v.el), 0.5, 6.4),
           clamp(TGT.z + v.r * Math.cos(az) * ce, -11.2, 0.8));
+        if (S.userData.ceil) S.userData.ceil.visible = cam.position.y < 3.45;
         cam.lookAt(TGT);
       }
       function draw() { place(); R.render(S, cam); dirty = false; }
@@ -224,7 +290,7 @@
         if (pinch && two()) { v.r = pinch.r * pinch.d / Math.max(gap(), 1); dirty = true; wake(); return; }
         if (!dragging) return;
         var dx = e.clientX - last.x, dy = e.clientY - last.y; last = { x: e.clientX, y: e.clientY };
-        var daz = -dx * 0.0065, del = e.pointerType === "touch" ? 0 : dy * 0.0045;
+        var daz = -dx * 0.0065, del = dy * 0.0055;      /* any direction, finger or mouse */
         v.az += daz; v.el += del; vAz = daz; vEl = del; dirty = true; wake();
       });
       var end = function (e) {
@@ -278,6 +344,36 @@
   /* Carousel on the product page                                       */
   /* ------------------------------------------------------------------ */
 
+  /* Tile pages: read the tile size, finish and look from the spec table, so the floor is laid out true to size. */
+  function tileOptions(title, alt) {
+    var spec = {};
+    Array.prototype.forEach.call(document.querySelectorAll("th"), function (th) {
+      var td = th.nextElementSibling;
+      if (td) spec[th.textContent.trim().toLowerCase()] = td.textContent.trim();
+    });
+    var label = "", text = "";
+    ["tile sizes", "tile size", "mosaic sizes", "mosaic size", "piece size", "sizes", "size"].some(function (k) {
+      if (spec[k]) { label = k; text = spec[k]; return true; } return false;
+    });
+    var fmt = (spec["format"] || "").toLowerCase();
+    var mosaic = fmt === "mosaic" || /mosaic|piece/.test(label) || /mosaic/i.test(title);
+    var wood = /wood|timber|oak|walnut|teak|plank/i.test(title + " " + alt);
+    var unit = /\bmm\b/i.test(text) ? 0.001 : /\bcm\b/i.test(text) ? 0.01 : 0.0254;
+    var sizes = [], re = /(\d+(?:\.\d+)?)\s*(?:"|″|”|in\b|mm\b|cm\b)?\s*[×xX]\s*(\d+(?:\.\d+)?)/g, m;
+    while ((m = re.exec(text))) {
+      var a = parseFloat(m[1]) * unit, b = parseFloat(m[2]) * unit;
+      sizes.push([Math.max(a, b), Math.min(a, b)]);
+    }
+    var tile;
+    if (mosaic) tile = [0.3048, 0.3048];                       /* a mosaic sheet */
+    else if (sizes.length) {
+      tile = sizes[0];
+      for (var i = 0; i < sizes.length; i++) if (sizes[i][1] >= 0.2) { tile = sizes[i]; break; }
+    } else tile = wood ? [1.2, 0.2] : [0.61, 0.61];
+    var finish = (spec["finish"] || "") + " " + title;
+    return { floor: true, tile: tile, mosaic: mosaic, wood: wood, gloss: /polish|gloss|lappato|lapped/i.test(finish) && !/matte/i.test(spec["finish"] || "") };
+  }
+
   function init() {
     var host = document.querySelector("[data-kitchen-preview]");
     if (!host) return;
@@ -295,7 +391,8 @@
     var next = root.querySelector(".slab-carousel-btn--next");
     var controls = root.querySelector(".slab-carousel-controls");
     var title = ((document.querySelector(".slab-detail-title") || {}).textContent || "this slab").trim();
-    var short = title.replace(/\s+(engineered\s+)?(quartz|granite|marble|quartzite|porcelain|sintered stone|natural stone|travertine|onyx|gemstone)?\s*slab$/i, "");
+    var floorMode = host.getAttribute("data-kitchen-mode") === "floor";
+    var short = title.replace(/\s+(engineered\s+)?(quartz|granite|marble|quartzite|porcelain|sintered stone|natural stone|travertine|onyx|gemstone)?\s*(slab|tile|mosaic)s?$/i, "");
     var pair = /bookmatch|pair of/i.test(slides[0].alt || "");
     var coarse = window.matchMedia && matchMedia("(pointer: coarse)").matches;
 
@@ -304,7 +401,9 @@
     var note = document.createElement("p");
     note.className = "kitchen-note";
     note.hidden = true;
-    note.textContent = "Digital 3D visualization of " + short + " on a sample kitchen. " + (coarse ? "Swipe sideways to look around and pinch to zoom." : "Drag to look around.") + " Colour and veining vary from slab to slab.";
+    note.textContent = floorMode
+      ? "Digital 3D visualization of " + short + " on a sample kitchen floor. " + (coarse ? "Drag your finger in any direction to look around, and pinch to zoom." : "Drag to look around.") + " Colour and pattern vary from batch to batch."
+      : "Digital 3D visualization of " + short + " on a sample kitchen. " + (coarse ? "Drag your finger in any direction to look around, and pinch to zoom." : "Drag to look around.") + " Colour and veining vary from slab to slab.";
     viewport.insertAdjacentElement("afterend", note);
 
     var wait = document.createElement("div");
@@ -329,7 +428,7 @@
     var hint = document.createElement("div");
     hint.className = "kitchen-hint";
     hint.hidden = true;
-    hint.textContent = coarse ? "Swipe to look around, pinch to zoom" : "Drag to look around";
+    hint.textContent = coarse ? "Drag any way to look around, pinch to zoom" : "Drag to look around";
     viewport.appendChild(hint);
 
     function total() { return slides.length + (state === "failed" ? 0 : 1); }
@@ -353,7 +452,7 @@
       if (onKitchen()) {
         if (state === "idle") start();
         if (state === "done") {
-          image.src = kitchen.poster; image.alt = "3D kitchen preview with " + title + " on the island, backsplash and counters";
+          image.src = kitchen.poster; image.alt = floorMode ? "3D kitchen preview with " + title + " on the floor" : "3D kitchen preview with " + title + " on the island, backsplash and counters";
           if (kitchen.canvas.parentNode !== viewport) mount();
           kitchen.setSize(viewport.clientWidth, viewport.clientHeight);
         }
@@ -369,7 +468,7 @@
       c.className = "kitchen-canvas";
       c.tabIndex = 0;
       c.setAttribute("role", "img");
-      c.setAttribute("aria-label", "Interactive 3D kitchen with " + title + ". Drag, or use the arrow keys, to look around. Pinch, or use plus and minus, to zoom.");
+      c.setAttribute("aria-label", "Interactive 3D kitchen with " + title + (floorMode ? " on the floor" : "") + ". Drag, or use the arrow keys, to look around. Pinch, or use plus and minus, to zoom.");
       viewport.insertBefore(c, wait);
       kitchen.onuse = function () { kitchen.used = true; hint.hidden = true; };
       kitchen.onlost = function () { sync(); };
@@ -388,7 +487,8 @@
     function start() {
       if (state !== "idle") return;
       state = "busy";
-      createKitchen(slides[0].src, { pair: pair }).then(function (k) {
+      var kopts = floorMode ? tileOptions(title, slides[0].alt || "") : { pair: pair };
+      createKitchen(slides[0].src, kopts).then(function (k) {
         kitchen = k; kitchen.used = false; state = "done";
         mount();
         if (onKitchen()) show(index); else sync();

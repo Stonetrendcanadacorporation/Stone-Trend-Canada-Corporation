@@ -136,7 +136,7 @@ header.sc{background:rgba(8,9,9,.94);backdrop-filter:blur(12px);-webkit-backdrop
     <nav id="nav" aria-label="Main">
       <div><button class="tl" type="button" aria-expanded="false" aria-controls="d1">Materials</button>
         <div class="dd" id="d1">
-          <a href="materials.html">All Materials</a><a href="quartz-slabs.html">Quartz</a><a href="quartzite-slabs.html">Quartzite</a><a href="marble-slabs.html">Marble</a><a href="granite-slabs.html">Granite</a><a href="porcelain-slabs.html">Porcelain Slabs</a><a href="porcelain-slabs.html#tiles">Porcelain Tiles</a><a href="sintered-stone-slabs.html">Sintered Stone</a><a href="natural-stone-slabs.html">Natural Stone</a><a href="onyx-gemstone-slabs.html">Onyx and Gemstone</a><a href="travertine-slabs.html">Travertine</a><a href="sinks.html">Sinks and Accessories</a>
+          <a href="materials.html">All Materials</a><a href="quartz-slabs.html">Quartz</a><a href="quartzite-slabs.html">Quartzite</a><a href="marble-slabs.html">Marble</a><a href="granite-slabs.html">Granite</a><a href="porcelain-slabs.html">Porcelain Slabs</a><a href="sintered-stone-slabs.html">Sintered Stone</a><a href="natural-stone-slabs.html">Natural Stone</a><a href="onyx-gemstone-slabs.html">Onyx and Gemstone</a><a href="travertine-slabs.html">Travertine</a><a href="sinks.html">Sinks and Accessories</a>
         </div></div>
       <div><button class="tl" type="button" aria-expanded="false" aria-controls="d2">Services</button>
         <div class="dd" id="d2">
@@ -176,8 +176,9 @@ main{position:relative;z-index:1}
 .cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:28px}
 .cta .gold{display:inline-flex;align-items:center;min-height:52px;padding:0 30px;border-radius:999px;background:var(--gold);border:1px solid var(--gold);color:var(--k0);font-weight:600;font-size:16px;text-decoration:none;box-shadow:0 8px 28px rgba(0,0,0,.35);transition:background .2s,border-color .2s}
 .cta .gold:hover{background:var(--gold3);border-color:var(--gold3)}
-.cta .vall{display:inline-flex;align-items:center;min-height:44px;color:var(--ivory);font-weight:600;font-size:16px;text-decoration:underline;text-decoration-color:var(--gold2);text-decoration-thickness:1px;text-underline-offset:7px;text-shadow:0 1px 18px rgba(0,0,0,.7);transition:color .2s}
-.cta .vall:hover{color:var(--gold3)}
+.hero p.explore{font-size:clamp(15px,1.7vw,18px);line-height:1.55;max-width:38ch;color:var(--gold3);margin:14px 0 0;text-shadow:0 1px 18px rgba(0,0,0,.75)}
+.cta .vall{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:999px;border:1px solid var(--gold2);background:rgba(8,8,8,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:var(--ivory);font-weight:600;font-size:16px;text-decoration:none;text-shadow:0 1px 18px rgba(0,0,0,.7);transition:color .2s,border-color .2s,background .2s}
+.cta .vall:hover{color:var(--gold3);border-color:var(--gold3);background:rgba(8,8,8,.62)}
 .hint{margin-top:22px;display:flex;align-items:center;gap:12px;font-size:14px;color:var(--mute)}
 .hint i{width:22px;height:34px;border:1.5px solid var(--gold2);border-radius:12px;position:relative}
 .hint i::after{content:"";position:absolute;left:50%;top:6px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--gold);animation:wheel 1.8s infinite}
@@ -194,6 +195,7 @@ main{position:relative;z-index:1}
     <p class="eyebrow">STONE TREND CANADA · RICHMOND HILL, ONTARIO</p>
     <h1>Step into your new kitchen.</h1>
     <p class="lead">Custom stone countertops, waterfall islands and backsplashes. Fabricated and installed across Toronto and the GTA.</p>
+    <p class="explore">Explore every slab and tile in 3D for a closer look at its colour, pattern, and finish.</p>
     <div class="cta"><a class="gold" href="#quote">Get a Quote</a><a class="vall" href="materials.html">View All Materials<span aria-hidden="true"> →</span></a></div>
     <div class="hint"><i></i>Scroll to step inside</div>
   </section>
@@ -219,7 +221,7 @@ main{position:relative;z-index:1}
 .pick .kind{font-size:12.5px;letter-spacing:.18em;color:var(--gold);margin:0 0 8px}
 .pick h2{font-size:clamp(34px,4.6vw,50px)}
 #sdesc{min-height:3.2em}
-.sw{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:20px}
+.sw{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:20px}
 @media(max-width:520px){.sw{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .sw button{display:grid;gap:6px;background:none;border:1px solid var(--line);color:var(--stone);border-radius:14px;padding:6px 6px 8px;cursor:pointer;font-size:12.5px;min-height:44px;transition:border-color .2s}
 .sw img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:9px}
@@ -243,6 +245,9 @@ main{position:relative;z-index:1}
           <button type="button" aria-pressed="false" data-i="3"><img src="images/redesign/card-porcelain.webp" alt="" width="640" height="480">Porcelain</button>
           <button type="button" aria-pressed="false" data-i="4"><img src="images/redesign/card-granite.webp" alt="" width="640" height="480">Granite</button>
           <button type="button" aria-pressed="false" data-i="5"><img src="images/redesign/card-travertine.webp" alt="" width="640" height="480">Travertine</button>
+          <button type="button" aria-pressed="false" data-i="6"><img src="images/redesign/card-sintered.webp" alt="" width="640" height="480">Sintered</button>
+          <button type="button" aria-pressed="false" data-i="7"><img src="images/redesign/card-natural.webp" alt="" width="640" height="480">Natural Stone</button>
+          <button type="button" aria-pressed="false" data-i="8"><img src="images/redesign/card-onyx.webp" alt="" width="640" height="480">Gemstone</button>
         </div>
         <div class="prow"><a class="tlink" id="slink" href="quartz/carr_gold_j.html">Explore this slab →</a><a class="tlink" id="squote" href="#quote">Quote this slab →</a></div>
         <p class="vnote">Digital visualization using photos of real slabs from our catalogue. Colour and veining vary from slab to slab.</p>
@@ -740,8 +745,7 @@ footer{position:relative;z-index:1;background:var(--k0);color:var(--stone);overf
           <li><a href="marble-slabs.html">Marble</a></li>
           <li><a href="quartzite-slabs.html">Quartzite</a></li>
           <li><a href="porcelain-slabs.html">Porcelain</a></li>
-          <li><a href="porcelain-slabs.html#tiles">Porcelain Tiles</a></li>
-          <li><a href="sintered-stone-slabs.html">Sintered Stone</a></li>
+                    <li><a href="sintered-stone-slabs.html">Sintered Stone</a></li>
           <li><a href="natural-stone-slabs.html">Natural Stone</a></li>
           <li><a href="onyx-gemstone-slabs.html">Onyx &amp; Gemstone</a></li>
           <li><a href="travertine-slabs.html">Travertine</a></li>
@@ -885,7 +889,10 @@ const SL=[
  {kind:'QUARTZITE',name:'Aust Dream',mat:'Quartzite',desc:'Warm beige quartzite in soft cream, with a crackled network of golden-tan veins and pale white clouding.',url:'quartzite/aust_dream.html',tex:'images/redesign/tex-quartzite.webp',r:.2},
  {kind:'PORCELAIN',name:'Noir Gold',mat:'Porcelain slabs & tiles',desc:'A black marble-look porcelain slab with fine, delicate gold veins.',url:'porcelain/laurent_golden.html',tex:'images/redesign/tex-porcelain.webp',r:.14},
  {kind:'GRANITE',name:'Via Lattea',mat:'Granite',desc:'Black granite with fine white streaks and thin veins running mostly horizontally, keeping the black dominant.',url:'granite/via_lattea.html',tex:'images/redesign/tex-granite.webp',r:.22},
- {kind:'TRAVERTINE',name:'Travertine Navona',mat:'Travertine',desc:'Soft cream-beige travertine with gentle horizontal banding and small natural pores.',url:'travertine/travertine_navona.html',tex:'images/redesign/tex-travertine.webp',r:.45}
+ {kind:'TRAVERTINE',name:'Travertine Navona',mat:'Travertine',desc:'Soft cream-beige travertine with gentle horizontal banding and small natural pores.',url:'travertine/travertine_navona.html',tex:'images/redesign/tex-travertine.webp',r:.45},
+ {kind:'SINTERED STONE',name:'Sapphire G8034',mat:'Sintered stone',desc:'Vivid blue sintered stone with a crystal-like pattern, crossed by charcoal and gold-brown veins.',url:'sintered-stone/sapphire-g8034.html',tex:'images/redesign/tex-sintered.webp',r:.14},
+ {kind:'NATURAL STONE',name:'Mykonos',mat:'Natural stone',desc:'Patches of golden ochre, cream and soft blue-grey, crossed by a fine web of dark lines.',url:'natural-stone/naturalstonemykonos.html',tex:'images/redesign/tex-natural.webp',r:.2},
+ {kind:'ONYX & GEMSTONE',name:'Golden Aura',mat:'Onyx & gemstone',desc:'Angular crystal fragments in olive gold, bronze and deep moss green, separated by fine pale lines.',url:'onyx-gemstone/golden-aura.html',tex:'images/redesign/tex-onyx.webp',r:.1}
 ];
 let cur=0;
 function showInfo(i){

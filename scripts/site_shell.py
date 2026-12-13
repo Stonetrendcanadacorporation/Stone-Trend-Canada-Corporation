@@ -13,7 +13,7 @@ NAV_GROUPS = [
     ("Materials", [
         ("All Materials", "materials.html"), ("Quartz", "quartz-slabs.html"), ("Quartzite", "quartzite-slabs.html"),
         ("Marble", "marble-slabs.html"), ("Granite", "granite-slabs.html"), ("Porcelain Slabs", "porcelain-slabs.html"),
-        ("Porcelain Tiles", "porcelain-slabs.html#tiles"), ("Sintered Stone", "sintered-stone-slabs.html"),
+        ("Sintered Stone", "sintered-stone-slabs.html"),
         ("Natural Stone", "natural-stone-slabs.html"), ("Onyx &amp; Gemstone", "onyx-gemstone-slabs.html"),
         ("Travertine", "travertine-slabs.html"), ("Sinks &amp; Accessories", "sinks.html")]),
     ("Services", [
@@ -41,7 +41,7 @@ FOOT_COLS = [
     ("Materials", [
         ("Quartz", "quartz-slabs.html"), ("Granite", "granite-slabs.html"), ("Marble", "marble-slabs.html"),
         ("Quartzite", "quartzite-slabs.html"), ("Porcelain", "porcelain-slabs.html"),
-        ("Porcelain Tiles", "porcelain-slabs.html#tiles"), ("Sintered Stone", "sintered-stone-slabs.html"),
+        ("Sintered Stone", "sintered-stone-slabs.html"),
         ("Natural Stone", "natural-stone-slabs.html"), ("Onyx &amp; Gemstone", "onyx-gemstone-slabs.html"),
         ("Travertine", "travertine-slabs.html"), ("Sinks", "sinks.html"), ("All Materials", "materials.html")]),
     ("Residential Services", [
