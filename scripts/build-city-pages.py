@@ -3,8 +3,15 @@
 Builds the ten city service pages (stone-countertops-<city>.html) from scripts/city_data_*.py and links them from
 the Areas We Service page (the only place they are linked; they are not in the main navigation or the homepage).
 
-Content rules: service content only. No invented projects, testimonials, offices, past installs, timelines or statistics beyond
-public facts stated in the data files. Example photos are labelled as examples of our work, not as local installs.
+Content rules: commercially useful service content only. No history, population figures or Wikipedia-style description of a
+city. No invented projects, testimonials, offices, past installs, timelines, guarantees or statistics. Neighbourhood names are
+used to say who we serve and what a homeowner there might plan, never to describe how a neighbourhood developed. Example photos
+are labelled as examples of our work, not as local installs.
+
+Page order: intro, neighbourhoods, services, materials, example photos, quotation checklist, one city-specific feature
+section, pricing, showroom and consultation cards, FAQs, trade note, nearby cities, call to action.
+
+Tokens usable inside data strings: [[quote]] [[consult]] [[viewing]] [[estimate]] are replaced by prefilled links.
 
 Idempotent. Usage: python3 -I scripts/build-city-pages.py
 """
@@ -28,6 +35,13 @@ bnp = _load(HERE / "build-new-pages.py", "bnp")
 data = _load(HERE / "city_pages_data.py", "city_pages_data")
 
 GALLERY = (ROOT / "gallery.html").read_text(encoding="utf-8")
+
+ESTIMATE = "kitchen-countertops.html#estimate"
+
+PRICE_BASE = (
+    'Starting rates are $<span data-cfg="rate.essential">45</span>, $<span data-cfg="rate.signature">55</span> and '
+    '$<span data-cfg="rate.prestige">65</span> per square foot for the Essential, Signature and Prestige collections, in Canadian dollars, for select materials.'
+)
 
 
 def gallery_alt(rel):
@@ -61,22 +75,21 @@ def build(c):
     consult = prefill("Complimentary in-home consultation", n)
     viewing = prefill("Private showroom viewing", n)
 
-    photos = []
-    for rel in c["photos"]:
-        if (ROOT / "images" / "gallery" / rel).exists():
-            photos.append(rel)
+    def tok(s):
+        return (s.replace("[[quote]]", quote).replace("[[consult]]", consult)
+                 .replace("[[viewing]]", viewing).replace("[[estimate]]", ESTIMATE))
+
+    photos = [rel for rel in c["photos"] if (ROOT / "images" / "gallery" / rel).exists()]
     hero = ""
     grid = ""
     if photos:
-        hero_alt = gallery_alt(photos[0])
         hero = f'''        <figure class="hero-photo">
-          {bnp.img(p, "images/gallery/" + photos[0], hero_alt, 1024, 768, lazy=False)}
+          {bnp.img(p, "images/gallery/" + photos[0], gallery_alt(photos[0]), 1024, 768, lazy=False)}
         </figure>
 '''
-        rest = photos[1:]
         items = "\n".join(
             f'            <li><figure>{bnp.img(p, "images/gallery/" + rel, gallery_alt(rel), 1024, 768)}<figcaption>Example of our fabrication work</figcaption></figure></li>'
-            for rel in rest)
+            for rel in photos[1:])
         grid = f'''          <h2>Examples of our work</h2>
           <ul class="photo-grid">
 {items}
@@ -85,13 +98,10 @@ def build(c):
 '''
 
     intro = "\n          ".join(f"<p>{t}</p>" for t in c["intro"])
-    nbh = "\n          ".join(f"<p>{t}</p>" for t in c["nbh"])
+    local = "\n          ".join(f"<p>{t}</p>" for t in c["local"])
     names = join_names(c["nbh_list"])
-    builders = "\n          ".join(f"<p>{t}</p>" for t in c["builders"])
-    services = "\n".join(f"            <li>{s}</li>" for s in c["services"])
-    extra = ""
-    if c.get("extra"):
-        extra = f"\n          <h2>{c['extra_heading']}</h2>\n          {c['extra']}\n"
+    quote_items = "\n".join(f"            <li>{t}</li>" for t in c["quote_items"])
+    feature = "\n          ".join(f"<p>{t}</p>" for t in c["feature"])
     faqs = "\n".join(f"            <details><summary>{q}</summary><p>{a}</p></details>" for q, a in c["faqs"])
     nearby = "\n".join(
         f'            <li><a href="{data.city_file(data.BY_SLUG[s])}">Countertops in {data.BY_SLUG[s]["name"]}</a></li>' for s in c["nearby"])
@@ -101,20 +111,20 @@ def build(c):
           <p class="eyebrow">{c["eyebrow"]}</p>
           <h1 class="catalogue-title">{c["h1"]}</h1>
           <p class="page-lede">{c["lede"]}</p>
-          <div class="btn-row"><a href="{quote}" class="btn btn-cta">Request a quote</a><a href="kitchen-countertops.html#estimate" class="btn btn-ghost">Estimate your cost</a></div>
+          <div class="btn-row"><a href="{quote}" class="btn btn-cta">Request a quote</a><a href="{ESTIMATE}" class="btn btn-ghost">Estimate your cost</a></div>
         </div>
 {hero}
         <div class="material-guide service-guide">
           <h2>Countertop fabrication and installation in {n}</h2>
           {intro}
 
-          <h2>{c["nbh_heading"]}</h2>
-          {nbh}
-          <p class="small">Neighbourhoods and communities we serve in {n} include {names}. If yours is not listed, ask us: our service area is wider than any list.</p>
-{extra}
-          <h2>{c["consider_heading"]}</h2>
+          <h2>{c["local_heading"]}</h2>
+          {local}
+          <p class="small">Communities we serve in {n} include {names}. If yours is not listed, ask us: our service area is wider than any list.</p>
+
+          <h2>{c["services_heading"]}</h2>
           <div class="services-grid material-guide-grid">
-{cards(c["consider"])}
+{cards(c["services"])}
           </div>
 
           <h2>{c["materials_heading"]}</h2>
@@ -123,17 +133,19 @@ def build(c):
           </div>
           <p>Browse all <a href="materials.html">materials</a>, ask about a specific <a href="index.html#brands">brand or supplier</a>, or send us a slab you have already chosen: we can <a href="stone-slab-fabrication-toronto.html">fabricate slabs selected from another supplier</a>.</p>
 
-          <h2>{c["services_heading"]}</h2>
-          <ul>
-{services}
-          </ul>
-
 {grid}
-          <h2>{c["builders_heading"]}</h2>
-          {builders}
+          <h2>{c["quote_heading"]}</h2>
+          <ul>
+{quote_items}
+          </ul>
+          <p>{c["quote_note"]}</p>
 
-          <h2>Countertop prices in {n}</h2>
-          <p>Pricing depends on the material, the size, the edge profile and the cutouts for your project. Our starting rates are $<span data-cfg="rate.essential">45</span>, $<span data-cfg="rate.signature">55</span> and $<span data-cfg="rate.prestige">65</span> per square foot for the Essential, Signature and Prestige collections, in Canadian dollars, for select materials. Try the <a href="kitchen-countertops.html#estimate">cost estimator</a> for a starting figure, then request a personalized quotation that itemizes what is included for your project.</p>
+          <h2>{c["feature_heading"]}</h2>
+          {feature}
+
+          <h2>Countertop pricing in {n}</h2>
+          <p>{c["pricing"]}</p>
+          <p>{PRICE_BASE} Try the <a href="{ESTIMATE}">cost estimator</a> for a starting figure, then <a href="{quote}">request a personalized quotation</a>.</p>
 
           <h2>Private showroom appointments and in-home consultations</h2>
           <div class="services-grid material-guide-grid">
@@ -145,6 +157,9 @@ def build(c):
           <div class="faq-lite">
 {faqs}
           </div>
+
+          <h2>{c["trade_heading"]}</h2>
+          <p>{c["trade"]}</p>
 
           <h2>Nearby areas we serve</h2>
           <ul class="related-list">
@@ -160,7 +175,7 @@ def build(c):
           </div>
         </div>
         </div>'''
-    bnp.page(fname, c["title"], c["desc"], body, p, "city-" + c["slug"], "service")
+    bnp.page(fname, c["title"], c["desc"], tok(body), p, "city-" + c["slug"], "service")
 
 
 def patch_areas_page():
