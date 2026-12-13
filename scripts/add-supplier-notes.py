@@ -38,7 +38,7 @@ def main():
         path = ROOT / fname
         s = path.read_text(encoding="utf-8")
         block = f'{START}\n          <p class="supplier-note">{text}</p>\n          {END}'
-        s = re.sub(re.escape(START) + r".*?" + re.escape(END), "", s, flags=re.S)
+        s = re.sub(r"[ \t]*\n[ \t]*" + re.escape(START) + r".*?" + re.escape(END), "", s, flags=re.S)  # also drops the line break in front, so a rerun adds nothing
         m = re.search(r'<div class="section-header"[^>]*>.*?(\n\s*)</div>', s, re.S)
         if not m:
             print("no section-header in", fname)
