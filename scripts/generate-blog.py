@@ -209,7 +209,6 @@ HEADER_HTML = '''<!DOCTYPE html>
       </nav>
 
       <div style="display:flex; align-items:center; gap:10px;">
-        <a href="../../pay-invoice.html" class="btn btn-outline btn-small">Pay Invoice</a>
         <a href="../../index.html#bidding" class="btn btn-cta btn-small">Start a Project</a>
       </div>
     </div>
