@@ -183,12 +183,12 @@ main{position:relative;z-index:1}
 .hint i{width:22px;height:34px;border:1.5px solid var(--gold2);border-radius:12px;position:relative}
 .hint i::after{content:"";position:absolute;left:50%;top:6px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--gold);animation:wheel 1.8s infinite}
 @keyframes wheel{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(10px)}}
-.beat{min-height:120svh;display:flex;align-items:flex-end}
-.beat.r{justify-content:flex-start}
-@media(min-width:760px){.beat.r{justify-content:flex-end}}
-.card{margin-bottom:13svh;max-width:330px;padding:8px 24px 8px 14px;border-left:2px solid var(--goldline);background:linear-gradient(90deg,rgba(8,9,9,.66),rgba(8,9,9,.38) 72%,rgba(8,9,9,0));border-radius:0 12px 12px 0;text-shadow:0 1px 14px rgba(0,0,0,.9),0 0 3px rgba(0,0,0,.6)}
-.card h2{font-size:clamp(19px,2.1vw,24px);line-height:1.2}
-.card p{margin:6px 0 0;color:#DCD6CC;font-size:13.5px;line-height:1.5}
+.beat{min-height:130svh;display:flex;align-items:center}
+.beat.r{justify-content:flex-end}
+.card{background:rgba(8,9,9,.66);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-top-color:var(--goldline);border-radius:22px;padding:clamp(22px,4vw,38px);max-width:460px}
+.card h2{font-size:clamp(36px,5vw,58px)}
+.card p{margin:14px 0 0;color:#DCD6CC}
+</style>
 </style>
 <main id="top">
   <section class="hero pad">
@@ -201,24 +201,18 @@ main{position:relative;z-index:1}
     <div class="hint"><i></i>Scroll to step inside</div>
   </section>
 
-  <section class="beat pad">
-    <div class="card">
-      <h2>Walk through it before it's built.</h2>
-      <p>See how a slab sits in a real room: the light on it, the waterfall edge, the way it meets the cabinets.</p>
-    </div>
-  </section>
+  <section class="beat" aria-hidden="true"></section>
+  <section class="beat" aria-hidden="true"></section>
 
 
 <style>
-.vis{min-height:160svh;position:relative}
+.vis{min-height:250svh;position:relative}
 .stick{position:sticky;top:0;min-height:100svh;display:flex;align-items:flex-end;padding-bottom:clamp(20px,5vh,56px)}
 .pick{max-width:580px;width:100%}
 .pick .kind{font-size:12.5px;letter-spacing:.18em;color:var(--gold);margin:0 0 8px}
 .pick h2{font-size:clamp(34px,4.6vw,50px)}
 #sdesc{min-height:3.2em}
 .sw{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-top:20px}
-@media(min-width:761px){.pick{max-width:700px}.sw button{font-size:11.5px;padding:5px 4px 7px}}
-@media(max-width:760px){.sw{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.sw button{font-size:11.5px;padding:5px 4px 7px;border-radius:12px}.sw img{border-radius:8px}}
 .sw button{display:grid;gap:6px;background:none;border:1px solid var(--line);color:var(--stone);border-radius:14px;padding:6px 6px 8px;cursor:pointer;font-size:12.5px;min-height:44px;transition:border-color .2s}
 .sw img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:9px}
 .sw button[aria-pressed=true]{border-color:var(--gold);color:var(--ivory)}
@@ -228,6 +222,20 @@ main{position:relative;z-index:1}
 .tlink{color:var(--gold3);text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center;border-bottom:1px solid transparent}
 .tlink:hover{border-bottom-color:var(--gold)}
 .vnote{font-size:12.5px;color:var(--mute);margin:6px 0 0}
+@media(min-width:761px){.pick{max-width:700px}.sw button{font-size:11.5px;padding:5px 4px 7px}}
+@media(max-width:760px){
+.stick{padding-left:8px;padding-right:8px;padding-bottom:clamp(10px,2.5vh,22px)}
+.pick{padding:14px 12px;border-radius:18px}
+.pick .kind{font-size:11.5px;margin:0 0 4px}
+.pick h2{font-size:27px;line-height:1.1}
+#sdesc{font-size:13.5px;line-height:1.45;margin-top:6px;min-height:4.35em;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.sw{gap:4px;margin-top:12px}
+.sw button{font-size:0;line-height:0;gap:0;padding:1px;border-radius:10px;min-height:0}
+.sw img{border-radius:8px;display:block}
+.prow{margin-top:6px;gap:4px 18px;font-size:13.5px}
+.tlink{min-height:40px}
+.vnote{font-size:11px;line-height:1.4;margin:2px 0 0}
+}
 </style>
   <section class="vis" id="visualizer" aria-labelledby="sname">
     <div class="stick pad">
@@ -995,7 +1003,7 @@ try{
 
   // camera path
   const V=(x,y,z)=>new T.Vector3(x,y,z);
-  const P=new T.CatmullRomCurve3([V(11,5.2,24),V(5,3,13),V(0,1.75,5),V(0,1.65,-1.4),V(0,1.55,-4.2),V(0,1.42,-5.9)]);
+  const P=new T.CatmullRomCurve3([V(11,5.2,24),V(5,3,13),V(0,1.75,5),V(0,1.65,-1.4),V(2.3,1.6,-4.4),V(1.25,1.38,-6.1)]);
   const LK=new T.CatmullRomCurve3([V(-7,2.4,-3),V(-2,1.8,-4),V(0,1.5,-7),V(0,1.25,-9),V(0,1,-8.2),V(0,.92,-7.7)]);
   let tc=0,tg=0,ob=0,obT=0;
   const onS=()=>{const y=scrollY,top=visEl.offsetTop,len=visEl.offsetHeight-innerHeight;tg=Math.min(1,Math.max(0,y/top));obT=Math.min(1,Math.max(0,(y-top)/Math.max(1,len)))};
@@ -1006,6 +1014,7 @@ try{
   const loop=now=>{
     tc+=(tg-tc)*.07;ob+=(obT-ob)*.07;
     P.getPoint(tc,pos);LK.getPoint(tc,look);
+    if(ob>0){off.copy(pos).sub(look).applyAxisAngle(up,-ob*1.05);pos.copy(look).add(off)}
     cam.position.copy(pos);cam.lookAt(look);
     if(!RM){stars.rotation.y=now*.000004;trees.forEach((t,i)=>t.rotation.z=Math.sin(now*.0006+i)*.012)}
     if(scrollY<visEl.offsetTop+visEl.offsetHeight){R.render(S,cam);frames++}
