@@ -183,11 +183,15 @@ main{position:relative;z-index:1}
 .hint i{width:22px;height:34px;border:1.5px solid var(--gold2);border-radius:12px;position:relative}
 .hint i::after{content:"";position:absolute;left:50%;top:6px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--gold);animation:wheel 1.8s infinite}
 @keyframes wheel{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(10px)}}
-.beat{min-height:130svh;display:flex;align-items:center}
+.beat{min-height:180svh;display:flex;align-items:center}
 .beat.r{justify-content:flex-end}
 .card{background:rgba(8,9,9,.66);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-top-color:var(--goldline);border-radius:22px;padding:clamp(22px,4vw,38px);max-width:460px}
 .card h2{font-size:clamp(36px,5vw,58px)}
 .card p{margin:14px 0 0;color:#DCD6CC}
+.wcap{position:fixed;left:clamp(16px,5vw,64px);bottom:13svh;z-index:3;max-width:330px;padding:8px 24px 8px 14px;border-left:2px solid var(--goldline);background:linear-gradient(90deg,rgba(8,9,9,.66),rgba(8,9,9,.38) 72%,rgba(8,9,9,0));border-radius:0 12px 12px 0;text-shadow:0 1px 14px rgba(0,0,0,.9),0 0 3px rgba(0,0,0,.6);opacity:0;pointer-events:none;will-change:opacity,transform}
+.wcap h2{font-size:clamp(19px,2.1vw,24px);line-height:1.2}
+.wcap p{margin:6px 0 0;color:#DCD6CC;font-size:13.5px;line-height:1.5}
+@media(min-width:761px){.wcap.r{left:auto;right:clamp(16px,5vw,64px)}}
 </style>
 </style>
 <main id="top">
@@ -201,12 +205,12 @@ main{position:relative;z-index:1}
     <div class="hint"><i></i>Scroll to step inside</div>
   </section>
 
-  <section class="beat" aria-hidden="true"></section>
-  <section class="beat" aria-hidden="true"></section>
+  <section class="beat"><div class="wcap"><h2>Walk through it before it's built.</h2><p>See how a slab sits in a real room: the light on it, the waterfall edge, the way it meets the cabinets.</p></div></section>
+  <section class="beat"><div class="wcap r"><h2>The counter sets the tone.</h2><p>One waterfall island, one full-height backsplash, one stone carried through. It's the first thing people touch and the last thing they forget.</p></div></section>
 
 
 <style>
-.vis{min-height:396svh;margin-top:-146svh;position:relative}
+.vis{min-height:436svh;margin-top:-186svh;position:relative}
 .stick{position:sticky;top:0;min-height:100svh;display:flex;align-items:flex-end;padding-bottom:clamp(20px,5vh,56px)}
 .pick{max-width:580px;width:100%}
 .pick .kind{font-size:12.5px;letter-spacing:.18em;color:var(--gold);margin:0 0 8px}
@@ -1008,11 +1012,16 @@ try{
   let tc=0,tg=0,ob=0,obT=0;
   const onS=()=>{const y=scrollY,mt=parseFloat(getComputedStyle(visEl).marginTop)||0,top=visEl.offsetTop-mt,len=visEl.offsetTop+visEl.offsetHeight-innerHeight-top;tg=Math.min(1,Math.max(0,y/top));obT=Math.min(1,Math.max(0,(y-top)/Math.max(1,len)))};
   addEventListener('scroll',onS,{passive:true});
-  const size=()=>{const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=cam.aspect<.8?64:46;cam.updateProjectionMatrix();onS()};
+  const heroEl=document.querySelector('.hero'),pkEl=document.querySelector('.pick'),capEls=[...document.querySelectorAll('.wcap')];let CW=null;
+  const calcCaps=()=>{const mt=parseFloat(getComputedStyle(visEl).marginTop)||0,top=visEl.offsetTop-mt,he=heroEl.offsetTop+heroEl.offsetHeight,ps=visEl.offsetTop-pkEl.offsetHeight-20,a0=he+30,a1=ps-30,span=a1-a0;if(span<240||capEls.length<2){CW=null;return}const w=span*.44;CW={top,s:[[a0,a0+w],[a1-w,a1]],f:Math.min(90,w*.2)}};
+  const capOp=(y,s,e,f)=>y<=s||y>=e?0:y<s+f?(y-s)/f:y>e-f?(e-y)/f:1;
+  addEventListener('load',calcCaps);
+  const size=()=>{const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=cam.aspect<.8?64:46;cam.updateProjectionMatrix();calcCaps();onS()};
   addEventListener('resize',size);size();
   const pos=V(0,0,0),look=V(0,0,0),off=V(0,0,0),up=V(0,1,0);let t0=performance.now(),frames=0;
   const loop=now=>{
     tc+=(tg-tc)*.07;ob+=(obT-ob)*.07;
+    if(CW){const ye=scrollY;capEls.forEach((el,i)=>{const o=Math.round(capOp(ye,CW.s[i][0],CW.s[i][1],CW.f)*100)/100;if(el._o!==o){el._o=o;el.style.opacity=o;el.style.transform='translateY('+((1-o)*12).toFixed(1)+'px)'}})}
     P.getPoint(tc,pos);LK.getPoint(tc,look);
     if(ob>0){off.copy(pos).sub(look).applyAxisAngle(up,-ob*1.05);pos.copy(look).add(off)}
     cam.position.copy(pos);cam.lookAt(look);
