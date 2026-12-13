@@ -193,7 +193,7 @@ main{overflow:visible}
 .keep-exploring-heading{font-family:var(--sans);color:#7A6232;font-size:.74rem;letter-spacing:.2em}
 .keep-exploring a{text-decoration-color:rgba(122,98,50,.45)}
 
-/* ---------- Forms (quote, contact, partner, pay invoice) ---------- */
+/* ---------- Forms (quote, contact, partner) ---------- */
 input,select,textarea{font-family:var(--sans)}
 .section-dark input,.section-dark select,.section-dark textarea,.quote-form input,.quote-form select,.quote-form textarea,.contact-form input,.contact-form select,.contact-form textarea{background:var(--k2);border:1px solid var(--line);color:var(--ivory);border-radius:14px;min-height:48px}
 .section-dark input:focus,.section-dark select:focus,.section-dark textarea:focus{border-color:var(--gold);outline:none;box-shadow:0 0 0 3px rgba(201,173,114,.18)}
@@ -217,7 +217,7 @@ label{font-weight:500}
 .footer-links a:hover{color:var(--gold3)}
 
 
-/* pages that use the light header variant (e.g. pay invoice): keep the same dark header */
+/* pages that use the light header variant: keep the same dark header */
 .site-header--light{background:rgba(8,9,9,.94);border-bottom:1px solid var(--line)}
 .site-header--light .main-nav>ul>li>a,.site-header--light .main-nav>ul>li>button{color:var(--ivory)}
 .site-header--light .main-nav>ul>li>a:hover,.site-header--light .main-nav>ul>li>button:hover{color:var(--gold3)}

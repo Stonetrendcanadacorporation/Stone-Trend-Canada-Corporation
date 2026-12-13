@@ -2144,125 +2144,6 @@ button.sink-finish-swatch:hover {
   overflow-wrap: break-word;
 }
 
-.add-to-cart-btn {
-  margin-top: 12px;
-  padding: 6px 14px;
-  font-size: 0.78rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  border: 1px solid rgba(0, 0, 0, 0.2);
-  border-radius: 999px;
-  background: #fff;
-  color: #111;
-  cursor: pointer;
-  transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
-}
-
-.add-to-cart-btn:hover:not(:disabled) {
-  background: var(--color-cta);
-  border-color: var(--color-cta);
-  color: #111;
-}
-
-.add-to-cart-btn:disabled {
-  opacity: 0.7;
-  cursor: default;
-}
-
-.cart-link .cart-count {
-  margin-left: 2px;
-}
-
-/* Cart page */
-.cart-list {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-bottom: 24px;
-}
-
-.cart-item {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 14px 18px;
-  background: #fff;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  border-radius: 12px;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
-}
-
-.cart-item-media {
-  flex-shrink: 0;
-}
-
-.cart-item-img {
-  display: block;
-  width: 56px;
-  height: 56px;
-  object-fit: cover;
-  border-radius: 8px;
-}
-
-.cart-item-img--placeholder {
-  background: rgba(0, 0, 0, 0.08);
-}
-
-.cart-item-details {
-  flex: 1;
-  min-width: 0;
-}
-
-.cart-item-title {
-  display: block;
-  font-weight: 500;
-  color: #111;
-}
-
-.cart-item-qty {
-  display: block;
-  font-size: 0.85rem;
-  color: #444;
-  margin-top: 2px;
-}
-
-.cart-item-remove {
-  padding: 4px 10px;
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  background: none;
-  border: 1px solid rgba(0, 0, 0, 0.2);
-  border-radius: 6px;
-  color: #555;
-  cursor: pointer;
-  transition: border-color var(--transition-fast), color var(--transition-fast);
-}
-
-.cart-item-remove:hover {
-  border-color: #111;
-  color: #111;
-}
-
-.cart-empty {
-  text-align: center;
-  padding: 32px 0;
-}
-
-.cart-empty .btn {
-  margin-top: 12px;
-}
-
-.cart-actions {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.cart-actions .btn-full {
-  margin-bottom: 4px;
-}
-
 /* Areas we service */
 .areas-grid {
   display: grid;
@@ -3182,7 +3063,6 @@ body.nav-open {
   opacity: 1;
   pointer-events: auto;
 }
-
 
 .review-items-list {
   list-style: none;
