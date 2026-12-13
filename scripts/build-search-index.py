@@ -32,7 +32,7 @@ PAGE_KEYWORDS = {
     "marble-slabs.html": "marble carrara calacatta statuario white veined slabs",
     "granite-slabs.html": "granite black speckled natural slabs",
     "porcelain-slabs.html": "porcelain slabs tiles large format thin shower walls floors",
-    "sintered-stone-slabs.html": "sintered stone neolith dekton large slabs outdoor kitchens",
+    "sintered-stone-slabs.html": "sintered stone neolith large slabs outdoor kitchens",
     "natural-stone-slabs.html": "natural stone crystal semi precious exotic slabs",
     "onyx-gemstone-slabs.html": "onyx gemstone translucent backlit slabs",
     "travertine-slabs.html": "travertine cream beige warm tile paving slabs",

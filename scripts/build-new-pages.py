@@ -391,7 +391,7 @@ def build_slab_fabrication():
           <div class="services-grid material-guide-grid">
             <div class="info-card"><h3>Quartz</h3><p>Caesarstone, Cambria, Silestone, HanStone, MSI Q Quartz, Vicostone, TCE Stone, Quartex Surfaces, Unistone, Viatera, Wilsonart and Lucent Quartz. For <a href="quartz-slabs.html">quartz slab cutting and installation</a>, including Caesarstone fabrication and installation.</p></div>
             <div class="info-card"><h3>Natural stone</h3><p>Ciot, Marble Trend, Olympia Tile + Stone and Stone Tile International. We fabricate <a href="marble-slabs.html">marble</a>, <a href="granite-slabs.html">granite</a> and <a href="quartzite-slabs.html">quartzite</a>, including Ciot slab fabrication.</p></div>
-            <div class="info-card"><h3>Porcelain and sintered stone</h3><p>Dekton, Neolith, Laminam, SapienStone, Florim, Anatolia, K Stone, Ikonyx, Caesarstone Porcelain and Pandora Porcelain and Quartz. See <a href="porcelain-slabs.html">porcelain</a> and <a href="sintered-stone-slabs.html">sintered stone</a>.</p></div>
+            <div class="info-card"><h3>Porcelain and sintered stone</h3><p>Neolith, Laminam, SapienStone, Florim, Anatolia, K Stone, Ikonyx, Caesarstone Porcelain and Pandora Porcelain and Quartz. See <a href="porcelain-slabs.html">porcelain</a> and <a href="sintered-stone-slabs.html">sintered stone</a>.</p></div>
             <div class="info-card"><h3>Solid surface</h3><p>Corian and Wilsonart surfaces, subject to availability and the suitability of the product for your project.</p></div>
           </div>
           <p class="small">Stone Trend is an independent stone fabricator and installer. Brand names belong to their respective owners. Slab availability varies by supplier and project.</p>
