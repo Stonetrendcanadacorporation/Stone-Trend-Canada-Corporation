@@ -206,7 +206,7 @@ main{position:relative;z-index:1}
 
 
 <style>
-.vis{min-height:250svh;position:relative}
+.vis{min-height:396svh;margin-top:-146svh;position:relative}
 .stick{position:sticky;top:0;min-height:100svh;display:flex;align-items:flex-end;padding-bottom:clamp(20px,5vh,56px)}
 .pick{max-width:580px;width:100%}
 .pick .kind{font-size:12.5px;letter-spacing:.18em;color:var(--gold);margin:0 0 8px}
@@ -1006,7 +1006,7 @@ try{
   const P=new T.CatmullRomCurve3([V(11,5.2,24),V(5,3,13),V(0,1.75,5),V(0,1.65,-1.4),V(2.3,1.6,-4.4),V(1.25,1.38,-6.1)]);
   const LK=new T.CatmullRomCurve3([V(-7,2.4,-3),V(-2,1.8,-4),V(0,1.5,-7),V(0,1.25,-9),V(0,1,-8.2),V(0,.92,-7.7)]);
   let tc=0,tg=0,ob=0,obT=0;
-  const onS=()=>{const y=scrollY,top=visEl.offsetTop,len=visEl.offsetHeight-innerHeight;tg=Math.min(1,Math.max(0,y/top));obT=Math.min(1,Math.max(0,(y-top)/Math.max(1,len)))};
+  const onS=()=>{const y=scrollY,mt=parseFloat(getComputedStyle(visEl).marginTop)||0,top=visEl.offsetTop-mt,len=visEl.offsetTop+visEl.offsetHeight-innerHeight-top;tg=Math.min(1,Math.max(0,y/top));obT=Math.min(1,Math.max(0,(y-top)/Math.max(1,len)))};
   addEventListener('scroll',onS,{passive:true});
   const size=()=>{const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=cam.aspect<.8?64:46;cam.updateProjectionMatrix();onS()};
   addEventListener('resize',size);size();
