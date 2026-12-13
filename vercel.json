@@ -5,7 +5,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://js.stripe.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://api.stripe.com; frame-src https://js.stripe.com https://hooks.stripe.com https://www.google.com https://maps.google.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self' mailto:"
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self'; frame-src https://www.google.com https://maps.google.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self' mailto:"
         },
         {
           "key": "X-Frame-Options",
@@ -23,6 +23,9 @@
     }
   ],
   "redirects": [
+    { "source": "/pay-invoice.html", "destination": "/index.html#contact", "permanent": true },
+    { "source": "/pay-invoice", "destination": "/index.html#contact", "permanent": true },
+    { "source": "/email-preview.html", "destination": "/", "permanent": true },
     { "source": "/marble/statuario.html", "destination": "/marble/statuario-marble-slab.html", "permanent": true },
     { "source": "/cabinetry.html", "destination": "/kitchen-cabinet-styles.html", "permanent": true },
     { "source": "/cabinetry", "destination": "/kitchen-cabinet-styles.html", "permanent": true },
