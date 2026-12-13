@@ -1,0 +1,171 @@
+"""City page content, part C: Pickering, Whitby, Ajax. Same rules as city_data_a.py."""
+
+PICKERING = dict(
+    extra_heading="Working with a builder's upgrade schedule",
+    extra='<p>In a community still being built, the stone decision usually has a deadline. A practical order of operations is: ask your builder for the countertop cut-off date, choose a material and send us your kitchen layout, then confirm the quotation and templating once the cabinets are installed. Where the builder offers its own stone package, you can compare it with a personalized Stone Trend quotation before you decide. If you have already picked a slab, see <a href="stone-slab-fabrication-toronto.html">fabrication from a slab selected elsewhere</a>.</p>',
+    slug="pickering", name="Pickering",
+    title="Countertops Pickering | Seaton, Bay Ridges & City Centre | Stone Trend",
+    desc="Quartz and stone countertop fabrication and installation in Pickering: Seaton, Bay Ridges, Liverpool, Amberlea, Dunbarton, West Shore, Rosebank, Highbush and City Centre condominiums.",
+    h1="Countertops and Stone Fabrication in Pickering",
+    eyebrow="Pickering",
+    lede="From new-build homes in Seaton to waterfront condominiums near Frenchman's Bay, Pickering projects often follow a builder's schedule. We coordinate stone around it.",
+    photos=["kitchen/modern-kitchen-coffered-ceiling-dark-island.webp", "kitchen/large-island-fine-veining-dark-cabinets.webp", "bathroom/vanity-stone-top-backlit-mirror.webp"],
+    intro=[
+        "Pickering is a city in transition. Seaton is a large planned community that is still being built out, with thousands of homes planned. Around the Pickering GO station and Pickering Town Centre, City Centre has seen new condominium development, and the waterfront at Frenchman's Bay offers a different pace of living. Dunbarton, established in the mid-nineteenth century, is one of the older parts of the city.",
+        "For owners of new homes, stone selection is typically tied to the builder's upgrade stage or the first renovation after move-in. For owners of established homes in Liverpool, Amberlea, Bay Ridges and Rosebank, the focus is more often countertop replacement or a kitchen redesign. Stone Trend handles both, with on-site templating and installation.",
+    ],
+    nbh_heading="Pickering neighbourhoods we serve",
+    nbh=[
+        "<strong>New communities.</strong> Seaton and other newer areas are likely to involve builder coordination: slab selection by a deadline, an upgrade quotation, and installation sequenced with cabinetry and flooring. We can price stone choices independently of your builder's list.",
+        "<strong>Established neighbourhoods.</strong> Liverpool, Amberlea, Dunbarton, Rosebank, Highbush and West Shore include homes of varied ages. If your kitchen is a few decades old, countertop replacement and a full-height backsplash can be a straightforward refresh.",
+        "<strong>Bay Ridges and the waterfront.</strong> Homes and condominiums near Frenchman's Bay and the lake range widely in age, so we start with your actual space and, for condominiums, the building's access rules.",
+    ],
+    nbh_list=["Liverpool", "Amberlea", "Seaton", "Bay Ridges", "West Shore", "Dunbarton", "Rosebank", "Highbush"],
+    consider_heading="Choosing stone for a new or existing Pickering home",
+    consider=[
+        ("Working with a builder", "If you are building, ask your builder for your countertop cut-off date and send us the layout. We can quote the stone you prefer and coordinate templating once the cabinets are in."),
+        ("City Centre condominiums", "Condominium buildings usually require elevator bookings and delivery windows. Share the rules early so we can plan."),
+        ("Replacing counters in established homes", "We check cabinet condition on site and template to the real room."),
+        ("Matching cabinets and stone", "See our <a href=\"kitchen-cabinet-styles.html\">cabinet styles</a> for colours that pair well with stone."),
+    ],
+    materials_heading="Materials for Pickering kitchens and baths",
+    materials=[
+        ("Quartz", "<a href=\"quartz-slabs.html\">Quartz</a> suits busy family kitchens and condominium suites."),
+        ("Quartzite", "<a href=\"quartzite-slabs.html\">Quartzite</a> offers natural veining and hardness for large islands."),
+        ("Porcelain", "<a href=\"porcelain-slabs.html\">Porcelain</a> works for bathroom walls, fireplaces and backsplashes."),
+    ],
+    services_heading="What we offer in Pickering",
+    services=[
+        "<a href=\"kitchen-countertops.html\">Quartz and stone kitchen countertops</a>",
+        "Countertop replacement and <a href=\"kitchen-backsplashes.html\">full-height backsplashes</a>",
+        "<a href=\"waterfall-islands.html\">Waterfall islands</a>",
+        "<a href=\"bathroom-vanities.html\">Bathroom vanities</a> and <a href=\"porcelain-shower-walls.html\">porcelain shower walls</a>",
+        "<a href=\"kitchen-cabinets.html\">Kitchen cabinets</a>",
+    ],
+    builders_heading="Builders, custom homes and condominiums in Pickering",
+    builders=[
+        "With ongoing construction in Seaton and City Centre, builders and contractors have steady demand for stone. We offer <a href=\"trade-partners.html\">trade partnerships</a>, and can coordinate slab supply and installation. See <a href=\"why-builders-work-with-us.html\">why builders work with us</a>.",
+        "Commercial stone fabrication is covered on our <a href=\"commercial-tenders.html\">commercial page</a>.",
+    ],
+    faqs=[
+        ("Can I choose stone outside my builder's list?", "Often, yes. Send us your layout and the stone you prefer, and we will prepare a personalized quotation. Confirm your builder's rules on third-party finishes."),
+        ("Do you serve Seaton?", "Yes, along with Liverpool, Amberlea, Bay Ridges, West Shore, Dunbarton, Rosebank and Highbush."),
+        ("Can you work in City Centre condominiums?", "Yes. Let us know the building's access rules so we can plan the installation."),
+        ("Can you cut a slab I already purchased?", "In many cases, yes. See <a href=\"stone-slab-fabrication-toronto.html\">slab fabrication from another supplier</a>."),
+    ],
+    nearby=["ajax", "scarborough", "whitby", "markham"],
+)
+
+WHITBY = dict(
+    extra_heading='From heritage streets to Brooklin',
+    extra='<p>A stone that works in a century-old house near downtown is not always the one you would choose for a new open-plan kitchen in Brooklin. In older houses, honed or softly veined finishes and modest overhangs tend to feel at home. In newer builds, larger islands, waterfall ends and continuous full-height backsplashes are common requests. We can show samples of both approaches during a <a href="index.html?details=Request%20type%3A%20Complimentary%20in-home%20consultation%0AProject%20location%3A%20Whitby%0A#quote">complimentary in-home consultation</a>.</p>',
+    slug="whitby", name="Whitby",
+    title="Countertops Whitby | Brooklin to Port Whitby | Stone Trend",
+    desc="Quartz and stone countertop fabrication and installation in Whitby: Brooklin, Williamsburg, Downtown Whitby, Pringle Creek, Blue Grass Meadows, Lynde Creek and Port Whitby.",
+    h1="Quartz and Stone Countertops in Whitby",
+    eyebrow="Whitby",
+    lede="Whitby pairs a heritage downtown and working harbour with large, newer subdivisions to the north. We help owners in both choose stone that fits the house.",
+    photos=["kitchen/grey-white-veined-waterfall-island-cream-cabinets.png", "kitchen/white-kitchen-wood-shelves-stone-island.webp", "fireplace/white-grey-veined-fireplace-surround-dark-wall.webp"],
+    intro=[
+        "Whitby has a downtown business centre that dates to 1836, a natural harbour on Lake Ontario with a recreational marina, and subdivisions that have been spreading northward since at least the mid-1990s. Brooklin, in the north, sits beyond Highway 407 with its own village feel.",
+        "That gives Whitby homeowners two common starting points. In older central streets, owners renovate with respect for the home's character. In newer subdivisions, owners often upgrade finishes from the builder's standard. We help with either: <a href=\"kitchen-countertops.html\">kitchen countertops</a>, <a href=\"kitchen-backsplashes.html\">backsplashes</a>, <a href=\"bathroom-vanities.html\">vanities</a> and <a href=\"fireplace-surrounds.html\">fireplace surrounds</a>.",
+    ],
+    nbh_heading="Whitby neighbourhoods we serve",
+    nbh=[
+        "<strong>Downtown Whitby and Port Whitby.</strong> Older homes near the downtown and the harbour can have details worth keeping. Honed or softly veined stone can sit well beside original millwork.",
+        "<strong>Brooklin.</strong> Brooklin is part of Whitby's northward subdivision growth, and newer homes there commonly have open-plan kitchens that suit a feature island.",
+        "<strong>Williamsburg, Pringle Creek, Blue Grass Meadows and Lynde Creek.</strong> Residential neighbourhoods across Whitby, where replacement counters, new vanities and updated fireplaces are common projects.",
+    ],
+    nbh_list=["Brooklin", "Williamsburg", "Downtown Whitby", "Pringle Creek", "Blue Grass Meadows", "Lynde Creek", "Port Whitby"],
+    consider_heading="Planning a Whitby renovation",
+    consider=[
+        ("Character homes", "Older houses often have walls and floors that are not perfectly square. We template on site so stone fits."),
+        ("Upgrading new builds", "If you have just moved into a new subdivision home, replacing builder-standard counters with quartz or natural stone is a common first project. Use our <a href=\"kitchen-countertops.html#estimate\">estimator</a> for a starting figure."),
+        ("Open-plan islands", "Large islands with seating suit waterfall ends and vein-matched seams. See <a href=\"waterfall-islands.html\">waterfall islands</a>."),
+        ("Bathrooms and fireplaces", "Update a vanity top, shower walls or a fireplace to match the kitchen. See <a href=\"porcelain-shower-walls.html\">shower walls</a>."),
+    ],
+    materials_heading="Stone options for Whitby homes",
+    materials=[
+        ("Quartz", "<a href=\"quartz-slabs.html\">Quartz</a> is easy to live with in family kitchens."),
+        ("Marble and quartzite", "<a href=\"marble-slabs.html\">Marble</a> and <a href=\"quartzite-slabs.html\">quartzite</a> bring natural veining, with marble needing more care."),
+        ("Granite", "<a href=\"granite-slabs.html\">Granite</a> is a hard-wearing natural choice."),
+    ],
+    services_heading="Stone services in Whitby",
+    services=[
+        "<a href=\"kitchen-countertops.html\">Kitchen countertop fabrication and installation</a>",
+        "Countertop replacement and <a href=\"kitchen-backsplashes.html\">full-height backsplashes</a>",
+        "<a href=\"waterfall-islands.html\">Waterfall islands</a> and <a href=\"fireplace-surrounds.html\">fireplace surrounds</a>",
+        "<a href=\"bathroom-vanities.html\">Bathroom vanities</a>",
+        "<a href=\"outdoor-kitchens.html\">Outdoor kitchen countertops</a>",
+    ],
+    builders_heading="Builders, custom homes and commercial work in Whitby",
+    builders=[
+        "With continuing residential growth, builders and contractors in Whitby can work with us on slab supply, templating and installation. See <a href=\"trade-partners.html\">trade partners</a> and <a href=\"why-builders-work-with-us.html\">why builders work with us</a>.",
+        "For commercial stone fabrication, see our <a href=\"commercial-tenders.html\">commercial page</a>.",
+    ],
+    faqs=[
+        ("Do you serve Brooklin?", "Yes, along with Downtown Whitby, Port Whitby, Williamsburg, Pringle Creek, Blue Grass Meadows and Lynde Creek."),
+        ("Can I keep my cabinets and replace the counters?", "Often, yes. We check cabinet condition on site."),
+        ("Do you offer in-home consultations in Whitby?", "Yes. We bring samples and review your space at no charge."),
+        ("Can I see finished work?", "Browse the <a href=\"gallery.html\">project gallery</a> and arrange a private showroom viewing if you would like to see slabs in person."),
+    ],
+    nearby=["ajax", "pickering", "scarborough"],
+)
+
+AJAX = dict(
+    extra_heading='Thirty to fifty years of Ajax kitchens',
+    extra='<p>Homes built in the 1970s and 1980s often have solid cabinet boxes, a good starting point for a refresh. Replacing laminate or worn stone with quartz, adding an under-mounted sink and carrying the stone up the wall as a backsplash is a common route. If you are not sure whether your cabinets can support new stone, we check on site, and tell you plainly if they do not.</p>',
+    slug="ajax", name="Ajax",
+    title="Countertops Ajax | Kitchen & Bath Stone Fabrication | Stone Trend",
+    desc="Quartz and stone countertop fabrication and installation in Ajax: Pickering Village, South Ajax, Westney Heights, Central Ajax, Audley, Carruthers Creek and Riverside.",
+    h1="Kitchen and Bath Stone Fabrication in Ajax",
+    eyebrow="Ajax",
+    lede="Ajax began as a wartime planned town and grew into a lakeside community of homes from several decades. Many of its kitchens are ready for a fresh look.",
+    photos=["kitchen/gold-veined-countertop-brass-pulls.webp", "kitchen/grey-cabinets-range-veined-backsplash.webp", "bathroom/floating-wood-vanity-vessel-sink-large-marble-look-wall-tile.webp"],
+    intro=[
+        "Ajax has an unusual history: farmland in the south was expropriated in 1939 for a wartime munitions plant, and the workers' housing grew into a planned town after the plant closed in 1945. Later waves of building brought neighbourhoods such as Central Ajax in the 1970s and Westney Heights in the early 1980s, along with large, upscale homes along Lake Driveway in the south. Pickering Village, once the main population centre of the old township, keeps its heritage character.",
+        "That means a lot of Ajax homes are now between thirty and fifty years old, and kitchens and bathrooms are due for renewal. We help owners replace worn counters, update vanities and add new features such as islands, backsplashes and fireplaces.",
+    ],
+    nbh_heading="Ajax neighbourhoods we serve",
+    nbh=[
+        "<strong>Pickering Village and Audley.</strong> Older communities with heritage roots, where projects respect the existing house.",
+        "<strong>South Ajax and Riverside.</strong> Close to the lake, with a mix of homes. In parts of South Ajax, larger homes along the waterfront give scope for generous kitchens and primary bathrooms.",
+        "<strong>Westney Heights, Central Ajax and Carruthers Creek.</strong> Established neighbourhoods with homes from several decades. Countertop replacement and a full-height backsplash can transform the room.",
+    ],
+    nbh_list=["Pickering Village", "South Ajax", "Westney Heights", "Central Ajax", "Audley", "Carruthers Creek", "Riverside"],
+    consider_heading="Modernizing an Ajax kitchen",
+    consider=[
+        ("Replace, don't rebuild", "If cabinets are sound, new stone and a matching backsplash can bring a dated kitchen up to date. We check on site."),
+        ("Bathrooms", "Replace worn vanity tops and consider <a href=\"porcelain-shower-walls.html\">porcelain shower walls</a>, whose large-format slabs mean far fewer grout lines than tile."),
+        ("Fireplaces", "An older brick fireplace can be updated with a slab surround. See <a href=\"fireplace-surrounds.html\">fireplace surrounds</a>."),
+        ("Matching stone through the house", "Cut the kitchen counters, vanity and fireplace from coordinating materials."),
+    ],
+    materials_heading="Stone options for Ajax homes",
+    materials=[
+        ("Quartz", "<a href=\"quartz-slabs.html\">Quartz</a> is a durable default for busy households."),
+        ("Granite and quartzite", "<a href=\"granite-slabs.html\">Granite</a> and <a href=\"quartzite-slabs.html\">quartzite</a> give natural character."),
+        ("Porcelain", "<a href=\"porcelain-slabs.html\">Porcelain</a> is ideal for shower walls and fireplaces."),
+    ],
+    services_heading="Services in Ajax",
+    services=[
+        "<a href=\"kitchen-countertops.html\">Kitchen countertop fabrication and installation</a>",
+        "Countertop replacement and <a href=\"kitchen-backsplashes.html\">backsplashes</a>",
+        "<a href=\"bathroom-vanities.html\">Vanities</a> and <a href=\"porcelain-shower-walls.html\">shower walls</a>",
+        "<a href=\"fireplace-surrounds.html\">Fireplace surrounds</a>",
+        "<a href=\"kitchen-cabinets.html\">Kitchen cabinets</a>",
+    ],
+    builders_heading="Builders, condominiums and commercial work in Ajax",
+    builders=[
+        "Renovators and builders working in Ajax can ask about <a href=\"trade-partners.html\">trade partnerships</a>. See <a href=\"why-builders-work-with-us.html\">why builders work with us</a>.",
+        "Commercial stone fabrication, including offices and retail, is on our <a href=\"commercial-tenders.html\">commercial page</a>.",
+    ],
+    faqs=[
+        ("Do you serve all of Ajax?", "Yes, including Pickering Village, South Ajax, Westney Heights, Central Ajax, Audley, Carruthers Creek and Riverside."),
+        ("Can you update a 1970s or 1980s kitchen?", "Yes. We replace countertops and add backsplashes, often without changing sound cabinets."),
+        ("Do you offer consultations at home?", "Yes. Complimentary in-home consultations include samples and recommendations."),
+        ("Where can I see slabs?", "By private showroom appointment, or at home during your consultation."),
+    ],
+    nearby=["pickering", "whitby", "scarborough"],
+)
+
+CITIES_C = [PICKERING, WHITBY, AJAX]

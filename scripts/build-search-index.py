@@ -99,6 +99,24 @@ GUIDE_QUESTIONS = {
         "What cleaner is safe for stone countertops?", "Can I use vinegar on granite?"],
 }
 
+PAGE_KEYWORDS["stone-slab-fabrication-toronto.html"] = "slab fabrication customer supplied slab selected elsewhere another supplier cut template install quartz ciot caesarstone"
+
+
+def _add_city_keywords():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("city_pages_data", pathlib.Path(__file__).with_name("city_pages_data.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    names = {}
+    for c in mod.CITIES:
+        f = mod.city_file(c)
+        PAGE_KEYWORDS[f] = (f"countertops {c['name']} quartz kitchen countertop replacement fabrication installation " + " ".join(c["nbh_list"])).lower()
+        names[f] = f"Countertops in {c['name']}"
+    return names
+
+
+CITY_NAMES = _add_city_keywords()
+
 # Home page FAQ -> the guide that goes deeper.
 FAQ_GUIDE = {
     "Which stone is best for a kitchen?": "journal/granite-vs-quartz-countertops.html",
@@ -146,9 +164,9 @@ def main():
                                  "onyx-gemstone-slabs.html", "travertine-slabs.html", "sinks.html", "materials.html"} else "p"
         if f.name in {"kitchen-countertops.html", "waterfall-islands.html", "kitchen-cabinets.html", "kitchen-cabinet-styles.html", "bathroom-vanities.html",
                       "kitchen-backsplashes.html", "porcelain-shower-walls.html", "fireplace-surrounds.html", "feature-walls.html",
-                      "tile-flooring.html", "outdoor-kitchens.html", "our-services.html"}:
+                      "tile-flooring.html", "outdoor-kitchens.html", "our-services.html", "stone-slab-fabrication-toronto.html"}:
             kind = "v"
-        name = {"materials.html": "All materials", "our-services.html": "All services", "kitchen-cabinets.html": "Kitchen cabinets", "kitchen-cabinet-styles.html": "Kitchen cabinet styles",
+        name = {**CITY_NAMES, "stone-slab-fabrication-toronto.html": "Slab fabrication (slabs from another supplier)", "materials.html": "All materials", "our-services.html": "All services", "kitchen-cabinets.html": "Kitchen cabinets", "kitchen-cabinet-styles.html": "Kitchen cabinet styles",
                 "quartz-slabs.html": "Quartz slabs", "quartzite-slabs.html": "Quartzite slabs", "marble-slabs.html": "Marble slabs",
                 "granite-slabs.html": "Granite slabs", "porcelain-slabs.html": "Porcelain slabs and tiles",
                 "sintered-stone-slabs.html": "Sintered stone slabs", "natural-stone-slabs.html": "Natural stone slabs",
@@ -168,7 +186,7 @@ def main():
     # home page sections + FAQ
     home = (ROOT / "index.html").read_text(encoding="utf-8")
     entries.append(["p", "Get a quote", "index.html#quote", "Tell us about your project and we will send a quote.", "", "quote estimate price pricing cost free project start form measurements photos drawings"])
-    entries.append(["p", "Contact Stone Trend", "index.html#contact", "Unit 3, 795 Middlefield Rd, Scarborough. Showroom visits are by appointment only. Please contact us in advance to book your visit. Call +1 (905) 512-5163.", "", "contact phone call email address showroom visit hours richmond hill"])
+    entries.append(["p", "Contact and private showroom appointments", "index.html#contact", "Book a private showroom viewing or a complimentary in-home consultation. The showroom location is shared when you book. Call +1 (905) 512-5163.", "", "contact phone call email showroom appointment private viewing in-home consultation hours toronto scarborough gta"])
     entries.append(["p", "Commercial division", "index.html#commercial", "Stone supply, fabrication and installation for builders and commercial projects.", "", "commercial builders contractors condos developers trade"])
     entries.append(["p", "Frequently asked questions", "index.html#faq", "Quick answers on materials, sealing, timing, sinks and cabinets.", "", "faq questions answers help"])
     for m in re.finditer(r'<details class="q"><summary>(.*?)</summary>\s*<p>(.*?)</p>', home, re.S):

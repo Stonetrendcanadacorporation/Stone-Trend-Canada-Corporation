@@ -1,149 +1,1113 @@
 {
-  "_README": "Project descriptions for the lead gallery photos. Keyed by the start of the image file name. Written ONLY from what is visible in each photo (the existing alt text); no materials, manufacturers, locations or fabrication methods are stated because none are verified per photo. To enrich a photo, add verified details (material, brand, neighbourhood, edge profile) to its entry and run: python3 -I scripts/add-gallery-descriptions.py",
-  "items": {
-    "polished-white-stone-kitchen-island-veined-backsplash": [
-      "Kitchen island with full-height backsplash",
-      "A polished white stone island with soft grey and gold veining, paired with a full-height veined backsplash that carries the same pattern up the wall. A brass pendant above the island adds a warm accent against the pale surfaces."
-    ],
-    "black-veined-waterfall-island-white-cabinets": [
-      "Black waterfall island",
-      "A black stone island with bold white veining, where the slab continues down the side of the island and a matching black backsplash runs behind it. Glossy white handleless cabinets keep the contrast clean and graphic."
-    ],
-    "tall-slab-fireplace-coffered-ceiling": [
-      "Tall slab fireplace surround",
-      "A tall slab fireplace surround rises toward a coffered ceiling, giving the living room a bold stone feature wall."
-    ],
-    "marble-look-porcelain-shower-black-fixtures": [
-      "Marble-look porcelain shower",
-      "Marble-look porcelain lines the walls of a shower fitted with black fixtures. The soft veining on the wall surfaces plays against the dark hardware."
-    ],
-    "white-grey-veined-island-black-sink": [
-      "Veined island with black undermount sink",
-      "A white countertop island with bold grey veining holds a black undermount sink, set beside white cabinets for a bright, high-contrast kitchen."
-    ],
-    "grey-natural-stone-waterfall-island": [
-      "Natural stone waterfall island",
-      "A grey and white natural stone waterfall island with dramatic veining, a black faucet and a matching backsplash. The pattern flows from the countertop down the side panel of the island."
-    ],
-    "white-veined-island-gold-faucet-white-kitchen": [
-      "White kitchen with gold faucet",
-      "A white veined island with a gold faucet and bar stools anchors an all-white kitchen lit by globe pendants. The gold fixture adds a single warm note to the pale palette."
-    ],
-    "white-black-veined-waterfall-peninsula-navy": [
-      "Waterfall peninsula in a navy kitchen",
-      "A white waterfall peninsula with bold black veins stands out against navy cabinetry, with a herringbone floor adding pattern underfoot."
-    ],
-    "grey-stone-fireplace-floating-bench-wood-floor": [
-      "Grey stone fireplace with floating bench",
-      "A grey stone fireplace with a floating bench along its base, set over a wood floor for a calm, tonal living space."
-    ],
-    "white-grey-veined-waterfall-island-green-kitchen": [
-      "Waterfall island with green-grey cabinets",
-      "A white waterfall island with grey veins sits in a kitchen of dark green-grey cabinets, where the light stone brings contrast to the deep colour."
-    ],
-    "freestanding-tub-marble-look-wall-niche": [
-      "Marble-look bathroom wall with freestanding tub",
-      "A freestanding tub rests against marble-look porcelain walls, with a hexagonal niche set into the wall surface as a quiet design detail."
-    ],
-    "white-island-gold-faucet-bar-stools": [
-      "White island with gold accents",
-      "A white kitchen island with a gold faucet and gold bar stools stands in front of a white range hood, keeping the palette light and warm."
-    ],
-    "farmhouse-sink-brass-faucet-gold-veining": [
-      "Farmhouse sink in a gold-veined countertop",
-      "A farmhouse sink with a brass faucet is set into a white countertop carrying fine gold veining, so the metal finish and the stone pattern work together."
-    ],
-    "white-island-dark-veined-waterfall-side": [
-      "Island with dark veined waterfall side",
-      "A white-topped island finishes in a dark veined waterfall side panel, adding a bold vertical accent in front of a grey tile backsplash."
-    ],
-    "tall-slab-fireplace-lit-niches-coffered-ceiling": [
-      "Slab fireplace wall between lit niches",
-      "A tall polished slab fireplace wall sits between lit niches beneath a coffered ceiling, creating a layered feature wall."
-    ],
-    "handleless-cabinets-wall-ovens-dark-island": [
-      "Large kitchen with dark island",
-      "Handleless cabinetry, wall ovens and a dark island give this large kitchen a streamlined, architectural look."
-    ],
-    "waterfall-island-bar-stools-wood-floor": [
-      "White waterfall island with seating",
-      "A white waterfall island with bar stools on a wood floor, the stone continuing down the side of the island to meet the floor."
-    ],
-    "fluted-white-floating-vanity-two-vessel-sinks": [
-      "Floating vanity with two vessel sinks",
-      "A fluted white floating vanity carries two vessel sinks, set against marble-look wall and floor tile."
-    ],
-    "white-island-black-veining-black-pendants": [
-      "Island with bold black veining",
-      "A white island top with bold black veining sits under black pendant lights, tying the stone pattern to the fixtures above."
-    ],
-    "glossy-white-grey-veined-slab-fireplace-wall": [
-      "Glossy slab fireplace wall",
-      "A glossy white slab with bold grey veining forms the wall around a linear fireplace, so the pattern reads as one continuous surface."
-    ],
-    "white-kitchen-veined-island-glass-pendants": [
-      "White kitchen with veined island",
-      "A white kitchen with a veined island, glass pendants and a farmhouse sink, where the stone adds the main pattern to an otherwise quiet room."
-    ],
-    "black-white-veined-waterfall-island-oak-floor": [
-      "Black and white waterfall island",
-      "A black and white veined waterfall island on a light wood floor, with the dark stone setting a strong line against the pale boards."
-    ],
-    "veined-island-bar-stools-black-faucet": [
-      "Veined island with bar seating",
-      "A veined countertop island with bar stools and a black faucet, the grey movement in the stone balancing the dark metal."
-    ],
-    "dark-cabinets-wood-ceiling-stone-island": [
-      "Dark cabinets with stone island",
-      "Dark cabinets, a wood ceiling and a stone island with bar seating create a warm, enclosed kitchen with a light stone surface at its centre."
-    ],
-    "floating-wood-vanity-vessel-sink-large-marble": [
-      "Floating wood vanity against marble-look tile",
-      "A floating wood vanity with a vessel sink sits against large marble-look wall tile, pairing warm timber with cool stone patterning."
-    ],
-    "white-gold-veined-slab-fireplace-wall-shelves": [
-      "Gold-veined slab fireplace wall",
-      "A floor-to-ceiling white slab with gold veining forms the fireplace wall between built-in shelves."
-    ],
-    "white-kitchen-wood-shelves-stone-island": [
-      "White kitchen with wood shelves",
-      "A white kitchen with wood-toned open shelves, a stone island and a range hood, where the timber softens the clean white surfaces."
-    ],
-    "grey-island-deep-drawers-open-plan": [
-      "Grey island with deep drawers",
-      "A grey island with a stone top and deep drawers sits in an open-plan kitchen, combining storage with a generous work surface."
-    ],
-    "modern-wood-grain-kitchen-white-island": [
-      "Wood-grain cabinets with white island",
-      "A modern kitchen of wood-grain cabinets and light grey upper cabinets, centred on a white countertop island."
-    ],
-    "carved-stone-basin-sink-black-faucet": [
-      "Carved stone basin",
-      "A carved stone basin sink with a black faucet, where the sculpted form of the stone is the focal point of the vanity."
-    ],
-    "white-kitchen-cabinets-black-zebra-quartz": [
-      "Black zebra quartz island",
-      "White high-gloss cabinets frame an island topped in black zebra quartz, a dramatic dark surface against the bright kitchen."
-    ],
-    "floating-vanity-round-lit-mirror": [
-      "Floating vanity with round mirror",
-      "A floating vanity with a stone top and a round backlit mirror above, keeping the bathroom light and uncluttered."
-    ],
-    "black-white-veined-waterfall-island": [
-      "Black waterfall island with silver veining",
-      "A black waterfall island with white and silver veining on a wood floor, the pale veining standing out clearly against the dark stone."
-    ],
-    "stone-sink-brass-faucet-vanity-top": [
-      "Stone sink on a light vanity top",
-      "A stone sink with a brass faucet is set into a light vanity top, the warm metal contrasting with the pale surface."
-    ],
-    "marble-look-fireplace-surround-tv-wall": [
-      "Marble-look fireplace and TV wall",
-      "A marble-look stone fireplace surround and feature wall with a recessed TV niche, giving the living room one continuous stone backdrop."
-    ],
-    "white-gold-veined-countertop-teal-cabinets": [
-      "Gold-veined countertop on teal cabinets",
-      "A white countertop with gold and grey veining and an undermount sink sits on teal cabinets, the veining picking up warm tones against the cool colour."
-    ]
-  }
+ "_README": "Project descriptions for every gallery photo (36 lead photos plus the remaining photos). Keys are the image file name without its extension (the lead entries use the start of the file name). Keyed by the start of the image file name. Written ONLY from what is visible in each photo (the existing alt text); no materials, manufacturers, locations or fabrication methods are stated because none are verified per photo. To enrich a photo, add verified details (material, brand, neighbourhood, edge profile) to its entry and run: python3 -I scripts/add-gallery-descriptions.py",
+ "items": {
+  "polished-white-stone-kitchen-island-veined-backsplash": [
+   "Kitchen island with full-height backsplash",
+   "A polished white stone island with soft grey and gold veining, paired with a full-height veined backsplash that carries the same pattern up the wall. A brass pendant above the island adds a warm accent against the pale surfaces."
+  ],
+  "black-veined-waterfall-island-white-cabinets": [
+   "Black waterfall island",
+   "A black stone island with bold white veining, where the slab continues down the side of the island and a matching black backsplash runs behind it. Glossy white handleless cabinets keep the contrast clean and graphic."
+  ],
+  "tall-slab-fireplace-coffered-ceiling": [
+   "Tall slab fireplace surround",
+   "A tall slab fireplace surround rises toward a coffered ceiling, giving the living room a bold stone feature wall."
+  ],
+  "marble-look-porcelain-shower-black-fixtures": [
+   "Marble-look shower with black fixtures",
+   "Marble-look wall panels line a shower fitted with black fixtures. The soft veining on the wall surfaces plays against the dark hardware."
+  ],
+  "white-grey-veined-island-black-sink": [
+   "Veined island with black undermount sink",
+   "A white countertop island with bold grey veining holds a black undermount sink, set beside white cabinets for a bright, high-contrast kitchen."
+  ],
+  "grey-natural-stone-waterfall-island": [
+   "Natural stone waterfall island",
+   "A grey and white natural stone waterfall island with dramatic veining, a black faucet and a matching backsplash. The pattern flows from the countertop down the side panel of the island."
+  ],
+  "white-veined-island-gold-faucet-white-kitchen": [
+   "White kitchen with gold faucet",
+   "A white veined island with a gold faucet and bar stools anchors an all-white kitchen lit by globe pendants. The gold fixture adds a single warm note to the pale palette."
+  ],
+  "white-black-veined-waterfall-peninsula-navy": [
+   "Waterfall peninsula in a navy kitchen",
+   "A white waterfall peninsula with bold black veins stands out against navy cabinetry, with a herringbone floor adding pattern underfoot."
+  ],
+  "grey-stone-fireplace-floating-bench-wood-floor": [
+   "Grey stone fireplace with floating bench",
+   "A grey stone fireplace with a floating bench along its base, set over a wood floor for a calm, tonal living space."
+  ],
+  "white-grey-veined-waterfall-island-green-kitchen": [
+   "Waterfall island with green-grey cabinets",
+   "A white waterfall island with grey veins sits in a kitchen of dark green-grey cabinets, where the light stone brings contrast to the deep colour."
+  ],
+  "freestanding-tub-marble-look-wall-niche": [
+   "Marble-look bathroom wall with freestanding tub",
+   "A freestanding tub rests against marble-look walls, with a hexagonal niche set into the wall surface as a quiet design detail."
+  ],
+  "white-island-gold-faucet-bar-stools": [
+   "White island with gold accents",
+   "A white kitchen island with a gold faucet and gold bar stools stands in front of a white range hood, keeping the palette light and warm."
+  ],
+  "farmhouse-sink-brass-faucet-gold-veining": [
+   "Farmhouse sink in a gold-veined countertop",
+   "A farmhouse sink with a brass faucet is set into a white countertop carrying fine gold veining, so the metal finish and the stone pattern work together."
+  ],
+  "white-island-dark-veined-waterfall-side": [
+   "Island with dark veined waterfall side",
+   "A white-topped island finishes in a dark veined waterfall side panel, adding a bold vertical accent in front of a grey tile backsplash."
+  ],
+  "tall-slab-fireplace-lit-niches-coffered-ceiling": [
+   "Slab fireplace wall between lit niches",
+   "A tall polished slab fireplace wall sits between lit niches beneath a coffered ceiling, creating a layered feature wall."
+  ],
+  "handleless-cabinets-wall-ovens-dark-island": [
+   "Large kitchen with dark island",
+   "Handleless cabinetry, wall ovens and a dark island give this large kitchen a streamlined, architectural look."
+  ],
+  "waterfall-island-bar-stools-wood-floor": [
+   "White waterfall island with seating",
+   "A white waterfall island with bar stools on a wood floor, the stone continuing down the side of the island to meet the floor."
+  ],
+  "fluted-white-floating-vanity-two-vessel-sinks": [
+   "Floating vanity with two vessel sinks",
+   "A fluted white floating vanity carries two vessel sinks, set against marble-look wall and floor tile."
+  ],
+  "white-island-black-veining-black-pendants": [
+   "Island with bold black veining",
+   "A white island top with bold black veining sits under black pendant lights, tying the stone pattern to the fixtures above."
+  ],
+  "glossy-white-grey-veined-slab-fireplace-wall": [
+   "Glossy slab fireplace wall",
+   "A glossy white slab with bold grey veining forms the wall around a linear fireplace, so the pattern reads as one continuous surface."
+  ],
+  "white-kitchen-veined-island-glass-pendants": [
+   "White kitchen with veined island",
+   "A white kitchen with a veined island, glass pendants and a farmhouse sink, where the stone adds the main pattern to an otherwise quiet room."
+  ],
+  "black-white-veined-waterfall-island-oak-floor": [
+   "Black and white waterfall island",
+   "A black and white veined waterfall island on a light wood floor, with the dark stone setting a strong line against the pale boards."
+  ],
+  "veined-island-bar-stools-black-faucet": [
+   "Veined island with bar seating",
+   "A veined countertop island with bar stools and a black faucet, the grey movement in the stone balancing the dark metal."
+  ],
+  "dark-cabinets-wood-ceiling-stone-island": [
+   "Dark cabinets with stone island",
+   "Dark cabinets, a wood ceiling and a stone island with bar seating create a warm, enclosed kitchen with a light stone surface at its centre."
+  ],
+  "floating-wood-vanity-vessel-sink-large-marble": [
+   "Floating wood vanity against marble-look tile",
+   "A floating wood vanity with a vessel sink sits against large marble-look wall tile, pairing warm timber with cool stone patterning."
+  ],
+  "white-gold-veined-slab-fireplace-wall-shelves": [
+   "Gold-veined slab fireplace wall",
+   "A floor-to-ceiling white slab with gold veining forms the fireplace wall between built-in shelves."
+  ],
+  "white-kitchen-wood-shelves-stone-island": [
+   "White kitchen with wood shelves",
+   "A white kitchen with wood-toned open shelves, a stone island and a range hood, where the timber softens the clean white surfaces."
+  ],
+  "grey-island-deep-drawers-open-plan": [
+   "Grey island with deep drawers",
+   "A grey island with a stone top and deep drawers sits in an open-plan kitchen, combining storage with a generous work surface."
+  ],
+  "modern-wood-grain-kitchen-white-island": [
+   "Wood-grain cabinets with white island",
+   "A modern kitchen of wood-grain cabinets and light grey upper cabinets, centred on a white countertop island."
+  ],
+  "carved-stone-basin-sink-black-faucet": [
+   "Carved stone basin",
+   "A carved stone basin sink with a black faucet, where the sculpted form of the stone is the focal point of the vanity."
+  ],
+  "white-kitchen-cabinets-black-zebra-quartz": [
+   "Black island with white veining",
+   "White high-gloss cabinets frame an island with a black top and fine white veining, a dramatic dark surface against the bright kitchen."
+  ],
+  "floating-vanity-round-lit-mirror": [
+   "Floating vanity with round mirror",
+   "A floating vanity with a stone top and a round backlit mirror above, keeping the bathroom light and uncluttered."
+  ],
+  "black-white-veined-waterfall-island": [
+   "Black waterfall island with silver veining",
+   "A black waterfall island with white and silver veining on a wood floor, the pale veining standing out clearly against the dark stone."
+  ],
+  "stone-sink-brass-faucet-vanity-top": [
+   "Stone sink on a light vanity top",
+   "A stone sink with a brass faucet is set into a light vanity top, the warm metal contrasting with the pale surface."
+  ],
+  "marble-look-fireplace-surround-tv-wall": [
+   "Marble-look fireplace and TV wall",
+   "A marble-look stone fireplace surround and feature wall with a recessed TV niche, giving the living room one continuous stone backdrop."
+  ],
+  "white-gold-veined-countertop-teal-cabinets": [
+   "Gold-veined countertop on teal cabinets",
+   "A white countertop with gold and grey veining and an undermount sink sits on teal cabinets, the veining picking up warm tones against the cool colour."
+  ],
+  "square-stone-sink-black-faucet-plant": [
+   "Square basin sink with black faucet",
+   "A square basin sink with a pale grey linear grain stands beside a black gooseneck faucet and a large leafy plant. Soft taupe and grey banding runs across every face of the basin."
+  ],
+  "navy-cabinets-white-veined-countertop": [
+   "Navy kitchen with veined peninsula",
+   "A white countertop with fine, warm-toned veining wraps an L-shaped peninsula in a kitchen of navy cabinets with brass-toned pulls. Hexagonal pendant lights hang above, and the wall behind is still bare."
+  ],
+  "vessel-sinks-veined-wall-vanity": [
+   "Vanity top with two vessel sinks",
+   "A white stone vanity top with soft grey veining carries two oval vessel sinks, with the same veined stone rising up the wall behind. A timber shelf sits beneath the slab over a pale tiled floor."
+  ],
+  "modern-kitchen-dark-stone-island": [
+   "Dark panelled island in a large kitchen",
+   "A large, bright kitchen centres on a long island with a charcoal, concrete-look panelled base and a slim grey top. A softly patterned backsplash runs behind it, with white tall cabinets and built-in ovens to the right."
+  ],
+  "marble-look-shower-hexagon-niche": [
+   "Large-format shower walls with hexagon niche",
+   "Large white panels with fine grey veining cover the shower walls, with a recessed niche lined in grey hexagon tiles. A black rain shower head, hand shower and black controls complete the fixtures."
+  ],
+  "long-white-island-glass-front-cabinets": [
+   "Long white island and glass pendants",
+   "A long white island top with subtle grey veining dominates a kitchen of white cabinets, glass-front upper cabinets and stacked wall ovens. Large glass pendants hang over the island, and a white backsplash sits behind the range."
+  ],
+  "powder-room-feature-wall-floating-vanity": [
+   "Powder room with textured feature wall",
+   "A narrow powder room has a floating dark vanity topped with a white stone sink, beneath a textured silver-grey feature wall framed in white. A gold-toned linear chandelier hangs above and a light glows beneath the vanity."
+  ],
+  "large-white-kitchen-navy-island-hood": [
+   "White kitchen with navy island",
+   "A large white kitchen with a navy island carrying a white veined top, a stainless steel hood, glass lantern pendants and a farmhouse sink. A matching pale backsplash runs behind the range."
+  ],
+  "double-vessel-sink-floating-vanity-mirror": [
+   "Floating vanity with two vessel sinks",
+   "A white floating vanity with two oval vessel sinks, black faucets and a white top. Marble-look tile lines the wall behind, and a mirror cabinet with a lit shelf sits above."
+  ],
+  "black-cabinets-dark-island-open-plan": [
+   "Open-plan kitchen with dark island",
+   "An open-plan kitchen with black cabinetry, a dark island with a pale top and three slim pendants, a wood beam overhead and light wood floors. Tall windows look out onto trees."
+  ],
+  "double-vessel-vanity-marble-look-wall": [
+   "Double vessel vanity against marble-look wall",
+   "Two white oval vessel sinks with black faucets sit on a white floating vanity top. Marble-look wall panels rise behind it, with a lit mirror and open shelving above."
+  ],
+  "black-cabinets-marble-look-wall-waterfall-island": [
+   "Waterfall island against black cabinets",
+   "A white waterfall island with fine grey veining and black bar stools stands in a kitchen of matt black cabinets. A large marble-look slab backsplash and a stainless hood sit behind, over a large-format grey floor."
+  ],
+  "grey-slab-fireplace-box-floating-bench": [
+   "Grey slab fireplace with floating bench",
+   "A grey stone-look fireplace box with a slim linear opening sits above a low firebox, with a matching floating bench running along the wall. The soft grey surfaces contrast with the light wood floor."
+  ],
+  "walk-in-shower-marble-look-tile-niche": [
+   "Walk-in shower with veined walls and niche",
+   "A walk-in shower with white wall panels and soft grey veining, a long recessed shelf niche, a herringbone shower floor and a linear drain. A rain shower head and hand shower are mounted on the wall."
+  ],
+  "black-cabinets-marble-look-backsplash-window": [
+   "Marble-look backsplash and island under a window",
+   "Black cabinets, a white waterfall-style island with black bar stools and a veined, marble-look slab backsplash that rises to the ceiling. A window above the sink lets in daylight over a large-format grey floor."
+  ],
+  "grey-bathroom-freestanding-tub-floating-vanity": [
+   "Grey bathroom with freestanding tub",
+   "A grey bathroom with a white freestanding tub, a floating dark vanity with a white top and a wide mirror. A recessed niche is set into the grey wall tile above the tub."
+  ],
+  "gold-veined-slab-backsplash-countertop": [
+   "Bold gold-veined slab backsplash and counter",
+   "A white slab with sweeping gold and grey veins forms both the countertop and the backsplash, with the pattern flowing up the wall from the work surface beside a built-in oven."
+  ],
+  "picket-marble-mosaic-vanity-wall-black-hexagon-floor": [
+   "Bathroom with mosaic wall and wood vanity",
+   "A bathroom with a pale mosaic-tiled vanity wall, a wood double vanity with brass-toned pulls, arched mirrors and black hexagon floor tile. A veined-tile tub surround and black fixtures sit in the background."
+  ],
+  "veined-backsplash-gas-cooktop-dark-hood": [
+   "Veined backsplash behind a gas cooktop",
+   "A white slab backsplash with grey veining runs behind a gas cooktop, under a stainless steel hood with under-cabinet lighting. The countertop below is a pale solid surface above warm taupe drawers."
+  ],
+  "black-white-veined-waterfall-end-angled-island": [
+   "Black waterfall island with white veining",
+   "A black countertop with thin white veins turns down a waterfall end panel on an angled island, where the veining continues vertically. A sink sits in the top, with a yellow sofa visible in the open room beyond."
+  ],
+  "white-grey-veined-island-full-height-backsplash": [
+   "White veined island with full-height backsplash",
+   "A white island top with grey veining and a black faucet sits in front of a veined backsplash that rises between white cabinets. Dark base cabinets, globe pendants and a stainless fridge complete the room."
+  ],
+  "white-grey-veined-countertop-navy-peninsula": [
+   "Navy peninsula with veined white countertop",
+   "A white countertop with blue-grey veining runs along a navy peninsula in a kitchen with navy glass-front upper cabinets, light wood floors and a stainless range."
+  ],
+  "marble-look-porcelain-bathroom-walls-floating-vanity": [
+   "Bathroom with marble-look walls and black vanity",
+   "A bathroom with large glossy white panels and bold grey veins on the walls and floor, a wall-mounted black vanity with a white top and a small mirror above it."
+  ],
+  "white-grey-veined-countertop-backsplash-black-faucet": [
+   "Soft-veined countertop with black faucet",
+   "A white countertop with soft grey veining continues into a matching backsplash around an undermount sink and a black pull-down faucet. Light wood cabinets and a window sit beside it."
+  ],
+  "full-height-white-grey-veined-backsplash-behind-range": [
+   "Full-height veined backsplash behind a range",
+   "A full-height white backsplash with bold, branching grey veins rises from the countertop to the ceiling behind a freestanding gas range, with recessed lights above."
+  ],
+  "white-grey-veined-countertop-wood-grain-cabinets": [
+   "Veined L-shaped counter with wood-grain cabinets",
+   "A white countertop with bold grey veining turns a corner beside an undermount sink and a black pull-down faucet, with a matching backsplash and wood-grain cabinets above. The installation is still being finished."
+  ],
+  "white-countertop-full-height-backsplash-l-shaped-kitchen": [
+   "Veined backsplash in an L-shaped kitchen",
+   "White countertops and a full-height backsplash with grey veining wrap an L-shaped kitchen of white flat-panel cabinets, with an undermount sink under the window."
+  ],
+  "white-countertop-full-height-backsplash-range-wall": [
+   "Range wall with full-height backsplash",
+   "A white countertop and a full-height backsplash with grey veining run along a range wall under white cabinets and a built-in microwave. An undermount sink sits at the left."
+  ],
+  "white-veined-double-vanity-round-mirrors": [
+   "Double vanity with round mirrors",
+   "A floating white shaker-style double vanity with a white countertop and soft grey veining sits under two round mirrors and wall lights. A veined floor continues into the room."
+  ],
+  "white-grey-veined-corner-countertop-backsplash": [
+   "Corner kitchen with veined full-height backsplash",
+   "A white kitchen corner with grey-veined countertops and a full-height veined backsplash around a freestanding range and an undermount sink, below white upper cabinets and a window."
+  ],
+  "white-veined-countertop-navy-cabinets-undermount-sink": [
+   "White countertop on navy cabinets",
+   "A white countertop with fine blue-grey veining holds an undermount sink in a kitchen of navy cabinets with open, unfinished glass-front doors, a stainless dishwasher and a window with blinds."
+  ],
+  "white-grey-veined-fireplace-surround-dark-wall": [
+   "Veined stone fireplace surround",
+   "A white fireplace surround with bold grey-black veining frames a rectangular opening on a dark painted wall. The surround and its hearth edge are cut from matching slabs."
+  ],
+  "white-black-veined-peninsula-countertop": [
+   "Bold black-veined peninsula countertop",
+   "A white peninsula countertop with bold black and grey veins and an undermount sink sits on unfinished cabinet bases, beside a window and white upper cabinets."
+  ],
+  "white-gold-veined-countertop-full-height-backsplash": [
+   "Gold-veined full-height backsplash",
+   "A white countertop and full-height backsplash with sweeping gold and grey veining run beneath white shaker upper cabinets, with white shaker base cabinets below."
+  ],
+  "white-veined-countertop-navy-peninsula-island": [
+   "Navy peninsula with blue-grey veined top",
+   "A white countertop with blue-grey veining extends over a navy peninsula and along the perimeter in a kitchen with navy cabinets, a stainless range and light wood floors."
+  ],
+  "black-white-veined-island-white-cabinets": [
+   "Black veined island top in a white kitchen",
+   "A black island countertop with white veining stands in a kitchen of white shaker cabinets. A matching black countertop runs along the back wall under a window."
+  ],
+  "vanity-stone-top-backlit-mirror": [
+   "Vanity with stone top and backlit mirror",
+   "A white stone vanity top with a sculpted, sloped basin sits below a wide, softly backlit mirror. Slim drawers with metal pulls sit beneath the counter."
+  ],
+  "grey-white-veined-waterfall-island-cream-cabinets": [
+   "Grey waterfall island with white veining",
+   "A large grey island with fine white veins has waterfall sides that carry the pattern down to the pale floor. An undermount sink sits in the top, with cream cabinets and a stainless oven behind."
+  ],
+  "grey-white-veined-waterfall-island-undermount-sink": [
+   "Grey waterfall island with undermount sink",
+   "A grey waterfall island with white veining runs the stone down both sides, with a small undermount sink at the far edge. Cream raised-panel cabinets and a grey tile backsplash sit behind it."
+  ],
+  "white-blue-grey-veined-island-countertop": [
+   "White island with branching blue-grey veins",
+   "A long white island countertop is crossed by fine, branching blue-grey veins and has a polished surface that reflects the light. Protective tape and paper on the floor suggest the work is under way."
+  ],
+  "white-veined-island-white-kitchen-gold-hardware": [
+   "White veined island with gold hardware",
+   "A long white island top with thin grey veining leads toward a kitchen of white cabinets with gold-toned hardware, a gas range and a veined backsplash. Floor protection is still in place."
+  ],
+  "vanity-white-veined-top-undermount-sink": [
+   "Vanity with white veined top",
+   "A white vanity top with soft grey veining holds a rectangular undermount sink and a chrome two-handle faucet. White cabinetry with chrome pulls sits below, with a framed mirror above."
+  ],
+  "white-countertop-full-height-backsplash-white-cabinets": [
+   "White kitchen with full-height veined backsplash",
+   "White countertops and a full-height backsplash with grey veining run around the corner of a kitchen with white flat-panel cabinets, a freestanding range and an over-range microwave."
+  ],
+  "white-countertop-brass-sink-gold-faucet": [
+   "Counter with brass sink and gold faucet",
+   "A white countertop with light grey veining holds a small round brass undermount sink with a gold faucet. White cabinets with gold bar pulls sit below."
+  ],
+  "white-grey-veined-island-dark-base-undermount-sink": [
+   "Veined island on a dark base",
+   "A long white island top with soft grey veining and an undermount sink sits on a dark island base. White shaker cabinets and a window frame the room."
+  ],
+  "white-fine-grey-veined-island-charcoal-base": [
+   "Fine-veined island on a charcoal base",
+   "A white island top with fine grey veining and a stainless undermount sink sits on a charcoal base. Wood-toned cabinets, double wall ovens and white lower cabinets are in the background."
+  ],
+  "white-gold-veined-island-teal-base": [
+   "White island with gold and grey veining on teal",
+   "A white island top with sweeping gold and grey veining sits on a teal base. Teal base cabinets, white upper cabinets and a cooktop appear in the background over a wood-look floor."
+  ],
+  "u-shaped-teal-kitchen-white-veined-countertops": [
+   "U-shaped teal kitchen with veined island",
+   "A U-shaped kitchen of teal base cabinets and white upper cabinets has white countertops and a matching island with gold and grey veins, over a wood-look floor."
+  ],
+  "shower-hexagon-floor-linear-drain": [
+   "Shower with hexagon floor and linear drain",
+   "A shower with large white marble-look wall panels, a grey hexagon-tiled floor and a slim linear drain. A black control and a black shower arm are mounted on the wall."
+  ],
+  "white-bold-black-veined-countertop-navy-cabinets": [
+   "Bold black veining on navy cabinets",
+   "A white countertop and backsplash with bold black veining turn the corner in a kitchen with navy cabinets and a bright window. The black veins run across the surface in thick, branching lines."
+  ],
+  "white-black-veined-waterfall-island-navy-base": [
+   "White waterfall edge with black veining",
+   "A white countertop with bold black veining drops into a waterfall side beside a navy island base. Navy cabinets and a window sit behind, over a herringbone wood floor."
+  ],
+  "black-white-veined-countertop-full-height-backsplash": [
+   "Black slab backsplash with white veins",
+   "A black slab with thin white veining lines the back and sides of an open wall recess, with a dark upper trim. The stone is installed before the cabinets and surrounding finishes."
+  ],
+  "black-white-veined-backsplash-white-shaker-cabinets": [
+   "Black counters and backsplash with white shaker cabinets",
+   "Black countertops and a black backsplash with thin white veining wrap an L-shaped kitchen of white shaker cabinets, with a stainless range and microwave."
+  ],
+  "black-white-veined-countertops-range-wall": [
+   "Black range wall with white veining",
+   "A black backsplash and countertop with white veining run behind a stainless range, under white shaker cabinets and a built-in microwave, below a ceiling with crown moulding."
+  ],
+  "floating-grey-vanity-white-stone-top": [
+   "Floating grey vanity with white stone top",
+   "A floating grey-green vanity with a white stone top, an undermount sink and a framed mirror above. Large pale tile covers the wall and floor."
+  ],
+  "tall-white-veined-slab-fireplace-wall-install": [
+   "Tall veined slab fireplace wall in progress",
+   "A tall white slab with grey veining rises from a fireplace opening to the ceiling. The opening is protected with plastic and work continues around it."
+  ],
+  "black-veined-peninsula-countertop-white-kitchen": [
+   "Black peninsula in a white kitchen",
+   "A black peninsula countertop with white veining extends into a white kitchen. A matching black backsplash runs behind the range, below white shaker cabinets."
+  ],
+  "white-black-veined-countertop-farmhouse-sink": [
+   "Veined counter with farmhouse sink",
+   "A white countertop with black and grey veins surrounds a dark farmhouse sink, in a kitchen of grey cabinets with black knobs, a stainless dishwasher and a window."
+  ],
+  "white-black-veined-island-grey-kitchen": [
+   "Bold black-veined island in a grey kitchen",
+   "A white island with bold black and grey veining sits in a kitchen of grey cabinets with a gas range, a stainless fridge and a window over the sink. A glass front door is at the left."
+  ],
+  "white-black-veined-island-dark-base": [
+   "White island with dark veining",
+   "A white island with thick dark veining on a dark base stands in front of grey shaker cabinets and a stainless range and fridge. Floor protection is still down."
+  ],
+  "white-grey-veined-countertop-dark-green-cabinets": [
+   "Soft-veined counter on dark green-grey cabinets",
+   "A white countertop with soft grey-gold veining sits beside a gas cooktop and a white farmhouse sink on dark green-grey base cabinets, over a light wood floor."
+  ],
+  "white-grey-black-veined-island-undermount-sink": [
+   "Dense-veined island with undermount sink",
+   "A white island countertop with dense grey and black veining holds an undermount sink and a black arched faucet. A matching backsplash runs along the window wall behind it."
+  ],
+  "marble-look-shower-niche-grey-floor-tile": [
+   "Shower with veined walls and grey floor tile",
+   "A bathroom shower with marble-look wall tile, a recessed niche and glossy grey floor tile that continues past a white vanity and toilet."
+  ],
+  "white-dense-grey-veined-island-black-faucet": [
+   "Dense grey veining with black faucet",
+   "A long white island with dense grey veining holds a stainless undermount sink and a black faucet, in front of a matching backsplash below a bank of windows."
+  ],
+  "warm-taupe-stone-island-copper-pendants": [
+   "Taupe island under copper pendants",
+   "A warm taupe stone island with soft white veining stands under copper cone pendants, with a matching backsplash and white cabinets with brass-toned pulls. A stainless fridge is on the right."
+  ],
+  "white-grey-veined-countertop-backsplash-dark-cabinets": [
+   "Full-height veined backsplash over dark base cabinets",
+   "A white countertop and full-height backsplash with soft grey veining and subtle gold flecks sit above dark base cabinets and below white shaker uppers with black knobs."
+  ],
+  "white-grey-veined-island-navy-base-undermount-sink": [
+   "Grey-veined island on a navy base",
+   "A white island countertop with grey veining and a stainless undermount sink sits on a navy base. Floor paper and tape are still in place in the unfinished kitchen."
+  ],
+  "white-grey-veined-waterfall-island-dark-cabinets": [
+   "Waterfall island with grey veining",
+   "A white island with grey veining continues down a waterfall end to the floor. It has a black faucet and an undermount sink, with dark base cabinets and a veined backsplash behind."
+  ],
+  "shower-marble-look-walls-herringbone-floor": [
+   "Shower with veined walls and herringbone floor",
+   "A walk-in shower with marble-look wall tile, a long recessed niche, a rain shower head and a grey herringbone-patterned floor with a linear drain."
+  ],
+  "white-cabinets-built-in-ovens-kitchen": [
+   "White shaker kitchen with built-in ovens",
+   "White shaker cabinets frame double built-in ovens and a built-in microwave. A white stone countertop and matching backsplash run past a cooktop, with a black faucet in the foreground."
+  ],
+  "veined-island-grey-slab-backsplash": [
+   "Island and grey veined slab backsplash",
+   "A polished veined island top with an undermount sink and a brass-toned faucet stands in front of a full-height grey veined slab backsplash, with glass pendants and white cabinets behind."
+  ],
+  "black-white-veined-backsplash-corner": [
+   "Black-veined backsplash and counter in a corner",
+   "A white corner countertop and backsplash with dark swirling veins sit beside white cabinets with copper-toned bar pulls, with a neat mitred corner where the two runs meet."
+  ],
+  "l-shaped-veined-countertop-installed": [
+   "L-shaped warm-veined countertop under a window",
+   "A freshly installed L-shaped stone countertop with warm grey and cream veining runs under a window, with a matching backsplash lit by under-cabinet lights. Blue tape still marks the floor."
+  ],
+  "black-grey-veined-backsplash-window": [
+   "Black and grey veined backsplash around a window",
+   "A white countertop and short backsplash with swirling black and grey veining wrap a stainless undermount sink and a large window. The base cabinets are grey with copper-toned pulls."
+  ],
+  "brass-faucet-island-full-height-backsplash": [
+   "Warm veined island with brass faucet",
+   "A warm grey-cream veined island top holds a stainless sink with a brass bridge faucet. A full-height veined backsplash sits behind the range, beneath white cabinets and a copper pendant."
+  ],
+  "shower-marble-look-walls-niche-herringbone": [
+   "Shower niche with herringbone floor",
+   "Large white wall panels with grey veining line a shower with a wide recessed niche and a grey-and-white herringbone floor."
+  ],
+  "white-island-soft-grey-veining": [
+   "White island with soft grey veining",
+   "A white stone island with fine grey veining sits beside white shaker cabinets, a built-in double oven and an iron-and-wood pendant, over a warm wood floor. A black faucet is at the sink."
+  ],
+  "veined-backsplash-grey-cabinets-window": [
+   "Grey cabinets with veined backsplash",
+   "A white countertop and backsplash with swirling dark veins run up to a large window above an undermount sink, with grey base cabinets and copper-toned pulls."
+  ],
+  "grey-brown-veined-countertop-wood-cabinets": [
+   "Grey and brown veined L-shaped countertop",
+   "A polished stone countertop with sweeping grey, brown and white veining forms an L-shape beside warm wood cabinets, with a stone backsplash behind."
+  ],
+  "bookmatched-slab-fireplace-wall-linear-insert": [
+   "Bookmatched slab fireplace wall",
+   "A tall wall is clad in grey-veined slabs matched at the centre so the veining forms a mirrored pattern, with a slim linear gas fireplace set low in the wall."
+  ],
+  "full-height-veined-backsplash-wood-cabinets": [
+   "Full-height veined backsplash with wood cabinets",
+   "A countertop and full-height backsplash with flowing grey, white and tan veining sit beside natural wood cabinets with black pulls."
+  ],
+  "grey-white-veined-countertop-backsplash-corner": [
+   "Veined countertop meeting backsplash at a corner",
+   "A grey and white veined countertop and backsplash meet at a kitchen corner, with the pattern flowing up the wall, beside wood cabinets with black bar pulls."
+  ],
+  "veined-porcelain-shower-window-niche": [
+   "Shower walls with a window and niche",
+   "Shower walls with bold grey veins on a white ground surround a small window and a recessed niche, with a rain shower head and a linear floor drain."
+  ],
+  "large-white-island-wood-floor": [
+   "Large white island on a wood floor",
+   "A large white island with fine grey veining stands on a dark wood floor, with grey cabinets, a range and a window behind."
+  ],
+  "blue-cabinets-white-veined-countertop": [
+   "Blue shaker cabinets with white countertop",
+   "A white countertop with faint grey veining runs past a stainless gas range between blue shaker base cabinets, with matching blue upper cabinets and a bare white wall behind."
+  ],
+  "blue-cabinets-island-light-floor": [
+   "Blue kitchen with white island",
+   "A white island countertop with soft grey veining sits on a light wood-look floor in a kitchen of blue shaker cabinets, with a gas range and a window with shades."
+  ],
+  "veined-island-crystal-pendants": [
+   "Veined island under crystal pendants",
+   "A long white countertop with soft grey veining runs along an island under crystal pendant lights, with white cabinets and a glass-front cabinet in the background."
+  ],
+  "blue-cabinets-farmhouse-sink-white-countertop": [
+   "Farmhouse sink in a blue kitchen",
+   "A white stone countertop surrounds a white farmhouse sink under a window, with blue base cabinets and a stainless dishwasher beside it."
+  ],
+  "navy-cabinets-brass-pulls-white-countertop": [
+   "Navy cabinets with brass pulls",
+   "A white countertop with fine grey veining meets navy cabinets with brass-toned pulls in a corner of a kitchen, under navy upper cabinets and a stainless microwave."
+  ],
+  "veined-porcelain-shower-recessed-niche": [
+   "Veined shower walls with hexagon niche",
+   "A shower with grey and white veined wall panels, a dark hexagon-tiled niche, a grey tile floor and a chrome shower fixture, beside a white toilet."
+  ],
+  "navy-cabinets-window-white-countertop": [
+   "Navy cabinets and veined counter under a window",
+   "A long white countertop with thin grey veins runs under a window above an undermount sink, with navy cabinets, brass-toned pulls and a stainless dishwasher."
+  ],
+  "full-height-veined-backsplash-black-window": [
+   "Full-height veined backsplash beside black windows",
+   "A full-height white backsplash with thin grey veins rises beside black-framed windows. White cabinets, a gas range and a veined countertop with an undermount sink sit below."
+  ],
+  "white-island-warm-veining-dark-base": [
+   "White island with warm veining",
+   "A white island top with warm tan and grey veining sits on a dark base in a bright kitchen with grey-green walls, grey cabinets and a window to the street."
+  ],
+  "teal-island-white-cabinets-veined-countertop": [
+   "Teal island with white veined top",
+   "A white veined countertop tops a teal island base in a kitchen of white cabinets, black-framed windows, a veined backsplash and a stainless fridge, over a light wood floor."
+  ],
+  "polished-veined-island-countertop-window": [
+   "Polished veined island by a large window",
+   "A polished white island top with grey-brown veining stands in a kitchen with a large wood-framed window, white cabinets and a built-in microwave."
+  ],
+  "freestanding-tub-grey-floor-white-vanity-top": [
+   "Freestanding tub with white vanity top",
+   "A white freestanding tub sits against a grey half-height tiled wall with a small hexagon niche. A white stone vanity top is in the foreground, over pale floor tile."
+  ],
+  "veined-backsplash-behind-range": [
+   "Veined backsplash behind a stainless range",
+   "A white slab backsplash with fine grey veins runs behind a stainless gas range, below white cabinets and a range hood, and continues into a white countertop on both sides."
+  ],
+  "white-waterfall-island-stainless-range": [
+   "White waterfall island with soft veining",
+   "A white waterfall island with fine grey veining carries the pattern down its side to a pale wood-look floor. A stainless range and white cabinets stand behind it."
+  ],
+  "island-veined-countertop-tall-pendants": [
+   "Veined L-shaped island under tall pendants",
+   "An L-shaped island with a white countertop and dense grey veining sits under tall oval pendants. White cabinets and a window frame the room, with dark base cabinets behind the island."
+  ],
+  "gold-veined-countertop-brass-pulls": [
+   "Gold-veined counter and backsplash with brass pulls",
+   "A white countertop and backsplash with fine gold veining sit beside white shaker cabinets with brass pulls, below a stainless range hood."
+  ],
+  "farmhouse-sink-gold-veined-countertop": [
+   "Gold-veined counter with farmhouse sink",
+   "A white countertop and backsplash with gold veining surround a white farmhouse sink with a brass faucet, under a window and white cabinets with brass pulls."
+  ],
+  "dark-stone-backsplash-light-wood-cabinets": [
+   "Dark stone counter and backsplash with light wood cabinets",
+   "A dark stone countertop and backsplash with grey and brown flecks sit above light wood-grain cabinets with brass-toned pulls. Protective film is still on the upper cabinets."
+  ],
+  "glass-shower-veined-tile-accent-band": [
+   "Glass shower with veined walls and accent band",
+   "A glass-enclosed shower with veined white wall tile, a band of hexagon tile, a chrome shower column and a small window."
+  ],
+  "dark-island-wood-panel-new-kitchen": [
+   "Dark waterfall island in a new kitchen",
+   "A dark stone island with a waterfall side and an undermount sink stands in a new kitchen with wood-toned cabinets, a dark backsplash and floor protection still in place."
+  ],
+  "modern-kitchen-coffered-ceiling-dark-island": [
+   "Dark island under a coffered ceiling",
+   "A large kitchen with handleless cabinets, a long dark island with a slim top, built-in ovens and a coffered ceiling. A warm veined stone panel hangs on the far wall."
+  ],
+  "black-white-veined-slab-fireplace-wall": [
+   "Black slab fireplace feature wall",
+   "A tall black slab with white veining forms a full fireplace feature wall around a see-through linear fireplace, with protective paper still on the floor."
+  ],
+  "taupe-cabinets-full-height-veined-backsplash": [
+   "Taupe cabinets with veined backsplash",
+   "Flat-panel taupe cabinets sit below a white countertop and full-height white backsplash with soft grey veins. A black double sink and black faucet are set under the wall."
+  ],
+  "taupe-cabinets-cooktop-veined-backsplash": [
+   "Taupe cabinets with black cooktop",
+   "A white countertop and full-height veined white backsplash run behind a black glass cooktop, with taupe flat-panel cabinets above and below."
+  ],
+  "white-veined-countertop-induction-cooktop": [
+   "Veined countertop with induction cooktop",
+   "A white countertop with grey veining holds a black induction cooktop in a kitchen of white handleless cabinets, with a chrome gooseneck faucet at the sink behind."
+  ],
+  "glass-door-shower-veined-tile": [
+   "Glass-door shower with veined tile",
+   "A frameless glass-door shower with large white tiles carrying soft grey veins, a small recessed niche, brass-toned handles and a window. A herringbone-patterned floor leads to a linear drain."
+  ],
+  "polished-island-countertop-soft-veining": [
+   "Polished island with soft grey veining",
+   "A polished white island countertop with soft grey veining and a thick edge, shown from above on a dark wood floor, with the room's lights reflected in the surface."
+  ],
+  "veined-waterfall-island-bright-kitchen": [
+   "Veined waterfall island in a bright kitchen",
+   "A white waterfall island with branching grey veining carries the pattern down the side to a wood floor. A small sink with a chrome faucet is set into the top, by tall windows and double wall ovens."
+  ],
+  "waterfall-island-light-floor-dark-cabinets": [
+   "Waterfall island against dark cabinets",
+   "A white waterfall island with fine grey veining stands on a light wood-look floor in front of dark cabinets, a window, a veined backsplash and a stainless hood."
+  ],
+  "black-countertop-white-handleless-cabinets": [
+   "Black countertop with white handleless cabinets",
+   "A glossy black stone countertop and backsplash wrap a corner of a kitchen of white handleless cabinets, with a cooktop, a window and a large pale floor tile."
+  ],
+  "farmhouse-sink-white-cabinets-veined-backsplash": [
+   "Farmhouse sink under a bank of windows",
+   "A white farmhouse sink with a chrome faucet sits under a row of windows in a kitchen of white cabinets. A white countertop and veined backsplash run along the wall."
+  ],
+  "full-height-veined-backsplash-range-hood": [
+   "Full-height backsplash behind a range",
+   "A full-height white backsplash with bold grey and gold veining rises from the countertop to the white cabinets above a stainless range with a blue oven interior."
+  ],
+  "veined-tile-shower-vanity-round-mirror": [
+   "Veined shower with vanity and round mirror",
+   "A walk-in shower with veined wall panels, a recessed niche, a rain shower head and a herringbone floor stands beside a white veined vanity top with an undermount sink and a round mirror."
+  ],
+  "grey-cabinets-large-format-tile-floor": [
+   "Charcoal cabinets on a large-format floor",
+   "L-shaped charcoal-grey cabinets with a white countertop sit on a glossy large-format floor with grey veining, under a recessed-lit ceiling."
+  ],
+  "bold-black-veined-island-pendants": [
+   "Island with bold black veining under pendants",
+   "A white island countertop with bold black veining sits in front of dark cabinets with gold pulls, a gas range and a glass-block window, under three black pendants."
+  ],
+  "grey-blue-island-dark-cabinets-bright-kitchen": [
+   "Grey-blue island in a bright kitchen",
+   "A white countertop tops a grey-blue island with a breakfast-bar overhang in a kitchen with dark upper cabinets, black pendants and a glossy veined floor."
+  ],
+  "white-island-black-veining-dark-cabinets": [
+   "White island with black veining",
+   "A white island with a bold black vein across its top stands under three black pendants. Dark cabinets, a gas range and a glass-block window are behind, over a pale grey floor."
+  ],
+  "white-cabinets-range-hood-veined-countertop": [
+   "White cabinets with a hood and veined counter",
+   "White shaker cabinets with a white countertop and a pale veined backsplash surround a professional-style range with red knobs, under a stainless steel hood."
+  ],
+  "grey-tile-bathroom-tub-glass-shower": [
+   "Bathroom with grey tile, tub and glass shower",
+   "A bathroom with grey wall tile, a white freestanding tub, a glass shower enclosure with a window and a glossy grey floor. A dark vanity is at the left."
+  ],
+  "full-height-backsplash-professional-range": [
+   "Backsplash behind a professional range",
+   "A full-height white backsplash with faint grey veining rises behind a stainless range with red knobs, beneath a large hood and white cabinets with glass-front upper doors."
+  ],
+  "large-island-fine-veining-dark-cabinets": [
+   "Large island with fine veining",
+   "A very large white island countertop with fine grey veining and a square edge sits on a grey wood-look floor, with dark cabinets and a window in the background."
+  ],
+  "teal-cabinets-wood-and-stone-island": [
+   "Teal cabinets with wood and white stone island",
+   "A teal-cabinet kitchen with open shelving has an island that combines a wood section with a raised white stone block, plus a stainless double-door fridge, over a light floor."
+  ],
+  "white-waterfall-island-oak-floor-shelving": [
+   "White waterfall edge on an oak floor",
+   "A close view of a white stone waterfall island meeting a light oak floor, with a bay window and shelving behind."
+  ],
+  "angled-waterfall-island-sink-bright-top": [
+   "Angled waterfall island with sink",
+   "A white island with warm veining has an angled, mitred waterfall edge and an undermount sink with a chrome faucet. A wood floor and dark cabinetry sit behind."
+  ],
+  "waterfall-island-black-cabinets-drop-ceiling": [
+   "Black cabinets and white waterfall island",
+   "A white waterfall island with a sink sits in front of black cabinets with warm-toned upper doors, under a recessed drop ceiling, over a pale wood-look floor."
+  ],
+  "veined-tile-bathroom-lit-mirror-dark-vanity": [
+   "Veined bathroom with lit mirror",
+   "A bathroom with large veined white wall and floor panels, a lit mirror above a dark floating vanity and a glass shower door at the edge of the frame."
+  ],
+  "white-mantel-fireplace-marble-look-hearth": [
+   "White mantel fireplace with stone hearth",
+   "A traditional white mantel surrounds a fireplace opening with a light veined stone insert and a matching hearth slab over a dark wood floor."
+  ],
+  "black-cabinet-bar-nook-stone-top-sink": [
+   "Bar nook with speckled stone top",
+   "A black cabinet bar nook with a pale speckled stone top, a black undermount sink and faucet, open shelves, and a round pendant over a small window."
+  ],
+  "teal-cabinets-butcher-block-stone-island": [
+   "Teal kitchen with butcher-block and stone island",
+   "A teal kitchen with open shelving has an island that joins a light butcher-block section to a raised white stone block, under recessed lights with a window behind."
+  ],
+  "dark-cabinets-veined-countertop-cooktop": [
+   "Veined countertop around a cooktop",
+   "A white countertop and backsplash with grey veining wrap a stainless cooktop under dark charcoal cabinets with black pulls and a black range hood. Under-cabinet lights glow along the wall."
+  ],
+  "warm-veined-slab-backsplash-dark-cabinets": [
+   "Warm-veined slab backsplash under a floating shelf",
+   "A slab backsplash with warm tan and grey veining continues into the countertop above dark base cabinets, below a floating wood shelf with recessed lights."
+  ],
+  "grey-cabinets-l-shaped-countertop-slab-backsplash": [
+   "L-shaped veined countertop with slab backsplash",
+   "A glossy white L-shaped countertop with grey veining runs along grey cabinets, with a matching slab backsplash that rises to open shelves and a stainless microwave hood."
+  ],
+  "double-vanity-oak-cabinets-lit-mirrors": [
+   "Oak double vanity with lit mirrors",
+   "A long white stone vanity top with two undermount sinks sits on an oak-fronted vanity. Two tall, narrow lit mirrors hang above."
+  ],
+  "grey-cabinets-range-veined-backsplash": [
+   "Grey cabinets with veined backsplash and range",
+   "A white veined backsplash and countertop turn a corner around a stainless range, under grey cabinets, a microwave hood and under-cabinet lighting, over a wood-look floor."
+  ],
+  "waterfall-island-cooktop-led-lighting": [
+   "Waterfall island with cooktop and warm LED lighting",
+   "A white waterfall island with bold grey veining holds a cooktop, and a second veined waterfall run holds a sink. Warm LED strips glow along the base in a white kitchen with an island hood."
+  ],
+  "white-handleless-cabinets-oven-column": [
+   "Handleless white cabinets with oven column",
+   "White handleless cabinets surround a tall column with two built-in black ovens, above a white countertop and a softly veined backsplash."
+  ],
+  "high-gloss-white-cabinets-wood-shelves": [
+   "Gloss white cabinets with wood open shelves",
+   "High-gloss white cabinets with wood-toned open shelves sit above a white stone countertop with a double sink and chrome faucet, with under-cabinet lighting and built-in ovens."
+  ],
+  "gloss-white-kitchen-long-island-hood": [
+   "Long island with island hood",
+   "A long white stone island with a waterfall end and a built-in cooktop sits beneath a stainless hood in a gloss white kitchen with wood-toned open shelves and built-in ovens."
+  ],
+  "u-shaped-white-kitchen-slab-backsplash": [
+   "U-shaped white kitchen with slab backsplash",
+   "A U-shaped gloss white kitchen has a veined slab backsplash that runs behind the cooktop and sink, wood-toned open shelves, built-in ovens and a large pale floor tile."
+  ],
+  "powder-room-sage-green-vanity-white-top-black-mirror": [
+   "Powder room with sage green vanity",
+   "A powder room with a sage-green vanity, a white stone top with an undermount sink and a black-framed mirror above, over a light wood floor."
+  ],
+  "white-cabinets-veined-backsplash-gas-cooktop": [
+   "White kitchen with veined backsplash and gas cooktop",
+   "White handleless cabinets surround a gas cooktop set into a white countertop, with a full-height veined slab backsplash rising behind it to a black angled hood."
+  ],
+  "grey-island-induction-cooktop-built-in-oven": [
+   "Grey island with induction cooktop",
+   "A grey painted island has a white countertop with an induction cooktop and a built-in oven below. A farmhouse-style sink and a window with a dark faucet are in the back."
+  ],
+  "white-cabinets-long-stone-countertop": [
+   "Long white countertop on white shaker cabinets",
+   "A long pale stone countertop runs along white shaker cabinets with drawer fronts and chrome pulls, rising to a raised counter edge. Large light floor tile continues through the room."
+  ],
+  "grey-shaker-cabinets-window-gas-range": [
+   "Grey shaker cabinets under a window",
+   "Grey shaker cabinets sit below a window with a decorative grille, with a white countertop, a double sink and a veined backsplash beside a black gas range."
+  ],
+  "grey-cabinets-peninsula-new-kitchen": [
+   "Grey kitchen with white peninsula",
+   "Grey shaker cabinets surround a white peninsula countertop with a black pendant above and a veined backsplash behind, over a large pale floor tile."
+  ],
+  "dark-vanity-white-top-herringbone-marble-look-floor": [
+   "Dark vanity beside herringbone floor",
+   "A dark panelled vanity with a white top and an integrated basin sits under a framed mirror. A herringbone-patterned veined tile floor leads to a towel niche with a wooden bench."
+  ],
+  "white-island-countertop-wood-floor-new-kitchen": [
+   "White island on a wood floor",
+   "A white island countertop with a waterfall end stands on a wood floor in a new kitchen, with white cabinets with black pulls and a sink cutout visible at the back."
+  ],
+  "white-cabinets-long-stone-counter-wood-floor": [
+   "White stone counter on a wood floor",
+   "A long white countertop with an undermount sink cutout runs along white cabinets with black pulls. The room has a wood floor and is still being finished."
+  ],
+  "waterfall-island-wood-floor-white-kitchen": [
+   "White waterfall island in a new kitchen",
+   "A white island with a squared waterfall end stands on a wood floor in a new white kitchen with recessed lights and a window."
+  ],
+  "gold-veined-waterfall-island-tile-floor": [
+   "Gold-veined waterfall island",
+   "A white island with bold gold veining turns down a waterfall end beside a stainless dishwasher, with an island hood, pendant lights and large floor tile in an open-plan room."
+  ],
+  "grey-marble-linear-fireplace-large-tile-floor": [
+   "Grey marble-look fireplace box",
+   "A wide grey-and-white marble-look fireplace box holds a linear gas fireplace above a large grey floor tile, on a pale wall."
+  ],
+  "gold-veined-waterfall-island-under-window": [
+   "Gold-veined waterfall island by tall windows",
+   "A white waterfall island with sweeping gold and grey veining holds a cooktop and has a wide overhang, beneath hanging glass pendants and an island hood, beside tall windows."
+  ],
+  "gold-veined-slab-backsplash-built-in-oven": [
+   "Gold-veined slab backsplash above a built-in oven",
+   "A white slab backsplash carries sweeping gold and grey veins across the wall above a white countertop and a built-in oven in white handleless cabinets."
+  ],
+  "double-sink-greige-vanity-white-quartz-top-stone-tile-tub": [
+   "Greige double vanity with tub surround",
+   "A greige double vanity with a white stone top, two undermount sinks and bronze-toned faucets sits beside a tub with a grey brick-pattern tile surround, below two framed mirrors."
+  ],
+  "wood-look-cabinets-white-countertop-window": [
+   "Wood-look cabinets with white countertop",
+   "A long white countertop with a cooktop cutout runs along wood-look cabinets with long slim pulls, under a window. A bare wall above awaits the backsplash."
+  ],
+  "white-stone-island-over-wood-look-cabinets": [
+   "Pale stone island over wood-look cabinets",
+   "A large pale stone island countertop with a square edge sits over wood-look cabinet doors in a kitchen with tall wood-toned cabinetry and a stainless fridge."
+  ],
+  "white-uppers-wood-look-lowers-veined-backsplash": [
+   "White uppers with wood-look lowers",
+   "A modern kitchen has white flat-panel upper cabinets, wood-look lower cabinets, a black cooktop and a veined backsplash that runs the length of the counter."
+  ],
+  "black-cabinets-veined-waterfall-peninsula": [
+   "Black cabinets with veined waterfall peninsula",
+   "A white countertop with grey veining forms a peninsula with a waterfall end beside black shaker cabinets. A matching veined backsplash runs along the wall, over a light wood-look floor."
+  ],
+  "black-cabinets-veined-slab-backsplash": [
+   "Black cabinets with veined slab backsplash",
+   "A veined slab backsplash rises behind black shaker cabinets with brass-toned bar pulls, with a white countertop and a matching veined end panel."
+  ],
+  "double-vanity-greige-drawers-white-stone-top-mirrors": [
+   "Greige double vanity with deep drawers",
+   "A greige double vanity with deep drawers has a white stone top, two undermount sinks with bronze-toned faucets and two framed mirrors above."
+  ],
+  "full-height-veined-backsplash-white-uppers": [
+   "Veined slab backsplash with sink cutout",
+   "A full-height white slab backsplash with long grey veins runs the wall under glossy white upper cabinets, with a sink opening cut into the new countertop below."
+  ],
+  "oversized-slab-backsplash-dramatic-veining": [
+   "Oversized slab backsplash with dramatic veining",
+   "An oversized white slab with dramatic grey veining forms the wall above a countertop with a sink opening. The wall is still marked with protective tape."
+  ],
+  "island-countertop-sink-cutouts-veined": [
+   "Veined island with sink cutouts",
+   "A white countertop with flowing grey veining has a large sink opening and a smaller faucet hole cut into it, beside a veined backsplash and glossy white upper cabinets."
+  ],
+  "black-white-veined-countertop-angled-peninsula": [
+   "Black countertop on an angled peninsula",
+   "A black countertop with bold white veining forms an angled peninsula with an undermount sink, set on dark wood cabinets with metal bar pulls over a dark wood floor."
+  ],
+  "black-white-veined-l-shaped-countertops": [
+   "Black L-shaped counters around a stainless range",
+   "Black countertops with thin white veins and a matching short backsplash wrap an L-shaped run of dark wood cabinets around a stainless steel gas range."
+  ],
+  "white-bold-grey-veined-island-white-shaker-kitchen": [
+   "Bold grey-veined island beside white shaker cabinets",
+   "A white island countertop with bold grey veining sits in a kitchen with white shaker cabinets and two windows. A sink opening has been cut in the perimeter counter."
+  ],
+  "white-grey-veined-waterfall-island": [
+   "Waterfall island with soft grey veining",
+   "A long white island with soft grey veining has a waterfall end panel that carries the pattern down to the floor. A cooktop opening is cut in the top in a kitchen still under construction."
+  ],
+  "slab-fireplace-surround-beside-windows": [
+   "Slab fireplace surround beside large windows",
+   "White slab panels form a fireplace surround with a linear opening beside large windows with a view of a green field, in a room with a coffered ceiling being finished."
+  ],
+  "white-waterfall-island-grey-veins-side-view": [
+   "Waterfall island with veined ends",
+   "A white island with soft grey veining turns down both ends in waterfall panels. A cooktop opening is cut in the top, and building materials are stacked on the floor."
+  ],
+  "long-white-waterfall-island-grey-veining": [
+   "Long waterfall island in an unfinished kitchen",
+   "A long white waterfall island with grey veining stands in a kitchen under construction, with a cooktop opening in the top, a window and a paint bucket nearby."
+  ],
+  "white-grey-veined-countertop-sink-under-window": [
+   "Veined counter with undermount sink under a window",
+   "A white countertop and backsplash with grey veining run under a window with an undermount sink, with white upper cabinets and a built-in microwave in the corner."
+  ],
+  "white-grey-veined-countertop-white-shaker-cabinets": [
+   "Veined counter with undermount sink cutout",
+   "A white countertop with thick grey veins and a large undermount sink cutout sits on white shaker cabinets, beside a wall with bare electrical boxes."
+  ],
+  "white-gold-grey-veined-backsplash-shaker-cabinets": [
+   "Gold and grey veined backsplash and counter",
+   "A close view of a white backsplash with gold and grey veins continuing into the countertop below white upper cabinets, with a socket in the wall."
+  ],
+  "white-grey-veined-countertop-navy-base-cabinets": [
+   "White countertops on navy base cabinets",
+   "White countertops with grey veining sit on navy base cabinets beneath white upper cabinets, with wiring still exposed on the bare wall."
+  ],
+  "white-grey-veined-island-countertop-new-build": [
+   "Veined island in a new kitchen",
+   "A white countertop with grey veining sits on an island in a new kitchen with white shaker cabinets, a cooktop opening in the back run and a light wood-look floor."
+  ],
+  "black-granite-fireplace-surround-wood-mantel": [
+   "Black stone fireplace surround with wood mantel",
+   "A black stone fireplace surround and hearth frame a glass-fronted fireplace under a wood mantel, with flooring boxes on the floor below."
+  ],
+  "grey-natural-stone-countertop-full-height-backsplash": [
+   "Grey stone counter and full-height backsplash",
+   "A grey stone countertop and a full-height backsplash with dramatic swirling veins sit above white shaker cabinets, with a white shaker wall cabinet row above."
+  ],
+  "black-white-veined-countertop-undermount-sink": [
+   "Black veined counters with undermount sink",
+   "A black countertop with white veining and a large undermount sink cutout runs through a kitchen of white cabinets, with a matching black counter in the background."
+  ],
+  "long-white-island-blue-grey-veins": [
+   "Long white island with blue-grey veining",
+   "A long white island top is crossed along its full length by a single blue-grey vein, with a range, white cabinets and protective tape on the floor behind."
+  ],
+  "white-grey-veined-countertop-dark-cabinets-subway-tile": [
+   "White counter with subway tile backsplash",
+   "A white countertop with grey veining and an undermount sink runs along dark cabinets with a grey subway-tile backsplash, a black range and a herringbone floor."
+  ],
+  "bathroom-vanity-white-veined-top-black-mirror": [
+   "Vanity top with undermount sink and black mirror",
+   "A white vanity top with soft grey veining and a short upstand holds a rectangular undermount sink, beneath a black-framed mirror on a pale grey wall."
+  ],
+  "white-island-charcoal-base-wood-cabinets": [
+   "White island on a charcoal base",
+   "A white island top with an undermount sink and fine grey veins sits on a charcoal base. Grey perimeter cabinets, a stainless fridge, built-in ovens and wood cabinets appear behind."
+  ],
+  "white-bold-grey-veined-island-slatted-base": [
+   "Bold grey-veined island with slatted base",
+   "A white island top with bold grey veining stands on a dark grey base with a slatted panel in a kitchen still under construction."
+  ],
+  "white-black-veined-island-countertop-sink-cutout": [
+   "Bold black veining and sink cutout",
+   "A white island countertop with bold black veining and a rectangular sink cutout sits in a bright, unfinished kitchen with large windows."
+  ],
+  "slab-fireplace-wall-installation-scaffold": [
+   "Slab installation on a fireplace wall",
+   "Installers work from scaffolding to set a large white slab on a two-storey fireplace wall with a coffered ceiling, beside tall windows overlooking a green lawn."
+  ],
+  "warm-taupe-stone-countertop-full-height-backsplash": [
+   "Warm taupe counter and full-height backsplash",
+   "A warm taupe and cream stone countertop and full-height backsplash sit under light grey cabinets with glass-front doors, lit by under-cabinet lights."
+  ],
+  "white-grey-veined-island-slatted-base-white-kitchen": [
+   "White island on a slatted dark base",
+   "A white island top with grey veining stands on a slatted dark base in a white kitchen with a window, gold-toned pulls and unfinished walls."
+  ],
+  "white-grey-veined-island-dark-cabinets": [
+   "White island in a dark-cabinet kitchen",
+   "A white island countertop with grey veins sits in a kitchen of dark cabinets with a grey tile backsplash, black appliances and a gas range."
+  ],
+  "white-grey-veined-full-height-backsplash-range-side": [
+   "Full-height backsplash with bold grey veining",
+   "A full-height white backsplash with bold grey veining rises beside a range, above a white countertop on an open base cabinet, in a kitchen still being fitted out."
+  ],
+  "white-cabinets-black-pulls-undermount-sink": [
+   "White shaker kitchen with black undermount sink",
+   "White shaker cabinets with black pulls surround a black undermount sink and black faucet in a pale stone countertop with a matching pale backsplash and a blue dishwasher."
+  ],
+  "shaker-cabinets-white-countertop-stone-backsplash": [
+   "White shaker cabinets with stone backsplash",
+   "A white stone countertop and a pale veined stone backsplash run under white shaker cabinets with black pulls, with a black faucet over a stainless undermount sink."
+  ],
+  "veined-backsplash-white-cabinets-sink-cutout": [
+   "Veined backsplash with sink cutout ready",
+   "A countertop and backsplash with swirling dark and white veins have the sink opening cut and ready, between grey cabinets with copper-toned pulls."
+  ],
+  "black-slab-fireplace-wall-fine-white-veining": [
+   "Tall black fireplace wall with fine white veining",
+   "A tall black slab with fine white veining is fitted above a fireplace opening between white built-in cabinets. Ladders and a scaffold show that the work is under way."
+  ],
+  "veined-peninsula-countertop-grey-floor": [
+   "Veined peninsula countertop with a rounded edge",
+   "A white peninsula countertop with soft grey veining and a rounded edge extends beside a white panelled wall, over grey wood-look flooring."
+  ],
+  "white-veined-countertop-sink-cutout": [
+   "Veined L-shaped counter with sink cutout",
+   "A white L-shaped countertop with bold grey veins has a large sink cutout in a new kitchen of white cabinets with black pulls."
+  ],
+  "white-countertop-sink-cutout-corner": [
+   "Corner counter with sink cutout",
+   "A white countertop with bold grey veining turns a corner with an undermount sink cutout and a faucet hole, in a room with white upper cabinets."
+  ],
+  "glass-front-cabinets-long-white-countertop": [
+   "Glass-front cabinets over a long countertop",
+   "White glass-front upper cabinets sit above a long white countertop with faint grey veining, a cooktop cutout and a black built-in oven below."
+  ],
+  "large-format-white-porcelain-floor-room": [
+   "White tile floor in an empty room",
+   "A glossy large-format white tile floor with soft grey veining fills an empty room with a ceiling fan and two shuttered windows."
+  ],
+  "white-veined-countertop-kitchen-corner": [
+   "Veined countertop in a kitchen corner",
+   "A white countertop with grey veining meets a corner under white upper cabinets with black pulls. Pencil measurement marks are visible on the wall."
+  ],
+  "undermount-sink-veined-peninsula": [
+   "Peninsula with fitted undermount sink",
+   "A white peninsula countertop with sweeping grey veining has a large undermount sink fitted into it, beside white cabinets with black pulls."
+  ],
+  "white-waterfall-island-light-floor": [
+   "White waterfall island with wood-toned panel",
+   "A white island with soft veining has waterfall ends and a wood-toned panel on one side, on a light floor in a white shaker kitchen with a stainless range and dishwasher."
+  ],
+  "white-kitchen-veined-countertop-island": [
+   "White kitchen with veined island and pendants",
+   "A white kitchen with a veined countertop around an undermount sink and a veined island, under two amber pendant lights, with white cabinets and chrome pulls."
+  ],
+  "black-slab-fireplace-wall-gold-veining": [
+   "Black slab fireplace wall with gold veining",
+   "A floor-to-ceiling black slab with warm gold veining forms a fireplace feature wall, lit by recessed lights, with scaffolding in front."
+  ],
+  "veined-countertop-window-grey-cabinets": [
+   "Veined countertop under a window",
+   "A polished white countertop with warm veining runs beneath a bank of windows overlooking a lawn, with a sink opening cut and grey cabinets below."
+  ],
+  "teal-lower-cabinets-white-corner-countertop": [
+   "Teal base cabinets with white corner counter",
+   "A white countertop with fine veining turns a corner above teal base cabinets, with a stainless cooktop set in and white upper cabinets overhead."
+  ],
+  "island-undermount-sink-just-installed": [
+   "Island with undermount sink just installed",
+   "A veined countertop with dark flecks and a freshly installed undermount sink sits on an island of light wood cabinets, beside dark cabinets. Protective film is still on parts of the counter."
+  ],
+  "white-countertop-stainless-sink-wood-cabinets": [
+   "White counter with stainless undermount sink",
+   "A bright white countertop with a stainless undermount sink and gold-toned veins sits on warm wood cabinets in a kitchen with cream floor tile and a white range."
+  ],
+  "glossy-countertop-warm-veining-install": [
+   "Glossy countertop with warm veining",
+   "A glossy white countertop with soft warm veining runs under a window, with plastic still covering the cabinets below, in a kitchen being renovated."
+  ],
+  "white-countertop-matching-backsplash-corner": [
+   "White countertop and matching backsplash in a corner",
+   "A white countertop and a matching short backsplash fill a kitchen corner under white upper cabinets with black pulls, with a pencil-fine vein crossing the top."
+  ],
+  "gold-veined-countertop-waterfall-leg": [
+   "Gold-veined countertop on a waterfall leg",
+   "A white countertop with bold gold and grey veining is supported by a waterfall-style leg that carries the pattern down, in a space still being finished."
+  ],
+  "white-stone-mantel-fireplace-surround-display": [
+   "White stone mantel fireplace display",
+   "A white mantel fireplace surround with a panelled frame and an inset opening stands on a pale tile floor, in front of a dark feature panel."
+  ],
+  "waterfall-end-panel-white-cabinets": [
+   "Waterfall end panel with white cabinets",
+   "A white countertop with grey veining ends in a waterfall panel at the edge of a kitchen of white shaker cabinets, with a matching backsplash and a black faucet."
+  ],
+  "large-stainless-sink-white-countertop": [
+   "Large stainless sink in a white countertop",
+   "A bright white countertop with gold-toned veins holds a large stainless steel undermount sink, in a kitchen with light wood cabinets, a white range and cream floor tile."
+  ],
+  "veined-backsplash-countertop-black-pulls": [
+   "Veined backsplash and corner counter",
+   "A white countertop and short backsplash with faint grey veining turn a corner under white cabinets with black pulls and a glass-front door."
+  ],
+  "long-veined-island-dark-wood-base": [
+   "Long veined island on a dark wood base",
+   "A long white island countertop with soft grey veining and an undermount sink opening sits on a dark wood base, with plastic sheeting around it as the kitchen is finished."
+  ],
+  "vanity-top-glass-shower-door": [
+   "Vanity top beside a glass shower",
+   "A white double vanity top with faucet holes sits beside a walk-in shower with a sliding glass door, pale grey tile and blue protective tape on the niches."
+  ],
+  "waterfall-edge-countertop-black-faucet": [
+   "Waterfall edge with black faucet",
+   "A white countertop with soft grey veining turns down a waterfall edge at the end of an L-shaped run, with a black pull-down faucet, a veined backsplash and white shaker cabinets."
+  ],
+  "veined-countertop-backsplash-grey-cabinets": [
+   "Veined counter and backsplash on grey cabinets",
+   "A white countertop and backsplash with branching grey veins surround a stainless undermount sink and a brushed faucet, on grey raised-panel cabinets."
+  ],
+  "white-island-countertop-dark-wood-cabinets": [
+   "White island over dark wood cabinets",
+   "A white island countertop with a sink cutout sits on dark wood cabinet doors, with protective plastic around it, in a bright kitchen with a window."
+  ],
+  "white-stone-mantel-fireplace-showroom": [
+   "White mantel fireplace in a showroom",
+   "A white mantel fireplace surround with an electric insert stands as a display in a bright showroom aisle with a dark feature column and vanity displays beyond."
+  ],
+  "white-countertop-corner-built-in-microwave": [
+   "Corner counter beside a built-in microwave",
+   "A glossy white countertop wraps a corner beside a built-in microwave drawer, under a window and a white shiplap-style backsplash, with plastic protecting the room."
+  ],
+  "white-waterfall-island-kitchen-in-progress": [
+   "White waterfall island under construction",
+   "A white waterfall island with soft grey veining stands in a kitchen under construction, with floor protection laid down and tools and materials around it."
+  ],
+  "dark-veined-backsplash-white-cabinets": [
+   "Dark veined stone backsplash",
+   "A dark brown-grey veined stone backsplash sits between white upper cabinets still wrapped in protective film, above a dark countertop and wood-toned base cabinets."
+  ],
+  "veined-backsplash-range-white-cabinets": [
+   "Veined backsplash behind a range",
+   "A veined stone backsplash and white countertop run behind a white and stainless range, under white cabinets, a built-in microwave and a window."
+  ],
+  "waterfall-corner-veined-countertop-window": [
+   "Waterfall corner by a window",
+   "A glossy white countertop with grey veining turns a waterfall corner beside a window, with the veining running down the vertical face. Blue tape is on the wall."
+  ],
+  "grey-shaker-cabinets-pendant-lights": [
+   "Grey shaker kitchen with pendants",
+   "A new kitchen with grey shaker cabinets, a white countertop peninsula, three black pendants and a black sink faucet, over a glossy veined floor with recessed lighting."
+  ],
+  "veined-slab-backsplash-countertop-outlets": [
+   "Veined slab backsplash with outlet cutouts",
+   "A glossy white slab backsplash with fine grey veining has neat round cutouts for two outlets and meets the countertop below."
+  ],
+  "white-stone-fireplace-surround-front-view": [
+   "White stone fireplace surround on display",
+   "A white fireplace surround with a plain mantel top and an inset opening stands in a tiled showroom aisle, with vanity displays visible beyond."
+  ],
+  "dark-cabinets-stainless-sink-veined-corner": [
+   "Veined corner with stainless sink",
+   "A white countertop and full-height backsplash with soft grey veining turn a corner around a stainless undermount sink, under dark cabinets lit from below."
+  ],
+  "waterfall-island-edge-cooktop-drawers": [
+   "Waterfall edge with cooktop and drawers",
+   "A close view of a white island with a mitred waterfall edge, a built-in cooktop and white drawers with brushed bar pulls, lit by a strip light along the base."
+  ],
+  "white-island-cabinets-built-in-oven": [
+   "White island cabinets with built-in oven",
+   "A white island with handleless drawers and a built-in oven stands on a large grey floor tile, with a taupe stone end panel at the side."
+  ],
+  "wood-look-island-white-stone-countertop": [
+   "Wood-look island with white stone top",
+   "A wood-look island on wheels carries a white stone countertop in a spacious kitchen with a window, a stainless fridge and light wood flooring."
+  ],
+  "white-countertop-bold-black-veins-white-cabinets": [
+   "Bold black veins on short counter runs",
+   "Two short runs of white countertop with bold black veining sit on white shaker base cabinets, under white upper cabinets, in a small room being fitted out."
+  ],
+  "l-shaped-veined-countertop-sink-window": [
+   "L-shaped veined countertop with sink cutout",
+   "An L-shaped white countertop with blue-grey veining has an undermount sink cutout under a window, with white cabinets, a range and blue tape on the floor."
+  ],
+  "tall-white-built-in-cabinets": [
+   "Tall white built-in cabinets",
+   "A wall of tall white built-in cabinets with flat-panel doors and small round knobs runs floor to ceiling in a plain white room."
+  ],
+  "long-white-countertop-protected-after-install": [
+   "Long white countertop wrapped for protection",
+   "A long white countertop with faint veining runs under a window and is wrapped in plastic and tape on the cabinets below to protect it after installation."
+  ],
+  "black-white-veined-waterfall-island-white-kitchen": [
+   "Black waterfall island in an unfinished white kitchen",
+   "A black waterfall island with bold white veining runs down its end panel onto a wood-look floor. Black perimeter countertops sit on white shaker cabinets in a kitchen still being finished."
+  ]
+ }
 }

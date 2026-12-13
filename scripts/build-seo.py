@@ -43,7 +43,21 @@ SERVICE_PAGES = {
     "feature-walls.html": "Feature walls and cladding",
     "tile-flooring.html": "Tile flooring",
     "outdoor-kitchens.html": "Outdoor kitchen countertops",
+    "stone-slab-fabrication-toronto.html": "Stone slab fabrication",
 }
+
+
+def _city_pages():
+    """stone-countertops-<city>.html -> city name (from scripts/city_pages_data.py)."""
+    import importlib.util
+    here = pathlib.Path(__file__).resolve().parent
+    spec = importlib.util.spec_from_file_location("city_pages_data", here / "city_pages_data.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return {mod.city_file(c): c["name"] for c in mod.CITIES}
+
+
+CITY_PAGES = _city_pages()
 BIZ_ID = SITE + "/#business"
 LOGO_URL = SITE + "/apple-touch-icon.png"
 AREA = ["Toronto", "Greater Toronto Area", "Ontario"]
@@ -60,8 +74,8 @@ HOME_LD = {
     "email": "info@stonetrendcanada.com",
     "logo": LOGO_URL,
     "image": SITE + "/" + DEFAULT_OG,
-    "address": {"@type": "PostalAddress", "streetAddress": "Unit 3, 795 Middlefield Rd", "addressLocality": "Scarborough",
-                "addressRegion": "ON", "postalCode": "M1V 2T9", "addressCountry": "CA"},
+    # showroom is by private appointment: no street address or postal code is published
+    "address": {"@type": "PostalAddress", "addressLocality": "Scarborough", "addressRegion": "ON", "addressCountry": "CA"},
     "openingHoursSpecification": [
         {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "10:00", "closes": "18:00"},
         {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "10:00", "closes": "17:00"},
@@ -166,7 +180,7 @@ def build_block(rel, h):
     url = page_url(rel)
     p = "../" * (len(rel.split("/")) - 1)
     is_article = rel.startswith("journal/")
-    img = first_main_image(h) if rel != "index.html" else None
+    img = first_main_image(h) if rel != "index.html" and "slab-carousel--pending" not in h else None   # no photo yet: never borrow another product's image
     if img and not rel.startswith("journal/"):
         og_img, og_alt = abs_asset(rel, img[0]), img[1]
         if not re.search(r"\.(jpe?g|png|webp)(\?|$)", og_img, re.I):
@@ -206,6 +220,11 @@ def build_block(rel, h):
         h1 = strip_tags(re.search(r"<h1[^>]*>(.*?)</h1>", h, re.S).group(1))
         lines.append(jsonld({"@context": "https://schema.org", "@type": "Service", "name": h1, "serviceType": SERVICE_PAGES[rel],
                              "description": desc, "url": url, "provider": PROVIDER, "areaServed": AREA}))
+    if rel in CITY_PAGES:
+        h1 = strip_tags(re.search(r"<h1[^>]*>(.*?)</h1>", h, re.S).group(1))
+        city = {"@type": "City", "name": CITY_PAGES[rel], "containedInPlace": {"@type": "AdministrativeArea", "name": "Ontario"}}
+        lines.append(jsonld({"@context": "https://schema.org", "@type": "Service", "name": h1, "serviceType": "Countertop fabrication and installation",
+                             "description": desc, "url": url, "provider": PROVIDER, "areaServed": city}))
     if rel == "kitchen-cabinet-styles.html":
         items = []
         for m in re.finditer(r'<a class="cab-card" href="([^"]+)"><img[^>]*\balt="([^"]*)"', h):

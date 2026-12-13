@@ -697,3 +697,17 @@ html[data-theme="light"] .tenders-faq .faq-lite summary::after{color:#7A6232}
 .related-guides h2{font-size:clamp(1.25rem,2.2vw,1.6rem);margin:0 0 .7rem}
 .related-guides .related-list li{margin:.35rem 0}
 .related-guides .related-list a{text-decoration:underline;text-underline-offset:3px}
+
+/* City page links on Areas We Service */
+.areas-nbh-grid h3 a{color:inherit;text-decoration:none}
+.areas-nbh-grid h3 a:hover{text-decoration:underline}
+.areas-nbh-grid .areas-nbh-link{margin-top:.6rem;font-size:.9rem}
+.supplier-note{margin-top:1rem}
+.material-guide-grid:has(> :nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:640px){.material-guide-grid:has(> :nth-child(4):last-child){grid-template-columns:minmax(0,1fr)}}
+/* Products awaiting photography: a clear panel instead of a broken image (never a substitute photo) */
+.photo-pending{display:flex;align-items:center;justify-content:center;aspect-ratio:1/1;width:100%;box-sizing:border-box;padding:1rem;text-align:center;border:1px dashed rgba(184,150,80,.6);border-radius:14px;background:rgba(128,128,128,.07)}
+.photo-pending-text{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;opacity:.75;line-height:1.5}
+.photo-pending--large{max-width:520px;margin:0 auto}
+.photo-pending-note{margin:.8rem auto 0;max-width:520px;font-size:.9rem;text-align:center;opacity:.8}
+.slab-carousel--pending{width:100%}

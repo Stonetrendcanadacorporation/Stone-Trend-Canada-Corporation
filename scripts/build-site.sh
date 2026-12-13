@@ -5,10 +5,13 @@ set -e
 cd "$(dirname "$0")/.."
 python3 -I scripts/apply-redesign.py
 python3 -I scripts/build-new-pages.py
+python3 -I scripts/build-city-pages.py
 python3 -I scripts/add-kitchen-preview.py
 python3 -I scripts/add-quote-prefill.py
 python3 -I scripts/add-product-tools.py
+python3 -I scripts/fix-missing-product-photos.py
 python3 -I scripts/apply-site-config.py
+python3 -I scripts/add-supplier-notes.py
 python3 -I scripts/add-gallery-descriptions.py
 python3 -I scripts/add-related-guides.py
 python3 -I scripts/build-seo.py

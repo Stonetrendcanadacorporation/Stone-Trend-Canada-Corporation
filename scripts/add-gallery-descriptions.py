@@ -16,8 +16,11 @@ used = set()
 
 def sub(m):
     fname = m.group(5)
-    for key, (title, desc) in data.items():
-        if fname.startswith(key):
+    matches = [k for k in data if fname.startswith(k)]
+    if matches:
+        key = max(matches, key=len)  # the longest key wins, so a file name that extends another key gets its own text
+        title, desc = data[key]
+        if True:
             used.add(key)
             return (m.group(1) + f' data-title="{html.escape(title, quote=True)}"' + m.group(3) + m.group(4) +
                     f'\n            <p class="gallery-desc" hidden>{html.escape(desc, quote=False)}</p>')

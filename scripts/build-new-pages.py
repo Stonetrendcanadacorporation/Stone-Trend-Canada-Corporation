@@ -144,7 +144,7 @@ def build_process():
               <p>Browse the collections, see the actual slab, and tell us what you like. A photo or a rough idea is enough to start. Estimates are free, and a complimentary in-home consultation is available.</p>
               <ul>
                 <li><strong>Material selection.</strong> Compare quartz, quartzite, marble, granite, porcelain, sintered stone, natural stone, onyx and travertine on our <a href="materials.html">materials page</a>. We help you weigh looks, care and where the stone will be used.</li>
-                <li><strong>Slab viewing.</strong> With natural stone we recommend seeing the actual slab, because colour and veining vary from slab to slab. Our office is at Unit 3, 795 Middlefield Rd in Scarborough, in association with Pandora Porcelain and Quartz. Showroom visits are by appointment only. Please contact us in advance to book your visit. <a href="index.html#contact">Get in touch</a> to arrange a time.</li>
+                <li><strong>Slab viewing.</strong> With natural stone we recommend seeing the actual slab, because colour and veining vary from slab to slab. Private showroom viewings are arranged by appointment, and we can also bring selected samples to your home. <a href="index.html?details=Request%20type%3A%20Private%20showroom%20viewing%0A#quote">Book a private viewing</a> or <a href="index.html?details=Request%20type%3A%20Complimentary%20in-home%20consultation%0A#quote">schedule a consultation</a>.</li>
               </ul>
             </li>
             <li>
@@ -340,6 +340,98 @@ def build_waterfall():
 
 
 # ---------------------------------------------------------------------------------------------------------------------
+# SLAB FABRICATION (customer-supplied / selected-elsewhere slabs)
+# ---------------------------------------------------------------------------------------------------------------------
+SLAB_FAQ_Q = "Can you fabricate a slab I selected from another supplier?"
+SLAB_FAQ_A = ("Absolutely. If you have already selected a slab through a stone supplier, showroom or manufacturer, our team can assist with sourcing "
+              "coordination, digital templating, custom fabrication and professional installation. Simply provide the supplier's name, material "
+              "selection, colour or product reference, and we will review your project requirements and prepare a personalized quotation.")
+
+
+def details_url(p, text):
+    return f"{p}index.html?details={urllib.parse.quote(text)}#quote"
+
+
+def build_slab_fabrication():
+    p = ""
+    prefill = details_url(p, "Request type: Fabricate a slab selected from another supplier\nSupplier name:\nMaterial and colour or product reference:\nProject (for example kitchen, island, vanity):\n")
+    body = f'''        {breadcrumb(p, [("Home", "index.html"), ("Services", "our-services.html"), ("Slab fabrication", None)])}
+        <div class="section-header" data-animate="fade-up">
+          <p class="eyebrow">Selected a slab elsewhere?</p>
+          <h1 class="catalogue-title">Stone Slab Fabrication in Toronto and the GTA</h1>
+          <p class="page-lede">Chosen your slab at a showroom, stone supplier or manufacturer? Stone Trend can template, fabricate and install it, from quartz slab cutting to custom stone fabrication for kitchens, islands, vanities and feature walls.</p>
+          <div class="btn-row"><a href="{prefill}" class="btn btn-cta">Request a quotation</a><a href="tel:+1-905-512-5163" class="btn btn-ghost">Call +1 (905) 512-5163</a></div>
+        </div>
+
+        <div class="material-guide service-guide">
+          <h2>{SLAB_FAQ_Q}</h2>
+          <p>{SLAB_FAQ_A}</p>
+          <p>Acceptance depends on the suitability and condition of the material, its availability and our assessment of the project, so we confirm those with you before fabrication is booked.</p>
+
+          <h2>How it works</h2>
+          <div class="services-grid material-guide-grid">
+            <div class="info-card"><h3>1. Share the details</h3><p>Tell us the supplier's name, the material, and the colour or product reference. Add your layout, drawings or photos if you have them.</p></div>
+            <div class="info-card"><h3>2. We review the project</h3><p>We look at the material, the slab size, your layout and the application, and tell you plainly if anything needs attention.</p></div>
+            <div class="info-card"><h3>3. Personalized quotation</h3><p>You receive a quotation for fabrication and installation written around your project, with the options explained.</p></div>
+            <div class="info-card"><h3>4. Sourcing and templating</h3><p>We coordinate with the supplier where needed. Once your cabinets are in, we measure on site and prepare a digital template.</p></div>
+            <div class="info-card"><h3>5. Fabrication and installation</h3><p>The slab is cut, edged and finished to your template, then installed by our team.</p></div>
+          </div>
+
+          <h2>What we fabricate from a selected slab</h2>
+          <ul>
+            <li><a href="kitchen-countertops.html">Kitchen countertops</a> and <a href="waterfall-islands.html">waterfall islands</a></li>
+            <li><a href="kitchen-backsplashes.html">Full-height backsplashes</a> cut from the same slab as the counter</li>
+            <li><a href="bathroom-vanities.html">Bathroom vanity tops</a> and <a href="porcelain-shower-walls.html">shower walls</a></li>
+            <li><a href="fireplace-surrounds.html">Fireplace surrounds</a> and <a href="feature-walls.html">feature walls</a></li>
+            <li>Countertop fabrication from selected slabs for <a href="commercial-tenders.html">commercial projects</a></li>
+          </ul>
+
+          <h2>Slabs from brands and suppliers we know</h2>
+          <p>We regularly work with slabs from leading Canadian and international manufacturers and suppliers. If your slab comes from one of them, we are already familiar with how it is supplied, and we can often help source it, subject to availability.</p>
+          <div class="services-grid material-guide-grid">
+            <div class="info-card"><h3>Quartz</h3><p>Caesarstone, Cambria, Silestone, HanStone, MSI Q Quartz, Vicostone, TCE Stone, Quartex Surfaces, Unistone, Viatera, Wilsonart and Lucent Quartz. For <a href="quartz-slabs.html">quartz slab cutting and installation</a>, including Caesarstone fabrication and installation.</p></div>
+            <div class="info-card"><h3>Natural stone</h3><p>Ciot, Marble Trend, Olympia Tile + Stone and Stone Tile International. We fabricate <a href="marble-slabs.html">marble</a>, <a href="granite-slabs.html">granite</a> and <a href="quartzite-slabs.html">quartzite</a>, including Ciot slab fabrication.</p></div>
+            <div class="info-card"><h3>Porcelain and sintered stone</h3><p>Dekton, Neolith, Laminam, SapienStone, Florim, Anatolia, K Stone, Ikonyx, Caesarstone Porcelain and Pandora Porcelain and Quartz. See <a href="porcelain-slabs.html">porcelain</a> and <a href="sintered-stone-slabs.html">sintered stone</a>.</p></div>
+            <div class="info-card"><h3>Solid surface</h3><p>Corian and Wilsonart surfaces, subject to availability and the suitability of the product for your project.</p></div>
+          </div>
+          <p class="small">Stone Trend is an independent stone fabricator and installer. Brand names belong to their respective owners. Slab availability varies by supplier and project.</p>
+
+          <h2>What we assess before we accept a slab</h2>
+          <ul>
+            <li><strong>Suitability.</strong> Whether the material suits the application. A thin porcelain sheet, a soft marble and a dense quartz each need different handling.</li>
+            <li><strong>Condition.</strong> Chips, cracks, fissures and finish, checked before cutting begins. Natural stone in particular varies from slab to slab.</li>
+            <li><strong>Quantity and size.</strong> Whether the slab or slabs cover your layout, with seams and veining planned in advance.</li>
+            <li><strong>Availability.</strong> Whether the slab is reserved for you and when it can be delivered to our shop.</li>
+            <li><strong>Project requirements.</strong> Edge profile, cutouts, waterfall panels and building or site access.</li>
+          </ul>
+
+          <h2>Slab fabrication questions</h2>
+          <div class="faq-lite">
+            <details><summary>{SLAB_FAQ_Q}</summary><p>{SLAB_FAQ_A} Acceptance depends on the suitability and condition of the material, its availability and our assessment of the project.</p></details>
+            <details><summary>What do I need to send you?</summary><p>The supplier's name, the material, the colour or product reference, and the type of project. A layout, drawings or photos of your space help us quote accurately. If you only have a photo of the slab, send that and we will help you identify it.</p></details>
+            <details><summary>Can you source the slab for me instead?</summary><p>Yes. If you have not bought yet, we can help you choose and source a slab through suppliers we work with, subject to availability. See our <a href="materials.html">material catalogues</a> and <a href="index.html#brands">brands and suppliers</a>.</p></details>
+            <details><summary>What if my slab has a crack or flaw?</summary><p>Tell us before fabrication. We inspect the slab, explain what we see, and discuss options with you, which may include planning cuts around the flaw or speaking to the supplier. Some defects mean a slab is not suitable, and we will say so.</p></details>
+            <details><summary>How many slabs do I need?</summary><p>It depends on your layout, the slab size, the pattern and how many seams you are comfortable with. Send us your measurements and we will review the layout before you buy, so you do not order too little or too much.</p></details>
+            <details><summary>Does the manufacturer warranty still apply?</summary><p>Manufacturer warranties are set by the manufacturer, and their terms may depend on who fabricates and installs the product. Check the warranty with your supplier before you proceed. Stone Trend offers written warranty agreements for residential projects, and the terms are outlined in your individual agreement.</p></details>
+            <details><summary>Can I see slabs in person first?</summary><p>Yes. We arrange <a href="{details_url(p, "Request type: Private showroom viewing\n")}">private showroom viewings by appointment</a>, and we can bring samples to your home with a <a href="{details_url(p, "Request type: Complimentary in-home consultation\n")}">complimentary in-home consultation</a>.</p></details>
+          </div>
+
+          <h2>Related</h2>
+          <ul class="related-list">
+            <li><a href="kitchen-countertops.html">Kitchen countertops and the cost estimator</a></li>
+            <li><a href="materials.html">All materials</a></li>
+            <li><a href="our-process.html">Our process</a></li>
+            <li><a href="areas-we-service.html">Areas we service</a></li>
+          </ul>
+{cta_band(p, "Bring us your slab selection", "Send the supplier, the material and the colour or product reference. We will review your project and prepare a personalized quotation.", None, "Request a quotation").replace(quote_url(p, None), prefill)}
+        </div>'''
+    return page("stone-slab-fabrication-toronto.html",
+                "Stone Slab Fabrication Toronto | Customer-Supplied Slabs | Stone Trend",
+                "Selected a slab elsewhere? Stone Trend offers stone slab fabrication in Toronto and the GTA: sourcing coordination, digital templating, cutting and installation.",
+                body, p, "slab-fabrication", "service")
+
+
+# ---------------------------------------------------------------------------------------------------------------------
 # OUTDOOR KITCHENS
 # ---------------------------------------------------------------------------------------------------------------------
 def build_outdoor():
@@ -494,7 +586,8 @@ def build_services():
             "Amenity and back-of-house areas", "Phased and multi-site installation programs"]),
         card("Slab Supply &amp; Materials", "Direct slab sourcing, with maintained inventory and additional sourcing to support project requirements.", [
             "Quartz, quartzite, granite, marble, and porcelain selections", "Stocked slabs and custom-ordered materials",
-            "Sample and mock-up coordination", "Material selection aligned with project scope"]),
+            "Sample and mock-up coordination", "Material selection aligned with project scope",
+            '<a href="stone-slab-fabrication-toronto.html">Fabrication from slabs selected through another supplier</a>']),
         card("Custom Fabrication", "Custom stone fabrication for detailed architectural applications.", [
             "Complex edge profiles and mitred waterfalls", "Integrated sinks and specialty cutouts",
             "CNC and waterjet cutting", "Hand finishing and quality review"]),
@@ -576,7 +669,8 @@ def build_services():
           <p>Share upcoming work, request material information, or schedule a project review with our team.</p>
           <div class="services-grid material-guide-grid">
             <div class="info-card"><h3>General Inquiries</h3><p>Email: <a href="mailto:info@stonetrendcanada.com">info@stonetrendcanada.com</a><br>Phone: <a href="tel:+1-905-512-5163">+1 (905) 512-5163</a></p></div>
-            <div class="info-card"><h3>Office</h3><p>Stone Trend Canada Corporation<br>In association with Pandora Porcelain and Quartz<br>Unit 3, 795 Middlefield Rd<br>Scarborough, ON M1V 2T9</p><p>Showroom visits are by appointment only. Please contact us in advance to book your visit.</p></div>
+            <div class="info-card"><h3>Private Showroom Appointments</h3><p>Experience our stone collections in person through a personalized showroom appointment. Our team will coordinate your visit, assist with slab selection and help you explore materials suited to your project.</p><p>Showroom locations and appointment details are provided upon booking.</p><p><a href="index.html?details=Request%20type%3A%20Private%20showroom%20viewing%0A#quote">Book a Private Viewing &rarr;</a></p></div>
+            <div class="info-card"><h3>Complimentary In-Home Consultations</h3><p>Explore our materials from the comfort of your home. We bring selected samples directly to you, review your space and provide personalized recommendations for your renovation.</p><p><a href="index.html?details=Request%20type%3A%20Complimentary%20in-home%20consultation%0A#quote">Schedule a Consultation &rarr;</a></p></div>
             <div class="info-card"><h3>Store Hours</h3><p>Monday: 10 am - 6 pm<br>Tuesday: 10 am - 6 pm<br>Wednesday: 10 am - 6 pm<br>Thursday: 10 am - 6 pm<br>Friday: 10 am - 6 pm<br>Saturday: 10 am - 5 pm<br>Sunday: Closed</p></div>
           </div>
 {cta_band(p, "Ready to start your project?", "Share your measurements, layouts and project details and our team will get back to you.")}
@@ -1126,7 +1220,7 @@ def build_cabinet_catalogue():
             <details><summary>Can I get a style or colour that is not shown?</summary><p>These {n} are a starting point. Tell us what you have in mind through the quote form and we will confirm what is available for your kitchen.</p></details>
             <details><summary>Do you do cabinets for bathrooms, pantries and laundry rooms?</summary><p>The collection includes vanity, pantry and laundry room styles. Choose Cabinetry in the quote form and tell us which room you are planning.</p></details>
             <details><summary>How much do kitchen cabinets cost?</summary><p>Every kitchen is different, so we quote each project individually. We review your layout and send a proposal.</p></details>
-            <details><summary>Where do you work?</summary><p>Our office is at Unit 3, 795 Middlefield Rd, Scarborough. Showroom visits are by appointment only. Please contact us in advance to book your visit. We serve Toronto and the GTA, including Markham. See <a href="areas-we-service.html">areas we service</a>.</p></details>
+            <details><summary>Where do you work, and can I see slabs in person?</summary><p>We serve Toronto, Scarborough, the rest of the GTA and communities across Ontario. See <a href="areas-we-service.html">areas we service</a>. Private showroom viewings and complimentary in-home consultations are arranged by appointment, and the showroom location is shared when you book. <a href="index.html?details=Request%20type%3A%20Private%20showroom%20viewing%0A#quote">Book a private viewing</a>.</p></details>
           </div>
 {band}
         </div>'''
@@ -1149,6 +1243,7 @@ def main():
     build_edges()
     build_waterfall()
     build_outdoor()
+    build_slab_fabrication()
     build_cabinet_service()
     build_services()
     build_journal()
