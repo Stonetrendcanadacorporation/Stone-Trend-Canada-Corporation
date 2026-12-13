@@ -134,14 +134,14 @@ def build_process():
           <p class="eyebrow">Our process</p>
           <h1 class="catalogue-title">How Stone Trend Works, From Slab to Installation</h1>
           <p class="page-lede">Four steps to a new counter. Here is what happens inside each one, so you know what to expect before you start.</p>
-          <div class="btn-row"><a href="{quote_url(p)}" class="btn btn-cta">Request a quote</a></div>
+          <div class="btn-row"><a href="{quote_url(p)}" class="btn btn-cta">Get a Free Estimate</a></div>
         </div>
 
         <div class="material-guide service-guide">
           <ol class="process-list">
             <li>
               <h3>Pick your stone</h3>
-              <p>Browse the collections, see the actual slab, and tell us what you like. A photo or a rough idea is enough to start.</p>
+              <p>Browse the collections, see the actual slab, and tell us what you like. A photo or a rough idea is enough to start. Estimates are free, and a complimentary in-home consultation is available.</p>
               <ul>
                 <li><strong>Material selection.</strong> Compare quartz, quartzite, marble, granite, porcelain, sintered stone, natural stone, onyx and travertine on our <a href="materials.html">materials page</a>. We help you weigh looks, care and where the stone will be used.</li>
                 <li><strong>Slab viewing.</strong> With natural stone we recommend seeing the actual slab, because colour and veining vary from slab to slab. Our office is at Unit 3, 795 Middlefield Rd in Scarborough, in association with Pandora Porcelain and Quartz. Showroom visits are by appointment only. Please contact us in advance to book your visit. <a href="index.html#contact">Get in touch</a> to arrange a time.</li>
@@ -149,15 +149,15 @@ def build_process():
             </li>
             <li>
               <h3>Measure</h3>
-              <p>We review your layout and send a proposal. Before fabrication, we template your space on site.</p>
+              <p>We review your layout and send a transparent quotation. Before fabrication, we digitally template your space on site, and a dedicated project coordinator keeps you informed.</p>
               <ul>
-                <li><strong>Quotation.</strong> Share your plans or drawings and tell us the material and the rooms involved. Your proposal comes with a schedule.</li>
-                <li><strong>Measurements and templating.</strong> Once the cabinets are installed, we measure on site and create an accurate template of your countertops. We also confirm the details that make a countertop feel custom: edge profile, sink and cooktop cutouts, thickness, and where the seams fall.</li>
+                <li><strong>Quotation.</strong> Share your plans or drawings and tell us the material and the rooms involved. Your quotation is personalized and transparent, and it comes with a schedule.</li>
+                <li><strong>Measurements and templating.</strong> Once the cabinets are installed, we measure on site and use digital templating to create an accurate template of your countertops. We also confirm the details that make a countertop feel custom: edge profile, sink and cooktop cutouts, thickness, and where the seams fall.</li>
               </ul>
             </li>
             <li>
               <h3>Cut and finish</h3>
-              <p>Your slab is laid out digitally, cut on CNC and waterjet machines, and finished by hand.</p>
+              <p>Fabricated in-house: your slab is laid out digitally, cut on CNC and waterjet machines, and finished by hand.</p>
               <ul>
                 <li><strong>Digital slab layout.</strong> We plan seam locations and vein direction before any cutting, so the finished countertop flows naturally.</li>
                 <li><strong>CNC fabrication and waterjet cutting.</strong> Each piece is cut to your template, with cutouts for sinks, cooktops and faucets made to your fixture specifications.</li>
@@ -166,7 +166,7 @@ def build_process():
             </li>
             <li>
               <h3>Install</h3>
-              <p>We deliver, install and review the finished work with you. Then you cook.</p>
+              <p>Our professional installers deliver and install, then review the finished work with you. Then you cook.</p>
               <ul>
                 <li><strong>Delivery and installation.</strong> Our installers set and level the countertops and seal them where the material requires it.</li>
                 <li><strong>Final review.</strong> We walk through the finished work with you, and explain how to care for your stone.</li>
@@ -189,7 +189,7 @@ def build_process():
             <li><a href="journal/how-countertop-templating-works.html">How countertop templating works</a></li>
             <li><a href="index.html#faq">Frequently asked questions</a></li>
           </ul>
-{cta_band(p, "Ready to start?", "Send us your layout or drawings and we will help you choose the right material and prepare a proposal for supply, fabrication and installation.")}
+{cta_band(p, "Ready to start?", "Send us your layout or drawings for a free estimate, and we will help you choose the right material and prepare a proposal for supply, fabrication and installation.", label="Get a Free Estimate")}
         </div>'''
     return page("our-process.html",
                 "Our Process: From Slab Selection to Installation | Stone Trend",
@@ -473,11 +473,12 @@ def build_services():
             '<a href="fireplace-surrounds.html">Fireplace surrounds</a> and <a href="feature-walls.html">accent walls</a>',
             '<a href="bathroom-vanities.html">Bathroom vanities</a> and <a href="porcelain-shower-walls.html">porcelain shower walls</a>',
             '<a href="tile-flooring.html">Flooring</a> and <a href="kitchen-backsplashes.html">backsplash</a> installations',
-            'Outdoor kitchens and exterior applications']),
+            'Outdoor kitchens and exterior applications',
+            'Free estimates, complimentary in-home consultations and written warranty agreements for residential projects']),
         card("Commercial Projects", "Stone fabrication and installation for hospitality, retail, office, institutional, and mixed-use developments.", [
             "Restaurant kitchens and bar installations", "Lobbies, reception desks, and feature walls",
             "Amenity and back-of-house areas", "Phased and multi-site installation programs"]),
-        card("Slab Supply &amp; Materials", "Maintained slab inventory with additional sourcing to support project requirements.", [
+        card("Slab Supply &amp; Materials", "Direct slab sourcing, with maintained inventory and additional sourcing to support project requirements.", [
             "Quartz, quartzite, granite, marble, and porcelain selections", "Stocked slabs and custom-ordered materials",
             "Sample and mock-up coordination", "Material selection aligned with project scope"]),
         card("Custom Fabrication", "Custom stone fabrication for detailed architectural applications.", [
