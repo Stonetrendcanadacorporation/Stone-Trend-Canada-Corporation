@@ -115,7 +115,6 @@ def footer_links_html(p):
             f'          <a href="{p}index.html#quote">Start a project</a>\n'
             f'          <a href="{p}privacy-policy.html">Privacy policy</a>\n'
             f'          <a href="{p}terms-and-conditions.html">Terms &amp; conditions</a>\n'
-            f'          <a href="{p}pay-invoice.html">Pay invoice</a>\n'
             "        </div>")
 
 
