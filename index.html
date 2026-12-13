@@ -183,11 +183,12 @@ main{position:relative;z-index:1}
 .hint i{width:22px;height:34px;border:1.5px solid var(--gold2);border-radius:12px;position:relative}
 .hint i::after{content:"";position:absolute;left:50%;top:6px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--gold);animation:wheel 1.8s infinite}
 @keyframes wheel{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(10px)}}
-.beat{min-height:130svh;display:flex;align-items:center}
-.beat.r{justify-content:flex-end}
-.card{background:rgba(8,9,9,.66);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-top-color:var(--goldline);border-radius:22px;padding:clamp(22px,4vw,38px);max-width:460px}
-.card h2{font-size:clamp(36px,5vw,58px)}
-.card p{margin:14px 0 0;color:#DCD6CC}
+.beat{min-height:120svh;display:flex;align-items:flex-end}
+.beat.r{justify-content:flex-start}
+@media(min-width:760px){.beat.r{justify-content:flex-end}}
+.card{margin-bottom:13svh;max-width:330px;padding:8px 24px 8px 14px;border-left:2px solid var(--goldline);background:linear-gradient(90deg,rgba(8,9,9,.66),rgba(8,9,9,.38) 72%,rgba(8,9,9,0));border-radius:0 12px 12px 0;text-shadow:0 1px 14px rgba(0,0,0,.9),0 0 3px rgba(0,0,0,.6)}
+.card h2{font-size:clamp(19px,2.1vw,24px);line-height:1.2}
+.card p{margin:6px 0 0;color:#DCD6CC;font-size:13.5px;line-height:1.5}
 </style>
 <main id="top">
   <section class="hero pad">
