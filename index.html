@@ -88,14 +88,15 @@ html[data-theme="light"] .fcol summary,html[data-theme="light"] .fcol summary::a
 <a class="skip" href="#materials">Skip to materials</a>
 
 <style>
-#stage{position:absolute;inset:0;overflow:hidden;border-radius:26px;border:1px solid var(--goldline);background:radial-gradient(ellipse at 50% 70%,#17140f 0%,#080909 60%);box-shadow:0 36px 90px rgba(0,0,0,.6),0 0 70px rgba(201,173,114,.10);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color .25s,box-shadow .25s}
+#stage{position:absolute;inset:0;overflow:hidden;border-radius:26px;border:1px solid var(--goldline);background:radial-gradient(ellipse at 50% 70%,#17140f 0%,#080909 60%);box-shadow:0 36px 90px rgba(0,0,0,.6),0 0 70px rgba(201,173,114,.10);cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;transition:border-color .25s,box-shadow .25s}
 #stage:not(.open):hover{border-color:var(--gold);box-shadow:0 36px 90px rgba(0,0,0,.6),0 0 90px rgba(201,173,114,.2)}
 #stage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:42%;background:linear-gradient(to top,rgba(8,9,9,.8),rgba(8,9,9,0));pointer-events:none;transition:opacity .3s}
 #stage.open::after{opacity:0}
 #c{width:100%;height:100%;display:block}
-#fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s}
+#fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s;pointer-events:none}
 .no3d #c{display:none}.no3d #fallback{opacity:1}
-.no3d #stage{cursor:default}.no3d .vgo,.no3d .vtag{display:none}
+.no3d #stage{cursor:default;touch-action:auto}
+#stage.dragging:not(.open){cursor:grabbing}.no3d .vgo,.no3d .vtag{display:none}
 #stage.open{position:fixed;z-index:70;border-radius:0;border:0;box-shadow:none;cursor:default;touch-action:none;overscroll-behavior:contain}
 #stage.moving{transition:top .55s cubic-bezier(.2,.7,.2,1),left .55s cubic-bezier(.2,.7,.2,1),width .55s cubic-bezier(.2,.7,.2,1),height .55s cubic-bezier(.2,.7,.2,1),border-radius .55s}
 html.vopen,html.vopen body{overflow:hidden}
@@ -245,7 +246,7 @@ main{position:relative}
       <div id="stage" role="group" aria-label="Interactive 3D kitchen">
         <canvas id="c" aria-hidden="true"></canvas>
         <img id="fallback" src="images/redesign/white-quartz-kitchen-island-brass-stools-pendant-lights.webp" alt="White quartz kitchen island with brass bar stools and pendant lights" width="768" height="576">
-        <p class="vtag" aria-hidden="true"><i></i><span><em>Interactive </em>3D kitchen</span></p>
+        <p class="vtag" aria-hidden="true"><i></i><span>Drag to explore<em> in 3D</em></span></p>
         <button type="button" class="vgo" id="vgo" aria-label="View it: open the interactive 3D kitchen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>View it</button>
         <div class="vui" id="vui" hidden>
           <div class="vrail"><span>Walk in</span><input class="vr" id="vr" type="range" min="0" max="2" step="0.001" value="0" aria-label="Walk through the kitchen, then look around"><span>Look around</span></div>
@@ -1174,7 +1175,7 @@ try{
   const V=(x,y,z)=>new T.Vector3(x,y,z);
   const P=new T.CatmullRomCurve3([V(11,5.2,24),V(5,3,13),V(0,1.75,5),V(0,1.65,-1.4),V(2.3,1.6,-4.4),V(1.25,1.38,-6.1)]);
   const LK=new T.CatmullRomCurve3([V(-3.4,2.3,-3.4),V(-2,1.8,-4),V(0,1.5,-7),V(0,1.25,-9),V(0,1,-8.2),V(0,.92,-7.7)]);
-  let tc=0,tg=0,ob=0,obT=0,vT=0,open=false,auto=false,touched=false,inView=true,lastF=null,fin=0;
+  let tc=0,tg=0,ob=0,obT=0,vT=0,open=false,auto=false,touched=false,inView=true,lastF=null,fin=0,iT=0,obI=0,idleTouched=false;
   const stg=$('#stage'),slot=$('.vslot'),vui=$('#vui'),vgo=$('#vgo'),vx=$('#vx'),vr=$('#vr'),vhint=$('#vhint'),vpick=$('#vpick'),capEls=[...document.querySelectorAll('#stage .wcap')];
   const CAPS=[[.08,.46],[.50,.88]];
   const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
@@ -1185,7 +1186,8 @@ try{
   new ResizeObserver(size).observe(cv);size();
   new IntersectionObserver(es=>{inView=es[0].isIntersecting},{rootMargin:'120px'}).observe(slot);
 
-  // The kitchen sits in a framed square. Nothing here captures the page scroll until the visitor presses "View it".
+  // The kitchen sits in a framed square. A finger or mouse dragging on the square moves the kitchen in place (up/down walks, left/right looks around);
+  // the page scrolls normally everywhere outside it, and a drag that runs past the end of the walk carries on scrolling the page. "View it" opens it full screen.
   const FULL='top:0;left:0;width:100vw;height:100vh;height:100dvh;';
   const boxOf=r=>'top:'+r.top+'px;left:'+r.left+'px;width:'+r.width+'px;height:'+r.height+'px;';
   const focusables=()=>[...stg.querySelectorAll('button,a[href],input')].filter(e=>getComputedStyle(e).visibility!=='hidden'&&e.getClientRects().length);
@@ -1203,7 +1205,7 @@ try{
   };
   const closeV=instant=>{
     if(!open)return;
-    open=false;auto=false;clearTimeout(fin);
+    open=false;auto=false;clearTimeout(fin);iT=0;obI=0;idleTouched=false;
     vui.hidden=true;document.documentElement.classList.remove('vopen');
     stg.setAttribute('role','group');stg.removeAttribute('aria-modal');
     capEls.forEach(el=>{el.style.opacity=0;el._o=0});vpick.classList.remove('on');vpick._on=false;
@@ -1212,14 +1214,25 @@ try{
       stg.style.cssText=FULL;void stg.offsetWidth;
       stg.classList.add('moving');stg.style.cssText=boxOf(slot.getBoundingClientRect());fin=setTimeout(done,620)}
   };
-  stg.addEventListener('click',e=>{if(open){if(e.target.closest('a[href^="#"]'))closeV(true);return}openV()});
+  stg.addEventListener('click',e=>{if(open){if(e.target.closest('a[href^="#"]'))closeV(true);return}if(e.target.closest('#vgo'))openV()});
   vx.addEventListener('click',e=>{e.stopPropagation();closeV()});
   vr.addEventListener('input',()=>{auto=false;touched=true;vT=+vr.value});
   stg.addEventListener('wheel',e=>{if(!open)return;e.preventDefault();input(e.deltaY*(e.deltaMode===1?32:1)/1300)},{passive:false});
-  let drag=null;
-  stg.addEventListener('pointerdown',e=>{if(!open||e.target.closest('button,a,input,.pick'))return;drag=e.clientY;try{stg.setPointerCapture(e.pointerId)}catch(_){}});
-  stg.addEventListener('pointermove',e=>{if(drag===null)return;input(-(e.clientY-drag)/620);drag=e.clientY});
-  const endDrag=()=>{drag=null};stg.addEventListener('pointerup',endDrag);stg.addEventListener('pointercancel',endDrag);
+  let drag=null;const PXU=300;
+  const endDrag=()=>{drag=null;stg.classList.remove('dragging')};
+  stg.addEventListener('pointerdown',e=>{
+    if(e.target.closest('button,a,input,.pick')||(e.pointerType==='mouse'&&e.button!==0))return;
+    if(!open&&document.documentElement.classList.contains('no3d'))return;
+    drag={x:e.clientX,y:e.clientY};stg.classList.add('dragging');try{stg.setPointerCapture(e.pointerId)}catch(_){}});
+  stg.addEventListener('pointermove',e=>{
+    if(!drag)return;
+    const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;
+    if(open){input(-dy/620);return}
+    idleTouched=true;
+    const n=iT-dy/PXU;iT=clamp(n,0,1);
+    const over=(n-iT)*PXU;if(over)window.scrollBy(0,over);
+    obI=clamp(obI+dx/420,-.5,.5)});
+  stg.addEventListener('pointerup',endDrag);stg.addEventListener('pointercancel',endDrag);stg.addEventListener('lostpointercapture',endDrag);
   document.addEventListener('keydown',e=>{
     if(!open)return;
     if(e.key==='Escape'){e.preventDefault();closeV();return}
@@ -1235,7 +1248,7 @@ try{
   const loop=now=>{
     const dt=Math.min(.1,(now-tl)/1000);tl=now;
     if(open){if(auto){vT=Math.min(1,vT+dt*.13);if(vT>=1)auto=false}tg=Math.min(1,vT);obT=Math.max(0,vT-1)}
-    else{tg=RM?.02:.02+.014*Math.sin(now*.0005);obT=0}
+    else{const sw=idleTouched||RM?0:.014*Math.sin(now*.0005);tg=.02+iT*.98+sw;obT=obI}
     const k=1-Math.pow(.93,dt*60);tc+=(tg-tc)*k;ob+=(obT-ob)*k;
     if(open){
       capEls.forEach((el,i)=>{const o=Math.round(capOp(tc,CAPS[i][0],CAPS[i][1],.07)*100)/100;if(el._o!==o){el._o=o;el.style.opacity=o;el.style.transform='translateY('+((1-o)*12).toFixed(1)+'px)'}});
@@ -1244,7 +1257,7 @@ try{
       if(document.activeElement!==vr)vr.value=vT.toFixed(3);
     }
     P.getPoint(clamp(tc,0,1),pos);LK.getPoint(clamp(tc,0,1),look);
-    if(ob>0){off.copy(pos).sub(look).applyAxisAngle(up,-ob*1.05);pos.copy(look).add(off)}
+    if(Math.abs(ob)>.0005){off.copy(pos).sub(look).applyAxisAngle(up,-ob*1.05);pos.copy(look).add(off)}
     cam.position.copy(pos);cam.lookAt(look);
     if(!RM){stars.rotation.y=now*.000004;trees.forEach((t,i)=>t.rotation.z=Math.sin(now*.0006+i)*.012)}
     if(open||inView||frames<2){R.render(S,cam);frames++}
