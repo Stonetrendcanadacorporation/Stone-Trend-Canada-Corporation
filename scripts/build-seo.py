@@ -61,8 +61,8 @@ HOME_LD = {
     "address": {"@type": "PostalAddress", "streetAddress": "40 West Beaver Creek Rd", "addressLocality": "Richmond Hill",
                 "addressRegion": "ON", "postalCode": "L4B 3K1", "addressCountry": "CA"},
     "openingHoursSpecification": [
-        {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "10:00", "closes": "18:00"},
-        {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "10:00", "closes": "17:00"},
+        {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:00", "closes": "17:00"},
+        {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "15:00"},
     ],
     "areaServed": AREA,
 }
