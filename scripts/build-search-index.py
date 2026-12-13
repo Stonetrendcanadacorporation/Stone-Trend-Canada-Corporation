@@ -39,6 +39,7 @@ PAGE_KEYWORDS = {
     "sinks.html": "sinks kitchen sink undermount bathroom sink accessories faucets",
     "kitchen-countertops.html": "kitchen countertops counters island quote install",
     "waterfall-islands.html": "waterfall island kitchen island mitred edge cascade",
+    "kitchen-cabinets.html": "kitchen cabinets cabinetry service door styles finishes colours quote",
     "kitchen-cabinet-styles.html": "kitchen cabinets cabinetry doors shaker slab fluted styles colours finishes",
     "bathroom-vanities.html": "bathroom vanity vanities countertop sink basin",
     "kitchen-backsplashes.html": "backsplash full height splash back wall behind range",
@@ -143,11 +144,11 @@ def main():
         kind = "m" if f.name in {"quartz-slabs.html", "quartzite-slabs.html", "marble-slabs.html", "granite-slabs.html",
                                  "porcelain-slabs.html", "sintered-stone-slabs.html", "natural-stone-slabs.html",
                                  "onyx-gemstone-slabs.html", "travertine-slabs.html", "sinks.html", "materials.html"} else "p"
-        if f.name in {"kitchen-countertops.html", "waterfall-islands.html", "kitchen-cabinet-styles.html", "bathroom-vanities.html",
+        if f.name in {"kitchen-countertops.html", "waterfall-islands.html", "kitchen-cabinets.html", "kitchen-cabinet-styles.html", "bathroom-vanities.html",
                       "kitchen-backsplashes.html", "porcelain-shower-walls.html", "fireplace-surrounds.html", "feature-walls.html",
                       "tile-flooring.html", "outdoor-kitchens.html", "our-services.html"}:
             kind = "v"
-        name = {"materials.html": "All materials", "our-services.html": "All services", "kitchen-cabinet-styles.html": "Kitchen cabinet styles",
+        name = {"materials.html": "All materials", "our-services.html": "All services", "kitchen-cabinets.html": "Kitchen cabinets", "kitchen-cabinet-styles.html": "Kitchen cabinet styles",
                 "quartz-slabs.html": "Quartz slabs", "quartzite-slabs.html": "Quartzite slabs", "marble-slabs.html": "Marble slabs",
                 "granite-slabs.html": "Granite slabs", "porcelain-slabs.html": "Porcelain slabs and tiles",
                 "sintered-stone-slabs.html": "Sintered stone slabs", "natural-stone-slabs.html": "Natural stone slabs",

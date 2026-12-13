@@ -18,7 +18,7 @@ NAV_GROUPS = [
         ("Travertine", "travertine-slabs.html"), ("Sinks &amp; Accessories", "sinks.html")]),
     ("Services", [
         ("Kitchen Countertops", "kitchen-countertops.html"), ("Waterfall Islands", "waterfall-islands.html"),
-        ("Kitchen Cabinets", "kitchen-cabinet-styles.html"), ("Bathroom Vanities", "bathroom-vanities.html"), ("Kitchen Backsplashes", "kitchen-backsplashes.html"),
+        ("Kitchen Cabinets", "kitchen-cabinets.html"), ("Bathroom Vanities", "bathroom-vanities.html"), ("Kitchen Backsplashes", "kitchen-backsplashes.html"),
         ("Porcelain Shower Walls", "porcelain-shower-walls.html"), ("Fireplace Surrounds", "fireplace-surrounds.html"),
         ("Feature Walls &amp; Cladding", "feature-walls.html"), ("Tile Flooring", "tile-flooring.html"),
         ("Outdoor Kitchens", "outdoor-kitchens.html"), ("All Services", "our-services.html")]),
@@ -49,7 +49,7 @@ FOOT_COLS = [
         ("Bathroom Vanities", "bathroom-vanities.html"), ("Kitchen Backsplashes", "kitchen-backsplashes.html"),
         ("Porcelain Shower Walls", "porcelain-shower-walls.html"), ("Fireplaces", "fireplace-surrounds.html"),
         ("Feature Walls &amp; Cladding", "feature-walls.html"), ("Tile Flooring", "tile-flooring.html"),
-        ("Outdoor Kitchens", "outdoor-kitchens.html"), ("Kitchen Cabinets", "kitchen-cabinet-styles.html"),
+        ("Outdoor Kitchens", "outdoor-kitchens.html"), ("Kitchen Cabinets", "kitchen-cabinets.html"),
         ("All Services", "our-services.html")]),
     ("Company", [
         ("About Stone Trend", "index.html#about"), ("Our Process", "our-process.html"),

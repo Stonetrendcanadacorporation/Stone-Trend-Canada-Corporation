@@ -385,6 +385,74 @@ def build_outdoor():
 
 
 # ---------------------------------------------------------------------------------------------------------------------
+# KITCHEN CABINETS (service page; the 50-style catalogue lives under Cabinets in the menu)
+# ---------------------------------------------------------------------------------------------------------------------
+FEATURED_CABS = ["collingwood-warm-white-shaker-cabinets", "muskoka-rift-white-oak-slab-cabinets",
+                 "annex-walnut-fluted-island-cabinets", "credit-navy-blue-shaker-cabinets"]
+
+
+def build_cabinet_service():
+    p = ""
+    by_slug = {c["slug"]: c for c in CABS}
+    cards = "\n            ".join(cab_card(p, by_slug[s], data=False) for s in FEATURED_CABS if s in by_slug)
+    n = len(CABS)
+    body = f'''        {breadcrumb(p, [("Home", "index.html"), ("Services", "index.html#services"), ("Kitchen Cabinets", None)])}
+        <div class="section-header" data-animate="fade-up">
+          <p class="eyebrow">Kitchen cabinets</p>
+          <h1 class="catalogue-title">Kitchen Cabinets in Toronto and the GTA</h1>
+          <p class="page-lede">Complete your kitchen with cabinetry and stone surfaces designed to work together. We help you choose the door style, finish and colour, then plan the countertop around them.</p>
+          <div class="btn-row"><a href="{quote_url(p, "Cabinetry")}" class="btn btn-cta">Request a quote</a><a href="kitchen-cabinet-styles.html" class="btn btn-outline">Browse cabinet styles</a></div>
+        </div>
+        <figure class="hero-photo">
+          {img(p, "images/redesign/white-kitchen-cabinets-black-zebra-quartz-countertop.webp", "White high-gloss kitchen cabinets with a black zebra quartz island countertop veined in white", 768, 576, lazy=False)}
+        </figure>
+
+        <div class="material-guide service-guide">
+          <h2>Cabinets and stone, planned together</h2>
+          <p>Cabinets and countertops are the two largest surfaces in a kitchen, and people notice them together. Choosing them at the same time means colour, veining and hardware work as one design, instead of being matched afterwards.</p>
+
+          <h2>Door styles</h2>
+          <div class="services-grid material-guide-grid">
+            <div class="info-card"><h3>Shaker and slim shaker</h3><p>A flat frame around a recessed centre panel. Slim shaker keeps the same idea with a narrower frame, so the doors look cleaner.</p></div>
+            <div class="info-card"><h3>Slab</h3><p>A single flat panel with no frame. Slab doors suit modern kitchens and show off wood grain well.</p></div>
+            <div class="info-card"><h3>Fluted and reeded</h3><p>Vertical rounded ridges across the door. Popular on islands, pantries and bathroom vanities.</p></div>
+            <div class="info-card"><h3>Inset, glass-front and traditional</h3><p>Inset doors sit inside the frame for a furniture look. Glass-front uppers break up a long run, and raised panel or arch doors suit classic kitchens.</p></div>
+          </div>
+
+          <h2>Finishes and colours</h2>
+          <p>Painted cabinets give you the widest colour choice, from white and greige to navy, green and black. Natural wood, such as white oak, walnut or ash, shows its grain and brings warmth. Two-tone kitchens mix two finishes, most often a darker colour or wood on the base and a lighter colour above.</p>
+
+          <h2>What we plan with you</h2>
+          <ul>
+            <li>Door style, finish, colour and hardware, compared against your stone</li>
+            <li>Layout for islands, peninsulas and appliance runs, so stone seams and cutouts fall in the right place</li>
+            <li>Vanity, pantry and laundry room cabinets as well as the kitchen</li>
+            <li>Countertops templated on site once the cabinets are in, so the stone fits the finished run exactly</li>
+          </ul>
+
+          <h2>A few styles to start with</h2>
+          <ul class="cab-grid" role="list">
+            {cards}
+          </ul>
+          <div class="btn-row"><a href="kitchen-cabinet-styles.html" class="btn btn-cta">Browse all {n} cabinet styles</a></div>
+          <p class="note-small">Cabinet style pages show digital renders of door style, colour and hardware, not photos of finished kitchens. Final styles, materials and finishes are confirmed with you during your consultation.</p>
+
+          <h2>Related</h2>
+          <ul class="related-list">
+            <li><a href="kitchen-countertops.html">Kitchen countertops</a></li>
+            <li><a href="waterfall-islands.html">Waterfall islands</a></li>
+            <li><a href="bathroom-vanities.html">Bathroom vanities</a></li>
+            <li><a href="our-process.html">Our process</a></li>
+          </ul>
+{cta_band(p, "Planning new cabinets?", "Send us a photo of your room or a rough idea. We will talk through door styles, colours, finishes and stone with you.", "Cabinetry", "Request a cabinetry consultation")}
+        </div>'''
+    return page("kitchen-cabinets.html",
+                "Kitchen Cabinets in Toronto &amp; the GTA | Stone Trend",
+                "Kitchen cabinets planned together with your countertops: shaker, slab, fluted and glass-front doors in painted and natural wood finishes. Stone Trend, Richmond Hill, serving Toronto and the GTA.",
+                body, p, "kitchen-cabinets", "service")
+
+
+# ---------------------------------------------------------------------------------------------------------------------
 # OUR SERVICES  (the original home-page copy, kept word for word, now lives here)
 # ---------------------------------------------------------------------------------------------------------------------
 def build_services():
@@ -401,7 +469,7 @@ def build_services():
     cards = "\n".join([
         card("Residential Projects", "Natural and engineered stone fabrication for custom homes, renovations, and multi-unit residences.", [
             '<a href="kitchen-countertops.html">Kitchen countertops</a> and waterfall islands',
-            '<a href="kitchen-cabinet-styles.html">Kitchen cabinets</a> in 50 door styles and colours',
+            '<a href="kitchen-cabinets.html">Kitchen cabinets</a> in 50 door styles and colours',
             '<a href="fireplace-surrounds.html">Fireplace surrounds</a> and <a href="feature-walls.html">accent walls</a>',
             '<a href="bathroom-vanities.html">Bathroom vanities</a> and <a href="porcelain-shower-walls.html">porcelain shower walls</a>',
             '<a href="tile-flooring.html">Flooring</a> and <a href="kitchen-backsplashes.html">backsplash</a> installations',
@@ -1026,6 +1094,7 @@ def main():
     build_edges()
     build_waterfall()
     build_outdoor()
+    build_cabinet_service()
     build_services()
     build_journal()
     print("built: cabinetry, %d cabinet pages + catalogue, our-process, edge-profiles, waterfall-islands, outdoor-kitchens, the-stone-journal, %d articles" % (len(CABS), len(ARTICLES)))
