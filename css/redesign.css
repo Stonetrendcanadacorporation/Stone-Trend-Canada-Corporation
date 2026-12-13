@@ -532,3 +532,6 @@ html[data-theme="light"] .cab-card{background:#FFFFFF}
 .swipe-hint--right{right:6px;transform:translateX(calc(44px - var(--p,0)*30px))}
 .swipe-hint.is-on{opacity:1}
 @media (prefers-reduced-motion:reduce){.swipe-hint{transition:none}}
+
+/* appointment note next to the address */
+.footer-appt{display:block;margin:8px 0 10px;font-size:13.5px;line-height:1.5;max-width:270px}

@@ -144,7 +144,7 @@ def build_process():
               <p>Browse the collections, see the actual slab, and tell us what you like. A photo or a rough idea is enough to start.</p>
               <ul>
                 <li><strong>Material selection.</strong> Compare quartz, quartzite, marble, granite, porcelain, sintered stone, natural stone, onyx and travertine on our <a href="materials.html">materials page</a>. We help you weigh looks, care and where the stone will be used.</li>
-                <li><strong>Slab viewing.</strong> With natural stone we recommend seeing the actual slab, because colour and veining vary from slab to slab. Our office is at 40 West Beaver Creek Rd in Richmond Hill, in association with Lucent Quartz. <a href="index.html#contact">Get in touch</a> to arrange a time.</li>
+                <li><strong>Slab viewing.</strong> With natural stone we recommend seeing the actual slab, because colour and veining vary from slab to slab. Our office is at 40 West Beaver Creek Rd in Richmond Hill, in association with Lucent Quartz. Showroom visits are by appointment only. Please contact us in advance to book your visit. <a href="index.html#contact">Get in touch</a> to arrange a time.</li>
               </ul>
             </li>
             <li>
@@ -493,7 +493,7 @@ def build_services():
           <p>Share upcoming work, request material information, or schedule a project review with our team.</p>
           <div class="services-grid material-guide-grid">
             <div class="info-card"><h3>General Inquiries</h3><p>Email: <a href="mailto:info@stonetrendcanada.com">info@stonetrendcanada.com</a><br>Phone: <a href="tel:+1-905-512-5163">+1 (905) 512-5163</a></p></div>
-            <div class="info-card"><h3>Office</h3><p>Stone Trend Canada Corporation<br>In association with Lucent Quartz<br>40 West Beaver Creek Rd<br>Richmond Hill, ON L4B 3K1</p></div>
+            <div class="info-card"><h3>Office</h3><p>Stone Trend Canada Corporation<br>In association with Lucent Quartz<br>40 West Beaver Creek Rd<br>Richmond Hill, ON L4B 3K1</p><p>Showroom visits are by appointment only. Please contact us in advance to book your visit.</p></div>
             <div class="info-card"><h3>Store Hours</h3><p>Monday: 10 am - 6 pm<br>Tuesday: 10 am - 6 pm<br>Wednesday: 10 am - 6 pm<br>Thursday: 10 am - 6 pm<br>Friday: 10 am - 6 pm<br>Saturday: 10 am - 5 pm<br>Sunday: Closed</p></div>
           </div>
 {cta_band(p, "Ready to start your project?", "Share your measurements, layouts and project details and our team will get back to you.")}
@@ -1003,7 +1003,7 @@ def build_cabinet_catalogue():
             <details><summary>Can I get a style or colour that is not shown?</summary><p>These {n} are a starting point. Tell us what you have in mind through the quote form and we will confirm what is available for your kitchen.</p></details>
             <details><summary>Do you do cabinets for bathrooms, pantries and laundry rooms?</summary><p>The collection includes vanity, pantry and laundry room styles. Choose Cabinetry in the quote form and tell us which room you are planning.</p></details>
             <details><summary>How much do kitchen cabinets cost?</summary><p>Every kitchen is different, so we quote each project individually. We review your layout and send a proposal.</p></details>
-            <details><summary>Where do you work?</summary><p>Our office is at 40 West Beaver Creek Rd, Richmond Hill. We serve Toronto and the GTA, including Markham. See <a href="areas-we-service.html">areas we service</a>.</p></details>
+            <details><summary>Where do you work?</summary><p>Our office is at 40 West Beaver Creek Rd, Richmond Hill. Showroom visits are by appointment only. Please contact us in advance to book your visit. We serve Toronto and the GTA, including Markham. See <a href="areas-we-service.html">areas we service</a>.</p></details>
           </div>
 {band}
         </div>'''

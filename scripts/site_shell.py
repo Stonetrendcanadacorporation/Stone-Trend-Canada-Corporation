@@ -101,6 +101,7 @@ def footer_directory_html(p):
     out.append("            Stone Trend Canada Corporation<br>")
     out.append("            40 West Beaver Creek Rd<br>")
     out.append("            Richmond Hill, ON L4B 3K1<br>")
+    out.append('            <span class="footer-appt">Showroom visits are by appointment only. Please contact us in advance to book your visit.</span>')
     out.append('            <a href="tel:+1-905-512-5163">+1 (905) 512-5163</a><br>')
     out.append('            <a href="mailto:info@stonetrendcanada.com">info@stonetrendcanada.com</a>')
     out.append("          </address>")

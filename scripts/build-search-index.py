@@ -167,7 +167,7 @@ def main():
     # home page sections + FAQ
     home = (ROOT / "index.html").read_text(encoding="utf-8")
     entries.append(["p", "Get a quote", "index.html#quote", "Tell us about your project and we will send a quote.", "", "quote estimate price pricing cost free project start form measurements photos drawings"])
-    entries.append(["p", "Contact Stone Trend", "index.html#contact", "40 West Beaver Creek Rd, Richmond Hill. Call +1 (905) 512-5163.", "", "contact phone call email address showroom visit hours richmond hill"])
+    entries.append(["p", "Contact Stone Trend", "index.html#contact", "40 West Beaver Creek Rd, Richmond Hill. Showroom visits are by appointment only. Please contact us in advance to book your visit. Call +1 (905) 512-5163.", "", "contact phone call email address showroom visit hours richmond hill"])
     entries.append(["p", "Commercial division", "index.html#commercial", "Stone supply, fabrication and installation for builders and commercial projects.", "", "commercial builders contractors condos developers trade"])
     entries.append(["p", "Frequently asked questions", "index.html#faq", "Quick answers on materials, sealing, timing, sinks and cabinets.", "", "faq questions answers help"])
     for m in re.finditer(r'<details class="q"><summary>(.*?)</summary>\s*<p>(.*?)</p>', home, re.S):
