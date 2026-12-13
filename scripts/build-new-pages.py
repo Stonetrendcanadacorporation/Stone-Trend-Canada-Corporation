@@ -144,7 +144,7 @@ def build_process():
               <p>Browse the collections, see the actual slab, and tell us what you like. A photo or a rough idea is enough to start.</p>
               <ul>
                 <li><strong>Material selection.</strong> Compare quartz, quartzite, marble, granite, porcelain, sintered stone, natural stone, onyx and travertine on our <a href="materials.html">materials page</a>. We help you weigh looks, care and where the stone will be used.</li>
-                <li><strong>Slab viewing.</strong> With natural stone we recommend seeing the actual slab, because colour and veining vary from slab to slab. Our office is at 40 West Beaver Creek Rd in Richmond Hill, in association with Lucent Quartz. Showroom visits are by appointment only. Please contact us in advance to book your visit. <a href="index.html#contact">Get in touch</a> to arrange a time.</li>
+                <li><strong>Slab viewing.</strong> With natural stone we recommend seeing the actual slab, because colour and veining vary from slab to slab. Our office is at Unit 3, 795 Middlefield Rd in Scarborough, in association with Pandora Porcelain and Quartz. Showroom visits are by appointment only. Please contact us in advance to book your visit. <a href="index.html#contact">Get in touch</a> to arrange a time.</li>
               </ul>
             </li>
             <li>
@@ -273,7 +273,7 @@ def build_edges():
         </div>'''
     return page("edge-profiles.html",
                 "Countertop Edge Profiles: Eased, Bevel, Bullnose, Ogee | Stone Trend",
-                "Compare countertop edge profiles: eased, bevel, half bullnose, full bullnose and ogee. A plain-English guide from Stone Trend in Richmond Hill, serving Toronto and the GTA.",
+                "Compare countertop edge profiles: eased, bevel, half bullnose, full bullnose and ogee. A plain-English guide from Stone Trend in Toronto, serving Toronto and the GTA.",
                 body, p, "edge-profiles", "guide")
 
 
@@ -448,7 +448,7 @@ def build_cabinet_service():
         </div>'''
     return page("kitchen-cabinets.html",
                 "Kitchen Cabinets in Toronto &amp; the GTA | Stone Trend",
-                "Kitchen cabinets planned together with your countertops: shaker, slab, fluted and glass-front doors in painted and natural wood finishes. Stone Trend, Richmond Hill, serving Toronto and the GTA.",
+                "Kitchen cabinets planned together with your countertops: shaker, slab, fluted and glass-front doors in painted and natural wood finishes. Stone Trend, serving Toronto and the GTA.",
                 body, p, "kitchen-cabinets", "service")
 
 
@@ -512,7 +512,7 @@ def build_services():
           <h1 class="catalogue-title">Natural &amp; Engineered Stone Fabrication &amp; Installation</h1>
           <p class="page-lede">Supporting Residential &amp; Commercial Construction Across Ontario</p>
           <p>Stone Trend fabricates and installs natural and engineered stone surfaces for builders, developers, and homeowners. From slab selection to final installation, every project is executed through our in-house fabrication process to ensure precision, durability, and refined finish quality.</p>
-          <p>Working in association with Lucent Quartz</p>
+          <p>Working in association with Pandora Porcelain and Quartz</p>
           <div class="btn-row"><a href="{quote_url(p)}" class="btn btn-cta">Request a Quote</a><a href="index.html#about" class="btn btn-ghost-dark">Explore Stone Trend</a></div>
           <p><strong>Market Segments:</strong> Residential · Multi-family · Hospitality · Retail · Institutional<br><strong>Core Services:</strong> Design assist · Fabrication · Installation · Aftercare</p>
         </div>
@@ -561,8 +561,8 @@ def build_services():
           <p>Share upcoming work, request material information, or schedule a project review with our team.</p>
           <div class="services-grid material-guide-grid">
             <div class="info-card"><h3>General Inquiries</h3><p>Email: <a href="mailto:info@stonetrendcanada.com">info@stonetrendcanada.com</a><br>Phone: <a href="tel:+1-905-512-5163">+1 (905) 512-5163</a></p></div>
-            <div class="info-card"><h3>Office</h3><p>Stone Trend Canada Corporation<br>In association with Lucent Quartz<br>40 West Beaver Creek Rd<br>Richmond Hill, ON L4B 3K1</p><p>Showroom visits are by appointment only. Please contact us in advance to book your visit.</p></div>
-            <div class="info-card"><h3>Store Hours</h3><p>Monday: 9 am - 5 pm<br>Tuesday: 9 am - 5 pm<br>Wednesday: 9 am - 5 pm<br>Thursday: 9 am - 5 pm<br>Friday: 9 am - 5 pm<br>Saturday: 9 am - 3 pm<br>Sunday: Closed</p></div>
+            <div class="info-card"><h3>Office</h3><p>Stone Trend Canada Corporation<br>In association with Pandora Porcelain and Quartz<br>Unit 3, 795 Middlefield Rd<br>Scarborough, ON M1V 2T9</p><p>Showroom visits are by appointment only. Please contact us in advance to book your visit.</p></div>
+            <div class="info-card"><h3>Store Hours</h3><p>Monday: 10 am - 6 pm<br>Tuesday: 10 am - 6 pm<br>Wednesday: 10 am - 6 pm<br>Thursday: 10 am - 6 pm<br>Friday: 10 am - 6 pm<br>Saturday: 10 am - 5 pm<br>Sunday: Closed</p></div>
           </div>
 {cta_band(p, "Ready to start your project?", "Share your measurements, layouts and project details and our team will get back to you.")}
         </div>'''
@@ -608,7 +608,7 @@ art("quartz-vs-quartzite", "Materials", "Quartz vs Quartzite: What's the Differe
 
 art("granite-vs-quartz-countertops", "Materials", "Granite vs Quartz Countertops: Which to Choose?",
     "A natural stone and an engineered surface, compared on appearance, care, heat and where each one works best.",
-    "Granite vs quartz countertops compared on look, care, heat and use, from Stone Trend in Richmond Hill serving Toronto and the GTA.",
+    "Granite vs quartz countertops compared on look, care, heat and use, from Stone Trend in Toronto serving Toronto and the GTA.",
     '''<p>Granite and quartz are two of the most popular countertop materials, and for good reasons. They suit different homeowners.</p>
 <h2>Appearance</h2>
 <p>Granite is dense natural stone with mineral depth, from solid blacks to busy, crystalline patterns. No two slabs are the same. Quartz is engineered from ground quartz and resin, so colour and pattern are consistent from slab to slab, including many marble-look designs and solid colours.</p>
@@ -777,7 +777,7 @@ def build_journal():
         <div class="section-header" data-animate="fade-up">
           <p class="eyebrow">The Stone Journal</p>
           <h1 class="catalogue-title">The Stone Journal</h1>
-          <p class="page-lede">Practical guides on choosing, planning and caring for stone surfaces, written by the Stone Trend team in Richmond Hill.</p>
+          <p class="page-lede">Practical guides on choosing, planning and caring for stone surfaces, written by the Stone Trend team in Toronto.</p>
         </div>
         <div class="journal-grid">
 {chr(10).join(cards)}
@@ -785,7 +785,7 @@ def build_journal():
 {cta_band(p_idx, "Have a question that is not covered here?", "Ask it in the quote form or call us. We are happy to talk through materials, edges, layouts and care.")}'''
     page("the-stone-journal.html",
          "The Stone Journal: Countertop and Stone Guides | Stone Trend",
-         "Practical guides on quartz vs quartzite, granite vs quartz, edge profiles, waterfall islands, backsplashes, templating and stone care from Stone Trend in Richmond Hill.",
+         "Practical guides on quartz vs quartzite, granite vs quartz, edge profiles, waterfall islands, backsplashes, templating and stone care from Stone Trend in Toronto.",
          idx_body, p_idx, "journal", "journal")
 
     for i, (slug, cat, title, summary, desc, body) in enumerate(ARTICLES):
@@ -933,7 +933,7 @@ def build_cabinet_page(c):
     phr, links = CAB.STONE_TEXT[stone_key]
     rl_label, rl_href = ROOM_LINK[c["room"]]
     link_html = " and ".join(f'<a href="{p}{href}">{label.lower()}</a>' for label, href in links)
-    desc = f'{c["hook"]} Stone Trend, Richmond Hill.'
+    desc = f'{c["hook"]} Stone Trend, Toronto.'
     spec = [("Door style", cab_dname(c)), ("Finish", c["fin"]), ("Colour", c["col"]), ("Hardware shown", c["hw"]),
             ("Suited to", c["room"]), ("Stone shown", phr[0].upper() + phr[1:])]
     spec_html = "\n".join(f'            <li><span class="k">{k}</span><span class="v">{v}</span></li>' for k, v in spec)
@@ -1017,7 +1017,7 @@ def build_cabinet_catalogue():
         <div class="section-header" data-animate="fade-up">
           <p class="eyebrow">Cabinet styles and colours</p>
           <h1 class="catalogue-title">Kitchen Cabinet Styles and Colours</h1>
-          <p class="page-lede">{n} cabinet styles to look through before you talk to us: shaker and slim shaker, flat slab, fluted, inset and glass-front doors, in whites, greys, blues, greens, blacks and real wood tones. Pick the ones you like and we will work out what suits your kitchen. We are in Richmond Hill and serve Toronto and the GTA.</p>
+          <p class="page-lede">{n} cabinet styles to look through before you talk to us: shaker and slim shaker, flat slab, fluted, inset and glass-front doors, in whites, greys, blues, greens, blacks and real wood tones. Pick the ones you like and we will work out what suits your kitchen. We are in Toronto and serve Toronto and the GTA.</p>
         </div>
         <p class="note-small">These are digital renders to show style, colour and hardware, not photos of finished kitchens. Final styles, materials and finishes are confirmed with you during your consultation.</p>
 
@@ -1071,13 +1071,13 @@ def build_cabinet_catalogue():
             <details><summary>Can I get a style or colour that is not shown?</summary><p>These {n} are a starting point. Tell us what you have in mind through the quote form and we will confirm what is available for your kitchen.</p></details>
             <details><summary>Do you do cabinets for bathrooms, pantries and laundry rooms?</summary><p>The collection includes vanity, pantry and laundry room styles. Choose Cabinetry in the quote form and tell us which room you are planning.</p></details>
             <details><summary>How much do kitchen cabinets cost?</summary><p>Every kitchen is different, so we quote each project individually. We review your layout and send a proposal.</p></details>
-            <details><summary>Where do you work?</summary><p>Our office is at 40 West Beaver Creek Rd, Richmond Hill. Showroom visits are by appointment only. Please contact us in advance to book your visit. We serve Toronto and the GTA, including Markham. See <a href="areas-we-service.html">areas we service</a>.</p></details>
+            <details><summary>Where do you work?</summary><p>Our office is at Unit 3, 795 Middlefield Rd, Scarborough. Showroom visits are by appointment only. Please contact us in advance to book your visit. We serve Toronto and the GTA, including Markham. See <a href="areas-we-service.html">areas we service</a>.</p></details>
           </div>
 {band}
         </div>'''
     return page(CAB_BASE,
                 "Kitchen Cabinet Styles and Colours in Toronto | Stone Trend",
-                f"Browse {n} kitchen cabinet styles in shaker, slab, fluted and glass-front doors, from white and navy to white oak and walnut. Stone Trend, Richmond Hill.",
+                f"Browse {n} kitchen cabinet styles in shaker, slab, fluted and glass-front doors, from white and navy to white oak and walnut. Stone Trend, Toronto.",
                 body, p, "cabinet-styles", "cabinet-catalogue")
 
 

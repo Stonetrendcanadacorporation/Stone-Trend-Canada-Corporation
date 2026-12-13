@@ -272,7 +272,7 @@
     else if (d.t === "g") sub = h.bq ? "Answers: " + h.bq : cut(d.text, 120);
     else if (d.t === "m" || d.t === "v" || d.t === "p") sub = cut(d.text, 110);
     else if (d.t === "k") sub = cut(d.text.replace(/^Sinks\s+/, ""), 110);
-    else sub = cut(d.text.replace(/^(Quartzite|Quartz|Granite|Marble|Porcelain|Sintered Stone|Natural Stone|Onyx and Gemstone|Travertine|Lucent Quartz)\s+/, ""), 110);
+    else sub = cut(d.text.replace(/^(Quartzite|Quartz|Granite|Marble|Porcelain|Sintered Stone|Natural Stone|Onyx and Gemstone|Travertine|Pandora Porcelain and Quartz)\s+/, ""), 110);
     var go = d.t === "q" && d.x ? href(d.x) : u;
     var tag = d.t === "q" && d.x ? "Blog" : TYPE_LABEL[d.t];
     if (d.t === "q" && d.x) sub = cut(d.text, 140);

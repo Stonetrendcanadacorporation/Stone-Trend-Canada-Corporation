@@ -18,7 +18,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "js" / "search-index.json"
 
 MATERIAL_DIRS = {
-    "quartz": "Quartz", "lucent-quartz": "Lucent Quartz", "quartzite": "Quartzite", "granite": "Granite",
+    "quartz": "Quartz", "lucent-quartz": "Pandora Porcelain and Quartz", "quartzite": "Quartzite", "granite": "Granite",
     "marble": "Marble", "porcelain": "Porcelain", "sintered-stone": "Sintered Stone",
     "natural-stone": "Natural Stone", "onyx-gemstone": "Onyx and Gemstone", "travertine": "Travertine",
 }
@@ -129,7 +129,7 @@ def meta(h):
 
 
 def short_title(s):
-    s = re.sub(r"\s*(Engineered Quartz|Lucent Quartz|Quartzite|Quartz|Granite|Marble|Porcelain|Sintered Stone|Travertine|Natural Stone|Onyx and Gemstone|Onyx|Gemstone)?\s*(Slab|Tile)s?$", "", s).strip()
+    s = re.sub(r"\s*(Engineered Quartz|Pandora Porcelain and Quartz|Quartzite|Quartz|Granite|Marble|Porcelain|Sintered Stone|Travertine|Natural Stone|Onyx and Gemstone|Onyx|Gemstone)?\s*(Slab|Tile)s?$", "", s).strip()
     return s or "Slab"
 
 
@@ -168,7 +168,7 @@ def main():
     # home page sections + FAQ
     home = (ROOT / "index.html").read_text(encoding="utf-8")
     entries.append(["p", "Get a quote", "index.html#quote", "Tell us about your project and we will send a quote.", "", "quote estimate price pricing cost free project start form measurements photos drawings"])
-    entries.append(["p", "Contact Stone Trend", "index.html#contact", "40 West Beaver Creek Rd, Richmond Hill. Showroom visits are by appointment only. Please contact us in advance to book your visit. Call +1 (905) 512-5163.", "", "contact phone call email address showroom visit hours richmond hill"])
+    entries.append(["p", "Contact Stone Trend", "index.html#contact", "Unit 3, 795 Middlefield Rd, Scarborough. Showroom visits are by appointment only. Please contact us in advance to book your visit. Call +1 (905) 512-5163.", "", "contact phone call email address showroom visit hours richmond hill"])
     entries.append(["p", "Commercial division", "index.html#commercial", "Stone supply, fabrication and installation for builders and commercial projects.", "", "commercial builders contractors condos developers trade"])
     entries.append(["p", "Frequently asked questions", "index.html#faq", "Quick answers on materials, sealing, timing, sinks and cabinets.", "", "faq questions answers help"])
     for m in re.finditer(r'<details class="q"><summary>(.*?)</summary>\s*<p>(.*?)</p>', home, re.S):
