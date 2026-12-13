@@ -90,6 +90,13 @@ p{color:inherit}
   .header-inner .btn-small{margin-left:0;padding:0 16px}
   .nav-toggle{order:3;flex:none;width:44px;height:44px;min-width:44px;min-height:44px;margin:0;padding:0;border:1px solid var(--line);border-radius:999px;background:rgba(8,9,9,.6)}
 }
+/* just above the phone-menu breakpoint the bar is tight now that it carries a search icon */
+@media(min-width:1081px) and (max-width:1199px){
+  .header-inner{gap:8px}
+  .main-nav a,.main-nav button{padding:12px 7px;font-size:14.5px}
+  .header-inner .btn-small{padding:0 16px}
+  .header-inner>div:last-child{gap:6px!important}
+}
 @media(min-width:961px) and (max-width:1080px){
   .main-nav{position:fixed;inset:var(--hh) 0 auto;max-height:calc(100dvh - var(--hh));overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:var(--k1);border-top:1px solid var(--goldline);transform:translateY(-100%);opacity:0;visibility:hidden;pointer-events:none;z-index:-1;margin-left:0;transition:transform var(--transition-med),opacity var(--transition-med),visibility var(--transition-med)}
   .main-nav.is-open{transform:translateY(0);opacity:1;visibility:visible;pointer-events:auto;z-index:39}
@@ -469,14 +476,7 @@ html[data-theme="light"] .contact-form{background:#FFFFFF;color:#101111;border-c
 html[data-theme="light"] .section-dark .service-card,html[data-theme="light"] .section-dark .stat-card,html[data-theme="light"] .section-dark .testimonial-card{background:#F5F2EB;border-color:rgba(16,17,17,.1);color:#101111}
 
 /* ===== CABINET CATALOGUE (kitchen-cabinet-styles.html and cabinets/*.html) ===== */
-.cab-filters{margin:1.4rem 0 .6rem}
-.cab-filter-group{display:flex;flex-wrap:wrap;gap:.45rem;margin:.35rem 0 .9rem;align-items:center}
-.cab-filter-label{flex:0 0 100%;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:#6A6459;margin:0 0 .1rem}
-.cab-chip{appearance:none;border:1px solid rgba(16,17,17,.28);background:transparent;color:#101111;padding:.48rem .95rem;border-radius:999px;font:inherit;font-size:.88rem;line-height:1.1;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
-.cab-chip:hover{border-color:#7A6232}
-.cab-chip[aria-pressed="true"]{background:#101111;color:#F5F2EB;border-color:#101111}
-.cab-count{font-size:.9rem;color:#57524A;margin:.2rem 0 1rem}
-.cab-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cab-grid{list-style:none;margin:1.3rem 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .cab-grid>li[hidden]{display:none!important}
 @media (min-width:760px){.cab-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
 @media (min-width:1100px){.cab-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}}
@@ -488,7 +488,6 @@ html[data-theme="light"] .section-dark .service-card,html[data-theme="light"] .s
 .cab-card h3{font-size:1.18rem;line-height:1.2;margin:.1rem 0 0;color:#101111}
 .cab-colour{font-size:.88rem;color:#57524A;line-height:1.35}
 .cab-view{margin-top:.45rem;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:#7A6232;font-weight:600}
-.cab-empty{padding:1.4rem;border:1px dashed rgba(16,17,17,.25);border-radius:14px;color:#57524A}
 .cab-grid--six{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media (min-width:760px){.cab-grid--six{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (min-width:1100px){.cab-grid--six{grid-template-columns:repeat(6,minmax(0,1fr))}}

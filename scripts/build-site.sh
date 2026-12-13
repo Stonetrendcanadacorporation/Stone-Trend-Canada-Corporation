@@ -9,3 +9,4 @@ python3 -I scripts/add-kitchen-preview.py
 python3 -I scripts/add-quote-prefill.py
 python3 -I scripts/add-product-tools.py
 python3 -I scripts/build-seo.py
+python3 -I scripts/build-search-index.py

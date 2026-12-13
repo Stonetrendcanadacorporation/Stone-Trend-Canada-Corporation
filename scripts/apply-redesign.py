@@ -56,6 +56,13 @@ def process(path):
         if n == 0:
             return "NO_SWIPE_HOOK"
 
+    # 1d. site search (menu search row, header magnifier, blog search box)
+    if "js/site-search.js" not in h:
+        h, n = re.subn(r'(<script src="' + re.escape(p) + r'js/swipe-nav\.js" defer></script>)',
+                       r'\1\n  <script src="' + p + 'js/site-search.js" defer></script>', h, count=1)
+        if n == 0:
+            return "NO_SEARCH_HOOK"
+
     # 2. brand wordmark
     if "brand-text" not in h:
         h, n = re.subn(r'(<a href="[^"]*index\.html" class="brand">.*?</svg>)(\s*</a>)',

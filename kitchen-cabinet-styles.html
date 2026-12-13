@@ -12,6 +12,7 @@
   <script>try{if(localStorage.getItem("st-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
   <script src="js/theme.js" defer></script>
   <script src="js/swipe-nav.js" defer></script>
+  <script src="js/site-search.js" defer></script>
   <!-- st-seo -->
   <link rel="canonical" href="https://stone-trend-canada-corporation.vercel.app/kitchen-cabinet-styles.html">
   <meta property="og:site_name" content="Stone Trend Canada">
@@ -97,7 +98,6 @@
               <a href="gallery.html">Project Gallery</a>
               <a href="gallery.html">Residential Projects</a>
               <a href="index.html#commercial">Commercial Projects</a>
-              <a href="index.html#projects">Featured Installations</a>
             </div>
           </li>
           <li class="has-dropdown">
@@ -145,12 +145,6 @@
         </div>
         <p class="note-small">These are digital renders to show style, colour and hardware, not photos of finished kitchens. Final styles, materials and finishes are confirmed with you during your consultation.</p>
 
-        <div class="cab-filters" role="group" aria-label="Filter cabinet styles">
-          <div class="cab-filter-group"><p class="cab-filter-label">Door style</p><button type="button" class="cab-chip" data-group="door" data-value="all" aria-pressed="true">All</button><button type="button" class="cab-chip" data-group="door" data-value="Slab" aria-pressed="false">Slab</button><button type="button" class="cab-chip" data-group="door" data-value="Shaker" aria-pressed="false">Shaker</button><button type="button" class="cab-chip" data-group="door" data-value="Slim shaker" aria-pressed="false">Slim Shaker</button><button type="button" class="cab-chip" data-group="door" data-value="Fluted" aria-pressed="false">Fluted</button><button type="button" class="cab-chip" data-group="door" data-value="Inset" aria-pressed="false">Inset</button><button type="button" class="cab-chip" data-group="door" data-value="Glass-front" aria-pressed="false">Glass-Front</button><button type="button" class="cab-chip" data-group="door" data-value="Traditional" aria-pressed="false">Traditional</button></div>
-          <div class="cab-filter-group"><p class="cab-filter-label">Finish</p><button type="button" class="cab-chip" data-group="fin" data-value="all" aria-pressed="true">All</button><button type="button" class="cab-chip" data-group="fin" data-value="Painted" aria-pressed="false">Painted</button><button type="button" class="cab-chip" data-group="fin" data-value="Natural wood" aria-pressed="false">Natural wood</button><button type="button" class="cab-chip" data-group="fin" data-value="Two-tone" aria-pressed="false">Two-tone</button></div>
-          <div class="cab-filter-group"><p class="cab-filter-label">Colour</p><button type="button" class="cab-chip" data-group="fam" data-value="all" aria-pressed="true">All</button><button type="button" class="cab-chip" data-group="fam" data-value="white" aria-pressed="false">Whites and creams</button><button type="button" class="cab-chip" data-group="fam" data-value="grey" aria-pressed="false">Greys and greige</button><button type="button" class="cab-chip" data-group="fam" data-value="bluegreen" aria-pressed="false">Blues and greens</button><button type="button" class="cab-chip" data-group="fam" data-value="dark" aria-pressed="false">Blacks and charcoals</button><button type="button" class="cab-chip" data-group="fam" data-value="wood" aria-pressed="false">Wood tones</button><button type="button" class="cab-chip" data-group="fam" data-value="earth" aria-pressed="false">Earth colours</button></div>
-        </div>
-        <p class="cab-count" id="cab-count" aria-live="polite">Showing all 50 cabinet styles</p>
         <ul class="cab-grid" id="cab-grid" role="list">
           <li data-door="Slab" data-fin="Natural wood" data-fam="wood"><a class="cab-card" href="cabinets/muskoka-rift-white-oak-slab-cabinets.html"><img src="images/cabinets/muskoka-rift-white-oak-slab-cabinets-sm.webp" alt="Muskoka Rift White Oak Slab Kitchen Cabinets with brass bar pulls, digital render" width="440" height="550"><span class="cab-meta"><span class="cab-kicker">Slab &middot; Natural wood</span><h3>Muskoka</h3><span class="cab-colour">Rift White Oak</span><span class="cab-view">View style</span></span></a></li>
           <li data-door="Slab" data-fin="Natural wood" data-fam="wood"><a class="cab-card" href="cabinets/algonquin-natural-white-oak-handleless-slab-cabinets.html"><img src="images/cabinets/algonquin-natural-white-oak-handleless-slab-cabinets-sm.webp" alt="Algonquin Natural White Oak Slab Kitchen Cabinets with handleless finger-groove fronts, digital render" width="440" height="550"><span class="cab-meta"><span class="cab-kicker">Slab &middot; Natural wood</span><h3>Algonquin</h3><span class="cab-colour">Natural White Oak</span><span class="cab-view">View style</span></span></a></li>
@@ -203,7 +197,6 @@
           <li data-door="Shaker" data-fin="Painted" data-fam="grey"><a class="cab-card" href="cabinets/lakeview-warm-grey-shaker-laundry-room-cabinets.html"><img src="images/cabinets/lakeview-warm-grey-shaker-laundry-room-cabinets-sm.webp" alt="Lakeview Warm Grey Shaker Laundry Room Cabinets with brass knobs, digital render" loading="lazy" decoding="async" width="440" height="550"><span class="cab-meta"><span class="cab-kicker">Shaker &middot; Painted</span><h3>Lakeview</h3><span class="cab-colour">Warm Grey</span><span class="cab-view">View style</span></span></a></li>
           <li data-door="Slab" data-fin="Painted" data-fam="earth"><a class="cab-card" href="cabinets/bluffs-clay-slab-cabinets.html"><img src="images/cabinets/bluffs-clay-slab-cabinets-sm.webp" alt="Bluffs Clay Slab Kitchen Cabinets with brass edge pulls, digital render" loading="lazy" decoding="async" width="440" height="550"><span class="cab-meta"><span class="cab-kicker">Slab &middot; Painted</span><h3>Bluffs</h3><span class="cab-colour">Clay</span><span class="cab-view">View style</span></span></a></li>
         </ul>
-        <p class="cab-empty" id="cab-empty" hidden>No style matches all three filters. Try clearing one of them.</p>
 
         <div class="material-guide service-guide cab-body">
           <h2>Shaker, slab or fluted: how the door styles differ</h2>
@@ -220,7 +213,7 @@
           <p>Painted cabinets give you the widest colour choice, from white and greige to navy, green and black. Natural wood, such as white oak, walnut or ash, shows its grain and brings warmth. Two-tone kitchens mix two finishes, most often a darker colour or wood on the base and a lighter colour on the wall cabinets, which keeps the room bright while still adding colour.</p>
 
           <h2>Colours and woods that are popular right now</h2>
-          <p>Warm white, greige and dove grey remain the safe neutrals. Navy, sage and forest green keep coming up in kitchen design this year, and natural wood, especially white oak and walnut, is back in a big way. Fluted fronts and slim shaker doors are the details most often paired with them. Use the filters above to see these side by side.</p>
+          <p>Warm white, greige and dove grey remain the safe neutrals. Navy, sage and forest green keep coming up in kitchen design this year, and natural wood, especially white oak and walnut, is back in a big way. Fluted fronts and slim shaker doors are the details most often paired with them.</p>
 
           <h2>Choosing cabinets and stone together</h2>
           <p>Cabinet colour changes how a stone slab reads, and the reverse is also true. If you are choosing a counter at the same time, look through our <a href="quartz-slabs.html">quartz</a>, <a href="quartzite-slabs.html">quartzite</a>, <a href="marble-slabs.html">marble</a>, <a href="granite-slabs.html">granite</a> and <a href="porcelain-slabs.html">porcelain</a> slabs, or read about <a href="kitchen-countertops.html">kitchen countertops</a>, <a href="waterfall-islands.html">waterfall islands</a> and <a href="bathroom-vanities.html">bathroom vanity countertops</a>. The steps for a cabinetry consultation are further down this page.</p>
@@ -349,50 +342,6 @@
   </footer>
 
   <script src="js/main.js"></script>
-  <script>
-  (function(){
-    var cards=[].slice.call(document.querySelectorAll('#cab-grid > li'));
-    var state={door:'all',fin:'all',fam:'all'};
-    var count=document.getElementById('cab-count'), empty=document.getElementById('cab-empty');
-    function apply(){
-      var n=0;
-      cards.forEach(function(c){
-        var ok=(state.door==='all'||c.getAttribute('data-door')===state.door)&&(state.fin==='all'||c.getAttribute('data-fin')===state.fin)&&(state.fam==='all'||c.getAttribute('data-fam')===state.fam);
-        c.hidden=!ok; if(ok) n++;
-      });
-      count.textContent=(n===cards.length)?('Showing all '+n+' cabinet styles'):('Showing '+n+' of '+cards.length+' cabinet styles');
-      empty.hidden=n>0;
-    }
-    var KEY='st-cab-filters';
-    function save(){try{sessionStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
-    function paint(g){
-      [].slice.call(document.querySelectorAll('.cab-chip[data-group="'+g+'"]')).forEach(function(x){
-        x.setAttribute('aria-pressed',x.getAttribute('data-value')===state[g]?'true':'false');
-      });
-    }
-    function setState(src){
-      ['door','fin','fam'].forEach(function(g){
-        var v=src&&src[g];
-        if(typeof v==='string'&&document.querySelector('.cab-chip[data-group="'+g+'"][data-value="'+v.replace(/"/g,'')+'"]')){state[g]=v;paint(g);}
-      });
-    }
-    [].slice.call(document.querySelectorAll('.cab-chip')).forEach(function(b){
-      b.addEventListener('click',function(){
-        var g=b.getAttribute('data-group');
-        state[g]=b.getAttribute('data-value');
-        paint(g); apply(); save();
-      });
-    });
-    // Menu links like ?door=Shaker pick a door style. Coming back with the Back button keeps the earlier filters.
-    try{
-      var q=new URLSearchParams(location.search), fromUrl={door:q.get('door'),fin:q.get('fin'),fam:q.get('fam')};
-      var nav=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0])||{};
-      if(fromUrl.door||fromUrl.fin||fromUrl.fam){setState(fromUrl);}
-      else if(nav.type==='back_forward'){setState(JSON.parse(sessionStorage.getItem(KEY)||'null'));}
-    }catch(e){}
-    apply(); save();
-  })();
-  </script>
 </body>
 
 </html>

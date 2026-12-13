@@ -53,7 +53,8 @@ def page(fname, title, desc, body, p="", section_id="", ptype="page", light_head
   <link rel="stylesheet" href="{p}css/redesign.css" />
   <script>try{{if(localStorage.getItem("st-theme")==="light")document.documentElement.setAttribute("data-theme","light")}}catch(e){{}}</script>
   <script src="{p}js/theme.js" defer></script>
-  <script src="{p}js/swipe-nav.js" defer></script>{extra_head}
+  <script src="{p}js/swipe-nav.js" defer></script>
+  <script src="{p}js/site-search.js" defer></script>{extra_head}
 </head>
 
 <body>
@@ -917,7 +918,7 @@ def build_cabinet_page(c):
 CAB_BACK_JS = """
   <script>
   (function(){
-    // Coming from the catalogue: go back in history so the list keeps its place and filters.
+    // Coming from the catalogue: go back in history so the list keeps its place.
     // Anywhere else (search result, shared link, another cabinet): plain link to the catalogue.
     try{
       var r=document.referrer?new URL(document.referrer):null;
@@ -938,60 +939,9 @@ CAB_BACK_JS = """
   </script>"""
 
 
-CAB_FILTER_JS = """
-  <script>
-  (function(){
-    var cards=[].slice.call(document.querySelectorAll('#cab-grid > li'));
-    var state={door:'all',fin:'all',fam:'all'};
-    var count=document.getElementById('cab-count'), empty=document.getElementById('cab-empty');
-    function apply(){
-      var n=0;
-      cards.forEach(function(c){
-        var ok=(state.door==='all'||c.getAttribute('data-door')===state.door)&&(state.fin==='all'||c.getAttribute('data-fin')===state.fin)&&(state.fam==='all'||c.getAttribute('data-fam')===state.fam);
-        c.hidden=!ok; if(ok) n++;
-      });
-      count.textContent=(n===cards.length)?('Showing all '+n+' cabinet styles'):('Showing '+n+' of '+cards.length+' cabinet styles');
-      empty.hidden=n>0;
-    }
-    var KEY='st-cab-filters';
-    function save(){try{sessionStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
-    function paint(g){
-      [].slice.call(document.querySelectorAll('.cab-chip[data-group="'+g+'"]')).forEach(function(x){
-        x.setAttribute('aria-pressed',x.getAttribute('data-value')===state[g]?'true':'false');
-      });
-    }
-    function setState(src){
-      ['door','fin','fam'].forEach(function(g){
-        var v=src&&src[g];
-        if(typeof v==='string'&&document.querySelector('.cab-chip[data-group="'+g+'"][data-value="'+v.replace(/"/g,'')+'"]')){state[g]=v;paint(g);}
-      });
-    }
-    [].slice.call(document.querySelectorAll('.cab-chip')).forEach(function(b){
-      b.addEventListener('click',function(){
-        var g=b.getAttribute('data-group');
-        state[g]=b.getAttribute('data-value');
-        paint(g); apply(); save();
-      });
-    });
-    // Menu links like ?door=Shaker pick a door style. Coming back with the Back button keeps the earlier filters.
-    try{
-      var q=new URLSearchParams(location.search), fromUrl={door:q.get('door'),fin:q.get('fin'),fam:q.get('fam')};
-      var nav=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0])||{};
-      if(fromUrl.door||fromUrl.fin||fromUrl.fam){setState(fromUrl);}
-      else if(nav.type==='back_forward'){setState(JSON.parse(sessionStorage.getItem(KEY)||'null'));}
-    }catch(e){}
-    apply(); save();
-  })();
-  </script>"""
-
-
 def build_cabinet_catalogue():
     p = ""
     n = len(CABS)
-    chip = lambda g, v, label, on=False: f'<button type="button" class="cab-chip" data-group="{g}" data-value="{v}" aria-pressed="{"true" if on else "false"}">{label}</button>'
-    door_chips = "".join(chip("door", d, DISP.get(d, d)) for d in CAB.DOORS)
-    fin_chips = "".join(chip("fin", f, f) for f in CAB.FINISHES)
-    fam_chips = "".join(chip("fam", k, v) for k, v in CAB.FAMILIES)
     cards = "\n          ".join(cab_card(p, c, eager=(i < 4)) for i, c in enumerate(CABS))
     band = cta_band(p, "Found a style you like?", "Send us the name of the cabinet, a photo of your room or a rough idea. We will talk through colours, finishes and stone with you.", "Cabinetry", "Request a cabinetry consultation")
     bc = breadcrumb(p, [("Home", "index.html"), ("Kitchen cabinet styles", None)])
@@ -1003,16 +953,9 @@ def build_cabinet_catalogue():
         </div>
         <p class="note-small">These are digital renders to show style, colour and hardware, not photos of finished kitchens. Final styles, materials and finishes are confirmed with you during your consultation.</p>
 
-        <div class="cab-filters" role="group" aria-label="Filter cabinet styles">
-          <div class="cab-filter-group"><p class="cab-filter-label">Door style</p>{chip("door", "all", "All", True)}{door_chips}</div>
-          <div class="cab-filter-group"><p class="cab-filter-label">Finish</p>{chip("fin", "all", "All", True)}{fin_chips}</div>
-          <div class="cab-filter-group"><p class="cab-filter-label">Colour</p>{chip("fam", "all", "All", True)}{fam_chips}</div>
-        </div>
-        <p class="cab-count" id="cab-count" aria-live="polite">Showing all {n} cabinet styles</p>
         <ul class="cab-grid" id="cab-grid" role="list">
           {cards}
         </ul>
-        <p class="cab-empty" id="cab-empty" hidden>No style matches all three filters. Try clearing one of them.</p>
 
         <div class="material-guide service-guide cab-body">
           <h2>Shaker, slab or fluted: how the door styles differ</h2>
@@ -1029,7 +972,7 @@ def build_cabinet_catalogue():
           <p>Painted cabinets give you the widest colour choice, from white and greige to navy, green and black. Natural wood, such as white oak, walnut or ash, shows its grain and brings warmth. Two-tone kitchens mix two finishes, most often a darker colour or wood on the base and a lighter colour on the wall cabinets, which keeps the room bright while still adding colour.</p>
 
           <h2>Colours and woods that are popular right now</h2>
-          <p>Warm white, greige and dove grey remain the safe neutrals. Navy, sage and forest green keep coming up in kitchen design this year, and natural wood, especially white oak and walnut, is back in a big way. Fluted fronts and slim shaker doors are the details most often paired with them. Use the filters above to see these side by side.</p>
+          <p>Warm white, greige and dove grey remain the safe neutrals. Navy, sage and forest green keep coming up in kitchen design this year, and natural wood, especially white oak and walnut, is back in a big way. Fluted fronts and slim shaker doors are the details most often paired with them.</p>
 
           <h2>Choosing cabinets and stone together</h2>
           <p>Cabinet colour changes how a stone slab reads, and the reverse is also true. If you are choosing a counter at the same time, look through our <a href="quartz-slabs.html">quartz</a>, <a href="quartzite-slabs.html">quartzite</a>, <a href="marble-slabs.html">marble</a>, <a href="granite-slabs.html">granite</a> and <a href="porcelain-slabs.html">porcelain</a> slabs, or read about <a href="kitchen-countertops.html">kitchen countertops</a>, <a href="waterfall-islands.html">waterfall islands</a> and <a href="bathroom-vanities.html">bathroom vanity countertops</a>. The steps for a cabinetry consultation are further down this page.</p>
@@ -1067,7 +1010,7 @@ def build_cabinet_catalogue():
     return page(CAB_BASE,
                 "Kitchen Cabinet Styles and Colours in Toronto | Stone Trend",
                 f"Browse {n} kitchen cabinet styles in shaker, slab, fluted and glass-front doors, from white and navy to white oak and walnut. Stone Trend, Richmond Hill.",
-                body, p, "cabinet-styles", "cabinet-catalogue", extra_scripts=CAB_FILTER_JS)
+                body, p, "cabinet-styles", "cabinet-catalogue")
 
 
 def build_cabinets():

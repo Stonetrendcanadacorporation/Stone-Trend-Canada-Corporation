@@ -26,7 +26,7 @@ NAV_GROUPS = [
         ("All Cabinet Styles", "kitchen-cabinet-styles.html")]),
     ("Projects", [
         ("Project Gallery", "gallery.html"), ("Residential Projects", "gallery.html"),
-        ("Commercial Projects", "index.html#commercial"), ("Featured Installations", "index.html#projects")]),
+        ("Commercial Projects", "index.html#commercial")]),
     ("Company", [
         ("About Stone Trend", "index.html#about"), ("Our Process", "our-process.html"),
         ("Areas We Service", "areas-we-service.html"), ("Frequently Asked Questions", "index.html#faq"),
