@@ -5,7 +5,7 @@
     "thickness": "2 cm",
     "img_small": "images/granite/agata-grey-white-granite-slab-ontario.jpg",
     "img_large": "images/granite/agata-grey-white-granite-slab-ontario.jpg",
-    "slug": "agata",
+    "slug": "agata-grey-white-granite-slab-ontario",
     "format": "slab",
     "colors": [
       "grey"
@@ -20,7 +20,7 @@
     "thickness": "2 cm",
     "img_small": "images/granite/ambra-blue-black-blue-granite-slab-ontario.jpg",
     "img_large": "images/granite/ambra-blue-black-blue-granite-slab-ontario.jpg",
-    "slug": "ambra_blue",
+    "slug": "ambra-blue-black-blue-granite-slab-ontario",
     "format": "slab",
     "colors": [
       "blue"
@@ -35,7 +35,7 @@
     "thickness": "2 cm",
     "img_small": "images/granite/astrius-black-granite-slab-ontario.jpg",
     "img_large": "images/granite/astrius-black-granite-slab-ontario.jpg",
-    "slug": "astrius",
+    "slug": "astrius-black-granite-slab-ontario",
     "format": "slab",
     "colors": [
       "grey"
@@ -50,7 +50,7 @@
     "thickness": "2 cm",
     "img_small": "images/granite/azurite-blue-grey-granite-slab-ontario.jpg",
     "img_large": "images/granite/azurite-blue-grey-granite-slab-ontario.jpg",
-    "slug": "azurite",
+    "slug": "azurite-blue-grey-granite-slab-ontario",
     "format": "slab",
     "colors": [
       "grey"
@@ -65,7 +65,7 @@
     "thickness": "2 cm",
     "img_small": "images/granite/belvedere-black-granite-slab-white-veining-ontario.jpg",
     "img_large": "images/granite/belvedere-black-granite-slab-white-veining-ontario.jpg",
-    "slug": "belvedere",
+    "slug": "belvedere-black-granite-slab-white-veining-ontario",
     "format": "slab",
     "colors": [
       "grey"
@@ -80,7 +80,7 @@
     "thickness": "2 cm, 3 cm",
     "img_small": "images/granite/bianco-antico-white-granite-slab-ontario.jpg",
     "img_large": "images/granite/bianco-antico-white-granite-slab-ontario.jpg",
-    "slug": "bianco_antico",
+    "slug": "bianco-antico-white-granite-slab-ontario",
     "format": "slab",
     "colors": [
       "white"
@@ -95,7 +95,7 @@
     "thickness": "2 cm",
     "img_small": "images/granite/bianco-colorado-light-grey-granite-slab-ontario.jpg",
     "img_large": "images/granite/bianco-colorado-light-grey-granite-slab-ontario.jpg",
-    "slug": "bia_col",
+    "slug": "bianco-colorado-light-grey-granite-slab-ontario",
     "format": "slab",
     "colors": [
       "grey"
@@ -110,7 +110,7 @@
     "thickness": "3 cm",
     "img_small": "images/granite/aspen-white-granite-slab-ontario.jpg",
     "img_large": "images/granite/aspen-white-granite-slab-ontario.jpg",
-    "slug": "aspen_white",
+    "slug": "aspen-white-granite-slab-ontario",
     "format": "slab",
     "colors": [
       "white"
@@ -125,7 +125,7 @@
     "thickness": "2 cm, 3 cm",
     "img_small": "images/granite/alaska-white-grey-speckled-granite-slab.jpg",
     "img_large": "images/granite/alaska-white-grey-speckled-granite-slab.jpg",
-    "slug": "alaska_white",
+    "slug": "alaska-white-grey-speckled-granite-slab",
     "format": "slab",
     "colors": [
       "white"
@@ -140,7 +140,7 @@
     "thickness": "3 cm",
     "img_small": "images/granite/azul-platino-light-grey-speckled-granite-slab.jpg",
     "img_large": "images/granite/azul-platino-light-grey-speckled-granite-slab.jpg",
-    "slug": "azul_plat",
+    "slug": "azul-platino-light-grey-speckled-granite-slab",
     "format": "slab",
     "colors": [
       "blue"
@@ -155,7 +155,7 @@
     "thickness": "2 cm",
     "img_small": "images/granite/blue-bahia-blue-exotic-granite-slab-ontario.jpg",
     "img_large": "images/granite/blue-bahia-blue-exotic-granite-slab-ontario.jpg",
-    "slug": "blu_bahia",
+    "slug": "blue-bahia-blue-exotic-granite-slab-ontario",
     "format": "slab",
     "colors": [
       "blue"
@@ -170,7 +170,7 @@
     "thickness": "2 cm",
     "img_small": "images/granite/branco-romano-cream-granite-slab-ontario.jpg",
     "img_large": "images/granite/branco-romano-cream-granite-slab-ontario.jpg",
-    "slug": "brown_romano",
+    "slug": "branco-romano-cream-granite-slab-ontario",
     "format": "slab",
     "colors": [
       "brown"
@@ -185,7 +185,7 @@
     "thickness": "2 cm, 3 cm",
     "img_small": "images/granite/antique-brown-dark-brown-granite-slab-ontario.jpg",
     "img_large": "images/granite/antique-brown-dark-brown-granite-slab-ontario.jpg",
-    "slug": "a_brown",
+    "slug": "antique-brown-dark-brown-granite-slab-ontario",
     "format": "slab",
     "colors": [
       "brown"
@@ -200,7 +200,7 @@
     "thickness": "2 cm",
     "img_small": "images/granite/bainbrook-brown-granite-slab-ontario.jpg",
     "img_large": "images/granite/bainbrook-brown-granite-slab-ontario.jpg",
-    "slug": "bbk_brown",
+    "slug": "bainbrook-brown-granite-slab-ontario",
     "format": "slab",
     "colors": [
       "brown"
@@ -215,7 +215,7 @@
     "thickness": "2 cm, 3 cm",
     "img_small": "images/granite/baltic-brown-granite-slab-ontario.jpg",
     "img_large": "images/granite/baltic-brown-granite-slab-ontario.jpg",
-    "slug": "baltic_bwn",
+    "slug": "baltic-brown-granite-slab-ontario",
     "format": "slab",
     "colors": [
       "grey"
@@ -230,7 +230,7 @@
     "thickness": "2 cm",
     "img_small": "images/granite/caledonia-brown-grey-speckled-granite-slab.jpg",
     "img_large": "images/granite/caledonia-brown-grey-speckled-granite-slab.jpg",
-    "slug": "cale_bwn",
+    "slug": "caledonia-brown-grey-speckled-granite-slab",
     "format": "slab",
     "colors": [
       "grey"
@@ -245,7 +245,7 @@
     "thickness": "2 cm, 3 cm",
     "img_small": "images/granite/coffee-brown-granite-slab-ontario.jpg",
     "img_large": "images/granite/coffee-brown-granite-slab-ontario.jpg",
-    "slug": "coff_bwn",
+    "slug": "coffee-brown-granite-slab-ontario",
     "format": "slab",
     "colors": [
       "grey"
@@ -260,7 +260,7 @@
     "thickness": "2 cm",
     "img_small": "images/granite/colonial-white-granite-slab-ontario.jpg",
     "img_large": "images/granite/colonial-white-granite-slab-ontario.jpg",
-    "slug": "col_white",
+    "slug": "colonial-white-granite-slab-ontario",
     "format": "slab",
     "colors": [
       "white"
@@ -275,7 +275,7 @@
     "thickness": "2 cm",
     "img_small": "images/granite/coral-brown-grey-brown-granite-slab-ontario.jpg",
     "img_large": "images/granite/coral-brown-grey-brown-granite-slab-ontario.jpg",
-    "slug": "cor_bwn",
+    "slug": "coral-brown-grey-brown-granite-slab-ontario",
     "format": "slab",
     "colors": [
       "grey"
@@ -290,7 +290,7 @@
     "thickness": "2 cm",
     "img_small": "images/granite/coral-gold-granite-slab-ontario.jpg",
     "img_large": "images/granite/coral-gold-granite-slab-ontario.jpg",
-    "slug": "cor_gold",
+    "slug": "coral-gold-granite-slab-ontario",
     "format": "slab",
     "colors": [
       "yellow"
@@ -305,7 +305,7 @@
     "thickness": "2 cm",
     "img_small": "images/granite/azul-coast-blue-grey-exotic-granite-slab-ontario.jpg",
     "img_large": "images/granite/azul-coast-blue-grey-exotic-granite-slab-ontario.jpg",
-    "slug": "azul_coast",
+    "slug": "azul-coast-blue-grey-exotic-granite-slab-ontario",
     "format": "slab",
     "colors": [
       "blue"
@@ -320,7 +320,7 @@
     "thickness": "2 cm, 3 cm",
     "img_small": "images/granite/delicatus-white-granite-slab-ontario.jpg",
     "img_large": "images/granite/delicatus-white-granite-slab-ontario.jpg",
-    "slug": "del_white",
+    "slug": "delicatus-white-granite-slab-ontario",
     "format": "slab",
     "colors": [
       "white"
@@ -335,7 +335,7 @@
     "thickness": "2 cm",
     "img_small": "images/granite/desert-brown-taupe-granite-slab-ontario.jpg",
     "img_large": "images/granite/desert-brown-taupe-granite-slab-ontario.jpg",
-    "slug": "desert_bwn",
+    "slug": "desert-brown-taupe-granite-slab-ontario",
     "format": "slab",
     "colors": [
       "grey"
@@ -350,7 +350,7 @@
     "thickness": "3 cm",
     "img_small": "images/granite/dueto-dark-brown-granite-slab-ontario.jpg",
     "img_large": "images/granite/dueto-dark-brown-granite-slab-ontario.jpg",
-    "slug": "dueto",
+    "slug": "dueto-dark-brown-granite-slab-ontario",
     "format": "slab",
     "colors": [
       "grey"
@@ -365,7 +365,7 @@
     "thickness": "2 cm",
     "img_small": "images/granite/elegant-brown-grey-brown-granite-slab-ontario.jpg",
     "img_large": "images/granite/elegant-brown-grey-brown-granite-slab-ontario.jpg",
-    "slug": "el_bwm",
+    "slug": "elegant-brown-grey-brown-granite-slab-ontario",
     "format": "slab",
     "colors": [
       "grey"
@@ -380,7 +380,7 @@
     "thickness": "2 cm, 3 cm",
     "img_small": "images/granite/everest-white-granite-slab-ontario.jpg",
     "img_large": "images/granite/everest-white-granite-slab-ontario.jpg",
-    "slug": "ever_white",
+    "slug": "everest-white-granite-slab-ontario",
     "format": "slab",
     "colors": [
       "white"
@@ -395,7 +395,7 @@
     "thickness": "2 cm",
     "img_small": "images/granite/black-fantasy-granite-slab-ontario.jpg",
     "img_large": "images/granite/black-fantasy-granite-slab-ontario.jpg",
-    "slug": "black_fan",
+    "slug": "black-fantasy-granite-slab-ontario",
     "format": "slab",
     "colors": [
       "black"
@@ -410,7 +410,7 @@
     "thickness": "2 cm",
     "img_small": "images/granite/diamond-arrow-granite-slab-ontario.jpg",
     "img_large": "images/granite/diamond-arrow-granite-slab-ontario.jpg",
-    "slug": "dia_arr",
+    "slug": "diamond-arrow-granite-slab-ontario",
     "format": "slab",
     "colors": [
       "grey"
@@ -425,7 +425,7 @@
     "thickness": "2 cm",
     "img_small": "images/granite/fusion-pink-grey-exotic-granite-slab-ontario.jpg",
     "img_large": "images/granite/fusion-pink-grey-exotic-granite-slab-ontario.jpg",
-    "slug": "fusion",
+    "slug": "fusion-pink-grey-exotic-granite-slab-ontario",
     "format": "slab",
     "colors": [
       "grey"
@@ -440,7 +440,7 @@
     "thickness": "2 cm",
     "img_small": "images/granite/galattica-blue-black-granite-slab-ontario.jpg",
     "img_large": "images/granite/galattica-blue-black-granite-slab-ontario.jpg",
-    "slug": "gal_blue",
+    "slug": "galattica-blue-black-granite-slab-ontario",
     "format": "slab",
     "colors": [
       "blue"
@@ -455,7 +455,7 @@
     "thickness": "2 cm",
     "img_small": "images/granite/black-galaxy-black-granite-slab-ontario.jpg",
     "img_large": "images/granite/black-galaxy-black-granite-slab-ontario.jpg",
-    "slug": "black_galaxy",
+    "slug": "black-galaxy-black-granite-slab-ontario",
     "format": "slab",
     "colors": [
       "black"
@@ -470,7 +470,7 @@
     "thickness": "2 cm, 3 cm",
     "img_small": "images/granite/giallo-ornamentale-gold-granite-slab-ontario.jpg",
     "img_large": "images/granite/giallo-ornamentale-gold-granite-slab-ontario.jpg",
-    "slug": "g_ornam",
+    "slug": "giallo-ornamentale-gold-granite-slab-ontario",
     "format": "slab",
     "colors": [
       "grey"
@@ -485,7 +485,7 @@
     "thickness": "2 cm",
     "img_small": "images/granite/giallo-vicenza-granite-ontario.jpg",
     "img_large": "images/granite/giallo-vicenza-granite-ontario.jpg",
-    "slug": "g_vicenza",
+    "slug": "giallo-vicenza-granite-ontario",
     "format": "slab",
     "colors": [
       "grey"
@@ -500,7 +500,7 @@
     "thickness": "2 cm, 3 cm",
     "img_small": "images/granite/grigio-sardo-grey-granite-slab-ontario.jpg",
     "img_large": "images/granite/grigio-sardo-grey-granite-slab-ontario.jpg",
-    "slug": "grg_sardo",
+    "slug": "grigio-sardo-grey-granite-slab-ontario",
     "format": "slab",
     "colors": [
       "grey"
@@ -515,7 +515,7 @@
     "thickness": "2 cm",
     "img_small": "images/granite/himalaya-grey-light-grey-granite-slab-ontario.jpg",
     "img_large": "images/granite/himalaya-grey-light-grey-granite-slab-ontario.jpg",
-    "slug": "hima_white",
+    "slug": "himalaya-grey-light-grey-granite-slab-ontario",
     "format": "slab",
     "colors": [
       "white"
@@ -530,7 +530,7 @@
     "thickness": "3 cm",
     "img_small": "images/granite/ice-brown-granite-ontario.jpg",
     "img_large": "images/granite/ice-brown-granite-ontario.jpg",
-    "slug": "ice_brown",
+    "slug": "ice-brown-granite-ontario",
     "format": "slab",
     "colors": [
       "brown"
@@ -545,7 +545,7 @@
     "thickness": "2 cm",
     "img_small": "images/granite/illusion-grey-granite-slab-ontario.jpg",
     "img_large": "images/granite/illusion-grey-granite-slab-ontario.jpg",
-    "slug": "illusion",
+    "slug": "illusion-grey-granite-slab-ontario",
     "format": "slab",
     "colors": [
       "grey"
@@ -560,7 +560,7 @@
     "thickness": "3 cm",
     "img_small": "images/granite/imperial-coffee-black-granite-slab-ontario.jpg",
     "img_large": "images/granite/imperial-coffee-black-granite-slab-ontario.jpg",
-    "slug": "imp_coffee",
+    "slug": "imperial-coffee-black-granite-slab-ontario",
     "format": "slab",
     "colors": [
       "grey"
@@ -575,7 +575,7 @@
     "thickness": "2 cm",
     "img_small": "images/granite/camelot-ivory-cream-granite-slab-ontario.jpg",
     "img_large": "images/granite/camelot-ivory-cream-granite-slab-ontario.jpg",
-    "slug": "came_ivo",
+    "slug": "camelot-ivory-cream-granite-slab-ontario",
     "format": "slab",
     "colors": [
       "grey"
@@ -590,7 +590,7 @@
     "thickness": "2 cm",
     "img_small": "images/granite/kodiak-brown-dark-granite-slab-ontario.jpg",
     "img_large": "images/granite/kodiak-brown-dark-granite-slab-ontario.jpg",
-    "slug": "kod_bwn",
+    "slug": "kodiak-brown-dark-granite-slab-ontario",
     "format": "slab",
     "colors": [
       "grey"
@@ -605,7 +605,7 @@
     "thickness": "2 cm",
     "img_small": "images/granite/labrador-angolo-black-granite-slab-ontario.jpg",
     "img_large": "images/granite/labrador-angolo-black-granite-slab-ontario.jpg",
-    "slug": "lab_an_black",
+    "slug": "labrador-angolo-black-granite-slab-ontario",
     "format": "slab",
     "colors": [
       "black"
@@ -620,7 +620,7 @@
     "thickness": "2 cm",
     "img_small": "images/granite/lennon-grey-white-granite-slab-ontario.jpg",
     "img_large": "images/granite/lennon-grey-white-granite-slab-ontario.jpg",
-    "slug": "lennon",
+    "slug": "lennon-grey-white-granite-slab-ontario",
     "format": "slab",
     "colors": [
       "grey"
@@ -635,7 +635,7 @@
     "thickness": "2 cm",
     "img_small": "images/granite/luna-pearl-grey-granite-slab-ontario.jpg",
     "img_large": "images/granite/luna-pearl-grey-granite-slab-ontario.jpg",
-    "slug": "luna_prl",
+    "slug": "luna-pearl-grey-granite-slab-ontario",
     "format": "slab",
     "colors": [
       "grey"
@@ -650,7 +650,7 @@
     "thickness": "2 cm",
     "img_small": "images/granite/black-marinace-pebble-granite-slab-ontario.jpg",
     "img_large": "images/granite/black-marinace-pebble-granite-slab-ontario.jpg",
-    "slug": "black_mar",
+    "slug": "black-marinace-pebble-granite-slab-ontario",
     "format": "slab",
     "colors": [
       "black"
@@ -665,7 +665,7 @@
     "thickness": "2 cm",
     "img_small": "images/granite/moscavita-white-crystal-granite-slab-ontario.jpg",
     "img_large": "images/granite/moscavita-white-crystal-granite-slab-ontario.jpg",
-    "slug": "mos_cri",
+    "slug": "moscavita-white-crystal-granite-slab-ontario",
     "format": "slab",
     "colors": [
       "grey"
@@ -680,7 +680,7 @@
     "thickness": "2 cm",
     "img_small": "images/granite/negresco-granite-ontario.jpg",
     "img_large": "images/granite/negresco-granite-ontario.jpg",
-    "slug": "negresco",
+    "slug": "negresco-granite-ontario",
     "format": "slab",
     "colors": [
       "grey"
@@ -695,7 +695,7 @@
     "thickness": "2 cm",
     "img_small": "images/granite/nero-galassia-black-granite-slab-ontario.jpg",
     "img_large": "images/granite/nero-galassia-black-granite-slab-ontario.jpg",
-    "slug": "nero_galas",
+    "slug": "nero-galassia-black-granite-slab-ontario",
     "format": "slab",
     "colors": [
       "black"
@@ -710,7 +710,7 @@
     "thickness": "2 cm, 3 cm",
     "img_small": "images/granite/nero-impala-dark-grey-granite-slab-ontario.jpg",
     "img_large": "images/granite/nero-impala-dark-grey-granite-slab-ontario.jpg",
-    "slug": "nro_impala",
+    "slug": "nero-impala-dark-grey-granite-slab-ontario",
     "format": "slab",
     "colors": [
       "grey"
@@ -725,7 +725,7 @@
     "thickness": "2 cm, 3 cm",
     "img_small": "images/granite/netuno-bordeaux-cream-granite-slab-ontario.jpg",
     "img_large": "images/granite/netuno-bordeaux-cream-granite-slab-ontario.jpg",
-    "slug": "net_bord",
+    "slug": "netuno-bordeaux-cream-granite-slab-ontario",
     "format": "slab",
     "colors": [
       "grey"
@@ -740,7 +740,7 @@
     "thickness": "2 cm",
     "img_small": "images/granite/niagara-gold-granite-slab-ontario.jpg",
     "img_large": "images/granite/niagara-gold-granite-slab-ontario.jpg",
-    "slug": "nia_gold",
+    "slug": "niagara-gold-granite-slab-ontario",
     "format": "slab",
     "colors": [
       "yellow"
@@ -755,7 +755,7 @@
     "thickness": "2 cm, 3 cm",
     "img_small": "images/granite/black-granite-slab-solid-black-ontario.jpg",
     "img_large": "images/granite/black-granite-slab-solid-black-ontario.jpg",
-    "slug": "ab_black",
+    "slug": "black-granite-slab-solid-black-ontario",
     "format": "slab",
     "colors": [
       "black"
@@ -770,7 +770,7 @@
     "thickness": "2 cm",
     "img_small": "images/granite/american-black-granite-slab-close-up-ontario.jpg",
     "img_large": "images/granite/american-black-granite-slab-close-up-ontario.jpg",
-    "slug": "am_black",
+    "slug": "american-black-granite-slab-close-up-ontario",
     "format": "slab",
     "colors": [
       "black"
@@ -785,7 +785,7 @@
     "thickness": "2 cm, 3 cm",
     "img_small": "images/granite/cambrian-black-granite-slab-ontario.jpg",
     "img_large": "images/granite/cambrian-black-granite-slab-ontario.jpg",
-    "slug": "cam_black",
+    "slug": "cambrian-black-granite-slab-ontario",
     "format": "slab",
     "colors": [
       "black"
@@ -800,7 +800,7 @@
     "thickness": "2 cm, 3 cm",
     "img_small": "images/granite/new-caledonia-light-grey-granite-slab-ontario.jpg",
     "img_large": "images/granite/new-caledonia-light-grey-granite-slab-ontario.jpg",
-    "slug": "new_caled",
+    "slug": "new-caledonia-light-grey-granite-slab-ontario",
     "format": "slab",
     "colors": [
       "grey"
@@ -815,7 +815,7 @@
     "thickness": "2 cm",
     "img_small": "images/granite/misty-night-black-white-veined-granite-slab-ontario.jpg",
     "img_large": "images/granite/misty-night-black-white-veined-granite-slab-ontario.jpg",
-    "slug": "mis_nig",
+    "slug": "misty-night-black-white-veined-granite-slab-ontario",
     "format": "slab",
     "colors": [
       "grey"
@@ -830,7 +830,7 @@
     "thickness": "2 cm",
     "img_small": "images/granite/new-venetian-gold-granite-slab-ontario.jpg",
     "img_large": "images/granite/new-venetian-gold-granite-slab-ontario.jpg",
-    "slug": "n_ven_gold",
+    "slug": "new-venetian-gold-granite-slab-ontario",
     "format": "slab",
     "colors": [
       "yellow"
@@ -845,7 +845,7 @@
     "thickness": "2 cm",
     "img_small": "images/granite/patagonia-white-black-exotic-granite-slab-ontario.jpg",
     "img_large": "images/granite/patagonia-white-black-exotic-granite-slab-ontario.jpg",
-    "slug": "patagonia",
+    "slug": "patagonia-white-black-exotic-granite-slab-ontario",
     "format": "slab",
     "colors": [
       "grey"
@@ -860,7 +860,7 @@
     "thickness": "2 cm",
     "img_small": "images/granite/blue-pearl-granite-ontario.jpg",
     "img_large": "images/granite/blue-pearl-granite-ontario.jpg",
-    "slug": "blu_pearl",
+    "slug": "blue-pearl-granite-ontario",
     "format": "slab",
     "colors": [
       "blue",
@@ -876,7 +876,7 @@
     "thickness": "2 cm, 3 cm",
     "img_small": "images/granite/black-pearl-black-granite-slab-ontario.jpg",
     "img_large": "images/granite/black-pearl-black-granite-slab-ontario.jpg",
-    "slug": "black_pearl",
+    "slug": "black-pearl-black-granite-slab-ontario",
     "format": "slab",
     "colors": [
       "black",
@@ -892,7 +892,7 @@
     "thickness": "2 cm",
     "img_small": "images/granite/roma-imperiale-granite-ontario.jpg",
     "img_large": "images/granite/roma-imperiale-granite-ontario.jpg",
-    "slug": "roma_imp",
+    "slug": "roma-imperiale-granite-ontario",
     "format": "slab",
     "colors": [
       "grey"
@@ -907,7 +907,7 @@
     "thickness": "2 cm, 3 cm",
     "img_small": "images/granite/sapphire-blue-granite-ontario.jpg",
     "img_large": "images/granite/sapphire-blue-granite-ontario.jpg",
-    "slug": "saph_blu",
+    "slug": "sapphire-blue-granite-ontario",
     "format": "slab",
     "colors": [
       "blue"
@@ -922,7 +922,7 @@
     "thickness": "2 cm, 3 cm",
     "img_small": "images/granite/serenata-white-grey-granite-slab-ontario.jpg",
     "img_large": "images/granite/serenata-white-grey-granite-slab-ontario.jpg",
-    "slug": "serenata",
+    "slug": "serenata-white-grey-granite-slab-ontario",
     "format": "slab",
     "colors": [
       "grey"
@@ -937,7 +937,7 @@
     "thickness": "2 cm",
     "img_small": "images/granite/siberian-white-granite-slab-ontario.jpg",
     "img_large": "images/granite/siberian-white-granite-slab-ontario.jpg",
-    "slug": "sib_white",
+    "slug": "siberian-white-granite-slab-ontario",
     "format": "slab",
     "colors": [
       "white"
@@ -952,7 +952,7 @@
     "thickness": "2 cm",
     "img_small": "images/granite/silver-cloud-grey-granite-slab-ontario.jpg",
     "img_large": "images/granite/silver-cloud-grey-granite-slab-ontario.jpg",
-    "slug": "sil_beach",
+    "slug": "silver-cloud-grey-granite-slab-ontario",
     "format": "slab",
     "colors": [
       "grey"
@@ -967,7 +967,7 @@
     "thickness": "2 cm, 3 cm",
     "img_small": "images/granite/silver-cloud-confirmed-granite-ontario.jpg",
     "img_large": "images/granite/silver-cloud-confirmed-granite-ontario.jpg",
-    "slug": "sil_cloud",
+    "slug": "silver-cloud-confirmed-granite-ontario",
     "format": "slab",
     "colors": [
       "grey"
@@ -982,7 +982,7 @@
     "thickness": "3 cm",
     "img_small": "images/granite/st-cecilia-gold-granite-slab-ontario.jpg",
     "img_large": "images/granite/st-cecilia-gold-granite-slab-ontario.jpg",
-    "slug": "st_cecilia",
+    "slug": "st-cecilia-gold-granite-slab-ontario",
     "format": "slab",
     "colors": [
       "grey"
@@ -997,7 +997,7 @@
     "thickness": "2 cm, 3 cm",
     "img_small": "images/granite/steel-grey-dark-granite-slab-ontario.jpg",
     "img_large": "images/granite/steel-grey-dark-granite-slab-ontario.jpg",
-    "slug": "st_grey",
+    "slug": "steel-grey-dark-granite-slab-ontario",
     "format": "slab",
     "colors": [
       "grey"
@@ -1012,7 +1012,7 @@
     "thickness": "3 cm",
     "img_small": "images/granite/super-white-grey-veined-slab-ontario.jpg",
     "img_large": "images/granite/super-white-grey-veined-slab-ontario.jpg",
-    "slug": "super_white",
+    "slug": "super-white-grey-veined-slab-ontario",
     "format": "slab",
     "colors": [
       "white"
@@ -1027,7 +1027,7 @@
     "thickness": "2 cm, 3 cm",
     "img_small": "images/granite/tan-brown-dark-granite-slab-ontario.jpg",
     "img_large": "images/granite/tan-brown-dark-granite-slab-ontario.jpg",
-    "slug": "tan_brown",
+    "slug": "tan-brown-dark-granite-slab-ontario",
     "format": "slab",
     "colors": [
       "brown",
@@ -1043,7 +1043,7 @@
     "thickness": "2 cm, 3 cm",
     "img_small": "images/granite/titanium-black-granite-slab-ontario.jpg",
     "img_large": "images/granite/titanium-black-granite-slab-ontario.jpg",
-    "slug": "titanium",
+    "slug": "titanium-black-granite-slab-ontario",
     "format": "slab",
     "colors": [
       "grey"
@@ -1058,7 +1058,7 @@
     "thickness": "3 cm",
     "img_small": "images/granite/tropical-brown-granite-slab-ontario.jpg",
     "img_large": "images/granite/tropical-brown-granite-slab-ontario.jpg",
-    "slug": "trop_bwn",
+    "slug": "tropical-brown-granite-slab-ontario",
     "format": "slab",
     "colors": [
       "grey"
@@ -1073,7 +1073,7 @@
     "thickness": "2 cm",
     "img_small": "images/granite/tropical-white-grey-granite-slab-ontario.jpg",
     "img_large": "images/granite/tropical-white-grey-granite-slab-ontario.jpg",
-    "slug": "trop_white",
+    "slug": "tropical-white-grey-granite-slab-ontario",
     "format": "slab",
     "colors": [
       "white"
@@ -1088,7 +1088,7 @@
     "thickness": "2 cm",
     "img_small": "images/granite/typhoon-bordeaux-cream-gold-granite-slab-ontario.jpg",
     "img_large": "images/granite/typhoon-bordeaux-cream-gold-granite-slab-ontario.jpg",
-    "slug": "typh_bord",
+    "slug": "typhoon-bordeaux-cream-gold-granite-slab-ontario",
     "format": "slab",
     "colors": [
       "grey"
@@ -1103,7 +1103,7 @@
     "thickness": "2 cm, 3 cm",
     "img_small": "images/granite/valley-white-granite-slab-ontario.jpg",
     "img_large": "images/granite/valley-white-granite-slab-ontario.jpg",
-    "slug": "valley_white",
+    "slug": "valley-white-granite-slab-ontario",
     "format": "slab",
     "colors": [
       "white"
@@ -1118,7 +1118,7 @@
     "thickness": "2 cm, 3 cm",
     "img_small": "images/granite/verde-bahia-dark-green-granite-slab-ontario.jpg",
     "img_large": "images/granite/verde-bahia-dark-green-granite-slab-ontario.jpg",
-    "slug": "verde_bah",
+    "slug": "verde-bahia-dark-green-granite-slab-ontario",
     "format": "slab",
     "colors": [
       "green"
@@ -1133,7 +1133,7 @@
     "thickness": "2 cm",
     "img_small": "images/granite/peacock-green-black-granite-slab-ontario.jpg",
     "img_large": "images/granite/peacock-green-black-granite-slab-ontario.jpg",
-    "slug": "peacock",
+    "slug": "peacock-green-black-granite-slab-ontario",
     "format": "slab",
     "colors": [
       "grey"
@@ -1148,7 +1148,7 @@
     "thickness": "2 cm",
     "img_small": "images/granite/via-lattea-black-white-veined-granite-slab-ontario.jpg",
     "img_large": "images/granite/via-lattea-black-white-veined-granite-slab-ontario.jpg",
-    "slug": "via_lattea",
+    "slug": "via-lattea-black-white-veined-granite-slab-ontario",
     "format": "slab",
     "colors": [
       "grey"
@@ -1163,7 +1163,7 @@
     "thickness": "2 cm",
     "img_small": "images/granite/white-torroncino-pale-grey-beige-linear-granite-slab.jpg",
     "img_large": "images/granite/white-torroncino-pale-grey-beige-linear-granite-slab.jpg",
-    "slug": "white_torr",
+    "slug": "white-torroncino-pale-grey-beige-linear-granite-slab",
     "format": "slab",
     "colors": [
       "white"
@@ -1178,7 +1178,7 @@
     "thickness": "3 cm",
     "img_small": "images/granite/cambrian-black-flamed-granite-slab-ontario.jpg",
     "img_large": "images/granite/cambrian-black-flamed-granite-slab-ontario.jpg",
-    "slug": "cam_black_fl",
+    "slug": "cambrian-black-flamed-granite-slab-ontario",
     "format": "slab",
     "colors": [
       "black"
@@ -1193,7 +1193,7 @@
     "thickness": "2 cm",
     "img_small": "images/granite/basaltina-grey-stone-slab-ontario.jpg",
     "img_large": "images/granite/basaltina-grey-stone-slab-ontario.jpg",
-    "slug": "basalt",
+    "slug": "basaltina-grey-stone-slab-ontario",
     "format": "slab",
     "colors": [
       "grey"
@@ -1208,7 +1208,7 @@
     "thickness": "2 cm",
     "img_small": "images/granite/alpha-white-granite-slab-ontario.jpg",
     "img_large": "images/granite/alpha-white-granite-slab-ontario.jpg",
-    "slug": "alp_white",
+    "slug": "alpha-white-granite-slab-ontario",
     "format": "slab",
     "colors": [
       "white"
@@ -1223,7 +1223,7 @@
     "thickness": "2 cm",
     "img_small": "images/granite/black-2cm-charcoal-granite-slab-ontario.jpg",
     "img_large": "images/granite/black-2cm-charcoal-granite-slab-ontario.jpg",
-    "slug": "ab_black_2cmhd",
+    "slug": "black-2cm-charcoal-granite-slab-ontario",
     "format": "slab",
     "colors": [
       "black"
@@ -1238,7 +1238,7 @@
     "thickness": "2 cm",
     "img_small": "images/granite/silver-grey-honed-granite-slab-ontario.jpg",
     "img_large": "images/granite/silver-grey-honed-granite-slab-ontario.jpg",
-    "slug": "sil_grey",
+    "slug": "silver-grey-honed-granite-slab-ontario",
     "format": "slab",
     "colors": [
       "grey"
@@ -1253,7 +1253,7 @@
     "thickness": "2 cm, 3 cm",
     "img_small": "images/granite/belvedere-leather-black-granite-slab-ontario.jpg",
     "img_large": "images/granite/belvedere-leather-black-granite-slab-ontario.jpg",
-    "slug": "belved_lf",
+    "slug": "belvedere-leather-black-granite-slab-ontario",
     "format": "slab",
     "colors": [
       "grey"
@@ -1268,7 +1268,7 @@
     "thickness": "2 cm",
     "img_small": "images/granite/antique-brown-leather-granite-slab-ontario.jpg",
     "img_large": "images/granite/antique-brown-leather-granite-slab-ontario.jpg",
-    "slug": "a_brown_lf",
+    "slug": "antique-brown-leather-granite-slab-ontario",
     "format": "slab",
     "colors": [
       "brown"
@@ -1283,7 +1283,7 @@
     "thickness": "2 cm",
     "img_small": "images/granite/matrix-leather-dark-granite-slab-ontario.jpg",
     "img_large": "images/granite/matrix-leather-dark-granite-slab-ontario.jpg",
-    "slug": "matrix_lf",
+    "slug": "matrix-leather-dark-granite-slab-ontario",
     "format": "slab",
     "colors": [
       "grey"
@@ -1298,7 +1298,7 @@
     "thickness": "2 cm",
     "img_small": "images/granite/black-leather-granite-slab-ontario.jpg",
     "img_large": "images/granite/black-leather-granite-slab-ontario.jpg",
-    "slug": "ab_black_lf",
+    "slug": "black-leather-granite-slab-ontario",
     "format": "slab",
     "colors": [
       "black"
@@ -1313,7 +1313,7 @@
     "thickness": "2 cm",
     "img_small": "images/granite/misty-night-leather-black-silver-granite-slab-ontario.jpg",
     "img_large": "images/granite/misty-night-leather-black-silver-granite-slab-ontario.jpg",
-    "slug": "mis_nig_lf",
+    "slug": "misty-night-leather-black-silver-granite-slab-ontario",
     "format": "slab",
     "colors": [
       "grey"
@@ -1328,7 +1328,7 @@
     "thickness": "2 cm",
     "img_small": "images/granite/taj-mahal-cream-granite-slab-ontario.jpg",
     "img_large": "images/granite/taj-mahal-cream-granite-slab-ontario.jpg",
-    "slug": "taj_mah_lf",
+    "slug": "taj-mahal-cream-granite-slab-ontario",
     "format": "slab",
     "colors": [
       "grey"
@@ -1343,7 +1343,7 @@
     "thickness": "3 cm",
     "img_small": "images/granite/via-lattea-leather-black-granite-slab.jpg",
     "img_large": "images/granite/via-lattea-leather-black-granite-slab.jpg",
-    "slug": "via_latt_lf",
+    "slug": "via-lattea-leather-black-granite-slab",
     "format": "slab",
     "colors": [
       "grey"
@@ -1358,7 +1358,7 @@
     "thickness": "2 cm",
     "img_small": "images/granite/angola-black-granite-slab-ontario.jpg",
     "img_large": "images/granite/angola-black-granite-slab-ontario.jpg",
-    "slug": "ang_black_sc",
+    "slug": "angola-black-granite-slab-ontario",
     "format": "slab",
     "colors": [
       "black"
@@ -1373,7 +1373,7 @@
     "thickness": "2 cm",
     "img_small": "images/granite/matrix-sc-grey-granite-slab-ontario.jpg",
     "img_large": "images/granite/matrix-sc-grey-granite-slab-ontario.jpg",
-    "slug": "matrix_sc",
+    "slug": "matrix-sc-grey-granite-slab-ontario",
     "format": "slab",
     "colors": [
       "grey"
@@ -1388,7 +1388,7 @@
     "thickness": "",
     "img_small": "images/granite/bianco-colonnata-white-grey-stone-ontario.jpg",
     "img_large": "images/granite/bianco-colonnata-white-grey-stone-ontario.jpg",
-    "slug": "bia_col_tile",
+    "slug": "bianco-colonnata-white-grey-stone-ontario",
     "format": "tile",
     "colors": [
       "grey"
@@ -1403,7 +1403,7 @@
     "thickness": "",
     "img_small": "images/granite/blue-pearl-granite-tile-12x12-ontario.jpg",
     "img_large": "images/granite/blue-pearl-granite-tile-12x12-ontario.jpg",
-    "slug": "blue_pearl_tile",
+    "slug": "blue-pearl-granite-tile-12x12-ontario",
     "format": "tile",
     "colors": [
       "blue",
@@ -1419,7 +1419,7 @@
     "thickness": "",
     "img_small": "images/granite/black-galaxy-granite-tile-12x24-ontario.jpg",
     "img_large": "images/granite/black-galaxy-granite-tile-12x24-ontario.jpg",
-    "slug": "black_galaxy_tile",
+    "slug": "black-galaxy-granite-tile-12x24-ontario",
     "format": "tile",
     "colors": [
       "black"
@@ -1434,7 +1434,7 @@
     "thickness": "",
     "img_small": "images/granite/grigio-sardo-granite-tile-12x24-ontario.jpg",
     "img_large": "images/granite/grigio-sardo-granite-tile-12x24-ontario.jpg",
-    "slug": "grg_sardo_tile",
+    "slug": "grigio-sardo-granite-tile-12x24-ontario",
     "format": "tile",
     "colors": [
       "grey"
@@ -1449,7 +1449,7 @@
     "thickness": "",
     "img_small": "images/granite/absolute-black-granite-tile-18x18-ontario.jpg",
     "img_large": "images/granite/absolute-black-granite-tile-18x18-ontario.jpg",
-    "slug": "abl_black_tile",
+    "slug": "absolute-black-granite-tile-18x18-ontario",
     "format": "tile",
     "colors": [
       "black"
@@ -1464,7 +1464,7 @@
     "thickness": "",
     "img_small": "images/granite/basalt-hexagon-honed-grey-mosaic-tile.jpg",
     "img_large": "images/granite/basalt-hexagon-honed-grey-mosaic-tile.jpg",
-    "slug": "basalt_hex_tile",
+    "slug": "basalt-hexagon-honed-grey-mosaic-tile",
     "format": "tile",
     "colors": [
       "grey"
@@ -1479,7 +1479,7 @@
     "thickness": "",
     "img_small": "images/granite/basalt-0-4x1-9-honed-grey-linear-mosaic-tile.jpg",
     "img_large": "images/granite/basalt-0-4x1-9-honed-grey-linear-mosaic-tile.jpg",
-    "slug": "basalt_04x19_tile",
+    "slug": "basalt-0-4x1-9-honed-grey-linear-mosaic-tile",
     "format": "tile",
     "colors": [
       "grey"
@@ -1494,7 +1494,7 @@
     "thickness": "",
     "img_small": "images/granite/basalt-herringbone-honed-grey-mosaic-tile.jpg",
     "img_large": "images/granite/basalt-herringbone-honed-grey-mosaic-tile.jpg",
-    "slug": "basalt_her_tile",
+    "slug": "basalt-herringbone-honed-grey-mosaic-tile",
     "format": "tile",
     "colors": [
       "grey"
@@ -1509,7 +1509,7 @@
     "thickness": "",
     "img_small": "images/granite/basalt-0112-honed-dark-charcoal-trim.jpg",
     "img_large": "images/granite/basalt-0112-honed-dark-charcoal-trim.jpg",
-    "slug": "basalt_0112_tile",
+    "slug": "basalt-0112-honed-dark-charcoal-trim",
     "format": "tile",
     "colors": [
       "grey"
@@ -1524,7 +1524,7 @@
     "thickness": "",
     "img_small": "images/granite/basalt-1624-honed-dark-grey-tile.jpg",
     "img_large": "images/granite/basalt-1624-honed-dark-grey-tile.jpg",
-    "slug": "basalt_1624_tile",
+    "slug": "basalt-1624-honed-dark-grey-tile",
     "format": "tile",
     "colors": [
       "grey"
@@ -1539,7 +1539,7 @@
     "thickness": "",
     "img_small": "images/granite/bianco-colonnata-white-grey-tile-12x24-ontario.jpg",
     "img_large": "images/granite/bianco-colonnata-white-grey-tile-12x24-ontario.jpg",
-    "slug": "bia_col_1224_tile",
+    "slug": "bianco-colonnata-white-grey-tile-12x24-ontario",
     "format": "tile",
     "colors": [
       "grey"
@@ -1554,7 +1554,7 @@
     "thickness": "",
     "img_small": "images/granite/grigio-sardo-honed-grey-white-speckled-granite-tile.jpg",
     "img_large": "images/granite/grigio-sardo-honed-grey-white-speckled-granite-tile.jpg",
-    "slug": "grg_sardo_1224_tile",
+    "slug": "grigio-sardo-honed-grey-white-speckled-granite-tile",
     "format": "tile",
     "colors": [
       "grey"
@@ -1569,7 +1569,7 @@
     "thickness": "",
     "img_small": "images/granite/absolute-black-granite-tile-12x36-ontario.jpg",
     "img_large": "images/granite/absolute-black-granite-tile-12x36-ontario.jpg",
-    "slug": "abl_black_1236_tile",
+    "slug": "absolute-black-granite-tile-12x36-ontario",
     "format": "tile",
     "colors": [
       "black"
@@ -1584,7 +1584,7 @@
     "thickness": "",
     "img_small": "images/granite/absolute-black-granite-tile-12x24-ontario.jpg",
     "img_large": "images/granite/absolute-black-granite-tile-12x24-ontario.jpg",
-    "slug": "abl_black_1224_tile",
+    "slug": "absolute-black-granite-tile-12x24-ontario",
     "format": "tile",
     "colors": [
       "black"

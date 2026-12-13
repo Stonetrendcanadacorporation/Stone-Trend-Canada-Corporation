@@ -5,7 +5,7 @@
     "thickness": "2 cm",
     "img_small": "images/quartzite/aria-white-grey-veined-quartzite-slab.jpg",
     "img_large": "images/quartzite/aria-white-grey-veined-quartzite-slab.jpg",
-    "slug": "aria",
+    "slug": "aria-white-grey-veined-quartzite-slab",
     "format": "slab",
     "colors": [
       "grey"
@@ -20,7 +20,7 @@
     "thickness": "2 cm, 3 cm",
     "img_small": "images/quartzite/cal-do-bras-white-grey-gold-veined-quartzite-slab.jpg",
     "img_large": "images/quartzite/cal-do-bras-white-grey-gold-veined-quartzite-slab.jpg",
-    "slug": "cal_do_bras",
+    "slug": "cal-do-bras-white-grey-gold-veined-quartzite-slab",
     "format": "slab",
     "colors": [
       "grey"
@@ -35,7 +35,7 @@
     "thickness": "2 cm",
     "img_small": "images/quartzite/capp-cc-dark-brown-cream-swirl-quartzite-slab.jpg",
     "img_large": "images/quartzite/capp-cc-dark-brown-cream-swirl-quartzite-slab.jpg",
-    "slug": "capp_cc",
+    "slug": "capp-cc-dark-brown-cream-swirl-quartzite-slab",
     "format": "slab",
     "colors": [
       "grey"
@@ -50,7 +50,7 @@
     "thickness": "2 cm",
     "img_small": "images/quartzite/cielo-grey-white-gold-veined-quartzite-slab.jpg",
     "img_large": "images/quartzite/cielo-grey-white-gold-veined-quartzite-slab.jpg",
-    "slug": "cielo",
+    "slug": "cielo-grey-white-gold-veined-quartzite-slab",
     "format": "slab",
     "colors": [
       "grey"
@@ -65,7 +65,7 @@
     "thickness": "2 cm",
     "img_small": "images/quartzite/corteccia-grey-banded-quartzite-slab.jpg",
     "img_large": "images/quartzite/corteccia-grey-banded-quartzite-slab.jpg",
-    "slug": "corteccia",
+    "slug": "corteccia-grey-banded-quartzite-slab",
     "format": "slab",
     "colors": [
       "grey"
@@ -80,7 +80,7 @@
     "thickness": "2 cm, 3 cm",
     "img_small": "images/quartzite/cristallo-cream-beige-crystalline-quartzite-slab.jpg",
     "img_large": "images/quartzite/cristallo-cream-beige-crystalline-quartzite-slab.jpg",
-    "slug": "cristallo",
+    "slug": "cristallo-cream-beige-crystalline-quartzite-slab",
     "format": "slab",
     "colors": [
       "grey"
@@ -95,7 +95,7 @@
     "thickness": "2 cm",
     "img_small": "images/quartzite/cris-pink-blush-pink-white-veined-quartzite-slab.jpg",
     "img_large": "images/quartzite/cris-pink-blush-pink-white-veined-quartzite-slab.jpg",
-    "slug": "cris_pink",
+    "slug": "cris-pink-blush-pink-white-veined-quartzite-slab",
     "format": "slab",
     "colors": [
       "pink"
@@ -110,7 +110,7 @@
     "thickness": "2 cm",
     "img_small": "images/quartzite/emerald-green-rust-veined-quartzite-slab.jpg",
     "img_large": "images/quartzite/emerald-green-rust-veined-quartzite-slab.jpg",
-    "slug": "emerald",
+    "slug": "emerald-green-rust-veined-quartzite-slab",
     "format": "slab",
     "colors": [
       "grey"
@@ -125,7 +125,7 @@
     "thickness": "2 cm, 3 cm",
     "img_small": "images/quartzite/fan-brown-white-grey-taupe-wave-quartzite-slab.jpg",
     "img_large": "images/quartzite/fan-brown-white-grey-taupe-wave-quartzite-slab.jpg",
-    "slug": "fan_brown",
+    "slug": "fan-brown-white-grey-taupe-wave-quartzite-slab",
     "format": "slab",
     "colors": [
       "brown"
@@ -140,7 +140,7 @@
     "thickness": "2 cm",
     "img_small": "images/quartzite/iceberg-white-grey-rust-veined-quartzite-slab.jpg",
     "img_large": "images/quartzite/iceberg-white-grey-rust-veined-quartzite-slab.jpg",
-    "slug": "iceberg",
+    "slug": "iceberg-white-grey-rust-veined-quartzite-slab",
     "format": "slab",
     "colors": [
       "white"
@@ -155,7 +155,7 @@
     "thickness": "3 cm",
     "img_small": "images/quartzite/lumen-white-fine-grey-veined-quartzite-slab.jpg",
     "img_large": "images/quartzite/lumen-white-fine-grey-veined-quartzite-slab.jpg",
-    "slug": "lumen",
+    "slug": "lumen-white-fine-grey-veined-quartzite-slab",
     "format": "slab",
     "colors": [
       "grey"
@@ -170,7 +170,7 @@
     "thickness": "2 cm",
     "img_small": "images/quartzite/blue-michel-pale-blue-grey-quartzite-slab.jpg",
     "img_large": "images/quartzite/blue-michel-pale-blue-grey-quartzite-slab.jpg",
-    "slug": "blue_michel",
+    "slug": "blue-michel-pale-blue-grey-quartzite-slab",
     "format": "slab",
     "colors": [
       "blue"
@@ -185,7 +185,7 @@
     "thickness": "2 cm",
     "img_small": "images/quartzite/m-fusion-blue-grey-rust-veined-quartzite-slab.jpg",
     "img_large": "images/quartzite/m-fusion-blue-grey-rust-veined-quartzite-slab.jpg",
-    "slug": "m_fusion",
+    "slug": "m-fusion-blue-grey-rust-veined-quartzite-slab",
     "format": "slab",
     "colors": [
       "grey"
@@ -200,7 +200,7 @@
     "thickness": "2 cm",
     "img_small": "images/quartzite/montblanc-white-fine-grey-veined-quartzite-slab.jpg",
     "img_large": "images/quartzite/montblanc-white-fine-grey-veined-quartzite-slab.jpg",
-    "slug": "montblanc",
+    "slug": "montblanc-white-fine-grey-veined-quartzite-slab",
     "format": "slab",
     "colors": [
       "grey"
@@ -215,7 +215,7 @@
     "thickness": "2 cm",
     "img_small": "images/quartzite/palomino-gold-ochre-brown-quartzite-slab.jpg",
     "img_large": "images/quartzite/palomino-gold-ochre-brown-quartzite-slab.jpg",
-    "slug": "palomino",
+    "slug": "palomino-gold-ochre-brown-quartzite-slab",
     "format": "slab",
     "colors": [
       "grey"
@@ -230,7 +230,7 @@
     "thickness": "2 cm",
     "img_small": "images/quartzite/alt-stn-grey-white-veined-quartzite-slab.jpg",
     "img_large": "images/quartzite/alt-stn-grey-white-veined-quartzite-slab.jpg",
-    "slug": "alt_stn",
+    "slug": "alt-stn-grey-white-veined-quartzite-slab",
     "format": "slab",
     "colors": [
       "grey"
@@ -245,7 +245,7 @@
     "thickness": "2 cm",
     "img_small": "images/quartzite/python-grey-white-swirl-quartzite-slab.jpg",
     "img_large": "images/quartzite/python-grey-white-swirl-quartzite-slab.jpg",
-    "slug": "python",
+    "slug": "python-grey-white-swirl-quartzite-slab",
     "format": "slab",
     "colors": [
       "grey"
@@ -260,7 +260,7 @@
     "thickness": "2 cm",
     "img_small": "images/quartzite/aust-dream-cream-gold-veined-quartzite-slab.jpg",
     "img_large": "images/quartzite/aust-dream-cream-gold-veined-quartzite-slab.jpg",
-    "slug": "aust_dream",
+    "slug": "aust-dream-cream-gold-veined-quartzite-slab",
     "format": "slab",
     "colors": [
       "grey"
@@ -273,9 +273,9 @@
     "name": "Sky White",
     "code": "GM.SB.SKY.WHITE.2CM",
     "thickness": "2 cm",
-    "img_small": "images/quartzite/sky_white.jpg",
-    "img_large": "images/quartzite/sky_white.jpg",
-    "slug": "sky_white",
+    "img_small": "images/quartzite/sky-white-light-grey-marble-slab.jpg",
+    "img_large": "images/quartzite/sky-white-light-grey-marble-slab.jpg",
+    "slug": "sky-white-light-grey-marble-slab",
     "format": "slab",
     "colors": [
       "white"
@@ -290,7 +290,7 @@
     "thickness": "3 cm",
     "img_small": "images/quartzite/symphony-soft-white-grey-quartzite-slab.jpg",
     "img_large": "images/quartzite/symphony-soft-white-grey-quartzite-slab.jpg",
-    "slug": "symphony",
+    "slug": "symphony-soft-white-grey-quartzite-slab",
     "format": "slab",
     "colors": [
       "grey"
@@ -305,7 +305,7 @@
     "thickness": "2 cm",
     "img_small": "images/quartzite/tahiti-cream-taupe-layered-quartzite-slab.jpg",
     "img_large": "images/quartzite/tahiti-cream-taupe-layered-quartzite-slab.jpg",
-    "slug": "tahiti",
+    "slug": "tahiti-cream-taupe-layered-quartzite-slab",
     "format": "slab",
     "colors": [
       "grey"
@@ -320,7 +320,7 @@
     "thickness": "2 cm",
     "img_small": "images/quartzite/taj-mahal-cream-soft-veined-quartzite-slab.jpg",
     "img_large": "images/quartzite/taj-mahal-cream-soft-veined-quartzite-slab.jpg",
-    "slug": "taj_mahal",
+    "slug": "taj-mahal-cream-soft-veined-quartzite-slab",
     "format": "slab",
     "colors": [
       "grey"
@@ -335,7 +335,7 @@
     "thickness": "2 cm",
     "img_small": "images/quartzite/white-macau-white-linear-grey-veined-quartzite-slab.jpg",
     "img_large": "images/quartzite/white-macau-white-linear-grey-veined-quartzite-slab.jpg",
-    "slug": "white_macau",
+    "slug": "white-macau-white-linear-grey-veined-quartzite-slab",
     "format": "slab",
     "colors": [
       "white"
@@ -350,7 +350,7 @@
     "thickness": "2 cm",
     "img_small": "images/quartzite/white-pri-light-grey-dark-veined-quartzite-slab.jpg",
     "img_large": "images/quartzite/white-pri-light-grey-dark-veined-quartzite-slab.jpg",
-    "slug": "white_pri",
+    "slug": "white-pri-light-grey-dark-veined-quartzite-slab",
     "format": "slab",
     "colors": [
       "white"
@@ -365,7 +365,7 @@
     "thickness": "2 cm",
     "img_small": "images/quartzite/el-black-bd-charcoal-banded-quartzite-slab.jpg",
     "img_large": "images/quartzite/el-black-bd-charcoal-banded-quartzite-slab.jpg",
-    "slug": "el_black_bd",
+    "slug": "el-black-bd-charcoal-banded-quartzite-slab",
     "format": "slab",
     "colors": [
       "black"
@@ -380,7 +380,7 @@
     "thickness": "2 cm",
     "img_small": "images/quartzite/el-brown-honed-charcoal-banded-quartzite-slab.jpg",
     "img_large": "images/quartzite/el-brown-honed-charcoal-banded-quartzite-slab.jpg",
-    "slug": "el_brown",
+    "slug": "el-brown-honed-charcoal-banded-quartzite-slab",
     "format": "slab",
     "colors": [
       "brown"
@@ -395,7 +395,7 @@
     "thickness": "3 cm",
     "img_small": "images/quartzite/fan-brown-lf-white-grey-taupe-wave-quartzite-slab.jpg",
     "img_large": "images/quartzite/fan-brown-lf-white-grey-taupe-wave-quartzite-slab.jpg",
-    "slug": "fan_brown_lf",
+    "slug": "fan-brown-lf-white-grey-taupe-wave-quartzite-slab",
     "format": "slab",
     "colors": [
       "brown"
@@ -410,7 +410,7 @@
     "thickness": "2 cm",
     "img_small": "images/quartzite/car-black-charcoal-quartzite-slab.jpg",
     "img_large": "images/quartzite/car-black-charcoal-quartzite-slab.jpg",
-    "slug": "car_black",
+    "slug": "car-black-charcoal-quartzite-slab",
     "format": "slab",
     "colors": [
       "black"
@@ -425,7 +425,7 @@
     "thickness": "2 cm",
     "img_small": "images/quartzite/black-fan-lf-black-gold-veined-quartzite-slab.jpg",
     "img_large": "images/quartzite/black-fan-lf-black-gold-veined-quartzite-slab.jpg",
-    "slug": "black_fan_lf",
+    "slug": "black-fan-lf-black-gold-veined-quartzite-slab",
     "format": "slab",
     "colors": [
       "black"
@@ -440,7 +440,7 @@
     "thickness": "2 cm",
     "img_small": "images/quartzite/azu-macaubas-blue-linear-veined-quartzite-slab.jpg",
     "img_large": "images/quartzite/azu-macaubas-blue-linear-veined-quartzite-slab.jpg",
-    "slug": "azu_macaubas",
+    "slug": "azu-macaubas-blue-linear-veined-quartzite-slab",
     "format": "slab",
     "colors": [
       "grey"

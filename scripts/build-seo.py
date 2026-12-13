@@ -28,7 +28,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 CFG = json.loads((pathlib.Path(__file__).with_name("seo.config.json")).read_text())
 SITE = os.environ.get("SITE_URL", CFG["site_url"]).rstrip("/")
 PUBLISHED = CFG["journal_published"]
-DEFAULT_OG = "images/og-default.jpg"
+DEFAULT_OG = "images/stone-trend-canada-stone-countertops-toronto-share-image.jpg"
 NOINDEX = {"email-preview.html", "my-board.html"}   # internal / personal pages                 # internal page, already noindex
 NOT_IN_SITEMAP = {"email-preview.html", "pay-invoice.html"}
 SERVICE_PAGES = {
@@ -203,6 +203,8 @@ def build_block(rel, h):
 def process(path):
     rel = str(path.relative_to(ROOT))
     h = path.read_text(encoding="utf-8")
+    if "<!-- st-redirect-stub -->" in h[:400]:   # redirect stub for a renamed URL: leave untouched
+        return "same"
     orig = h
     if "<title>" not in h or "</head>" not in h:
         return "skip"
@@ -227,6 +229,8 @@ def all_pages():
         r = p.relative_to(ROOT)
         if r.parts[0] in (".git", "node_modules"):
             continue
+        if "<!-- st-redirect-stub -->" in p.read_text(encoding="utf-8")[:400]:
+            continue   # redirect stubs are not real pages: no SEO block, not in the sitemap
         yield p
 
 

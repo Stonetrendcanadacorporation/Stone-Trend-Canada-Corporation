@@ -350,12 +350,12 @@ def build_outdoor():
           <p>Not every countertop material is made for the outdoors. Quartz is made for indoor use, so for outdoor kitchens or sunny spots we point homeowners to the options below.</p>
           <div class="services-grid material-guide-grid">
             <div class="info-card">
-              <figure class="service-figure">{img(p, "images/redesign/mat-granite.webp", "Sample of granite, a hard-wearing natural stone", 800, 600)}</figure>
+              <figure class="service-figure">{img(p, "images/redesign/black-polished-granite-slab-silver-gold-flecks.webp", "Sample of granite, a hard-wearing natural stone", 800, 600)}</figure>
               <h3>Granite</h3>
               <p>A hard-wearing natural stone with a wide range of colours and movement. A common choice for high-use kitchens, indoors and out. Seal it from time to time. <a href="granite-slabs.html">View granite slabs</a>.</p>
             </div>
             <div class="info-card">
-              <figure class="service-figure">{img(p, "images/redesign/mat-sintered.webp", "Sample of sintered stone, a resin-free large-format surface", 800, 600)}</figure>
+              <figure class="service-figure">{img(p, "images/redesign/light-grey-sintered-stone-slab-soft-charcoal-veining.webp", "Sample of sintered stone, a resin-free large-format surface", 800, 600)}</figure>
               <h3>Sintered stone</h3>
               <p>A resin-free surface made by fusing natural minerals under extreme heat and pressure, with high heat, scratch and UV resistance. <a href="sintered-stone-slabs.html">View sintered stone slabs</a>.</p>
             </div>

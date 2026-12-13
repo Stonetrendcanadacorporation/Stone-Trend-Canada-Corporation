@@ -5,7 +5,7 @@
     "thickness": "2 cm",
     "img_small": "images/travertine/jurassico-travertine-slab-ontario.jpg",
     "img_large": "images/travertine/jurassico-travertine-slab-ontario.jpg",
-    "slug": "travertine_jurassico",
+    "slug": "jurassico-travertine-slab-ontario",
     "format": "slab",
     "colors": [
       "cream"
@@ -20,7 +20,7 @@
     "thickness": "2 cm",
     "img_small": "images/travertine/navona-travertine-slab-ontario.jpg",
     "img_large": "images/travertine/navona-travertine-slab-ontario.jpg",
-    "slug": "travertine_navona",
+    "slug": "navona-travertine-slab-ontario",
     "format": "slab",
     "colors": [
       "cream"
@@ -35,7 +35,7 @@
     "thickness": "2 cm",
     "img_small": "images/travertine/noce-travertine-slab-ontario.jpg",
     "img_large": "images/travertine/noce-travertine-slab-ontario.jpg",
-    "slug": "travertine_noce",
+    "slug": "noce-travertine-slab-ontario",
     "format": "slab",
     "colors": [
       "brown"
@@ -50,7 +50,7 @@
     "thickness": "2 cm",
     "img_small": "images/travertine/light-cc-travertine-slab-ontario.jpg",
     "img_large": "images/travertine/light-cc-travertine-slab-ontario.jpg",
-    "slug": "travertine_light_cc",
+    "slug": "light-cc-travertine-slab-ontario",
     "format": "slab",
     "colors": [
       "cream"
@@ -65,7 +65,7 @@
     "thickness": "2 cm",
     "img_small": "images/travertine/light-travertine-slab-ontario.jpg",
     "img_large": "images/travertine/light-travertine-slab-ontario.jpg",
-    "slug": "travertine_light",
+    "slug": "light-travertine-slab-ontario",
     "format": "slab",
     "colors": [
       "cream"
@@ -80,7 +80,7 @@
     "thickness": "2 cm",
     "img_small": "images/travertine/travertine-romano-vein-cut-golden-beige-slab.jpg",
     "img_large": "images/travertine/travertine-romano-vein-cut-golden-beige-slab.jpg",
-    "slug": "t_romano",
+    "slug": "travertine-romano-vein-cut-golden-beige-slab",
     "format": "slab",
     "colors": [
       "cream"
@@ -95,7 +95,7 @@
     "thickness": "2 cm",
     "img_small": "images/travertine/red-travertine-slab-ontario.jpg",
     "img_large": "images/travertine/red-travertine-slab-ontario.jpg",
-    "slug": "red_travertine",
+    "slug": "red-travertine-slab-ontario",
     "format": "slab",
     "colors": [
       "orange"
@@ -110,7 +110,7 @@
     "thickness": "2 cm",
     "img_small": "images/travertine/travertine-silver-honed-ivory-vein-cut-slab.jpg",
     "img_large": "images/travertine/travertine-silver-honed-ivory-vein-cut-slab.jpg",
-    "slug": "travertine_silver",
+    "slug": "travertine-silver-honed-ivory-vein-cut-slab",
     "format": "slab",
     "colors": [
       "grey"
@@ -125,7 +125,7 @@
     "thickness": "2 cm",
     "img_small": "images/travertine/walnut-c-and-c-brown-travertine-slab.jpg",
     "img_large": "images/travertine/walnut-c-and-c-brown-travertine-slab.jpg",
-    "slug": "walnut_cc",
+    "slug": "walnut-c-and-c-brown-travertine-slab",
     "format": "slab",
     "colors": [
       "brown"

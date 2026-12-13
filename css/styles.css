@@ -1067,39 +1067,39 @@ textarea {
 }
 
 .material-media--quartz {
-  background-image: url("../images/quartz-preview.png");
+  background-image: url("../images/black-quartz-slab-white-veining-material-preview.png");
 }
 
 .material-media--granite {
-  background-image: url("../images/granite-preview.png");
+  background-image: url("../images/black-granite-slab-countertop-material-preview.png");
 }
 
 .material-media--marble {
-  background-image: url("../images/marble-preview.png");
+  background-image: url("../images/black-marble-slab-white-veining-material-preview.png");
 }
 
 .material-media--quartzite {
-  background-image: url("../images/quartzite-preview.jpg");
+  background-image: url("../images/green-pink-quartzite-slab-material-preview.jpg");
 }
 
 .material-media--porcelain {
-  background-image: url("../images/porcelain-preview.png");
+  background-image: url("../images/white-marble-look-porcelain-slab-material-preview.png");
 }
 
 .material-media--travertine {
-  background-image: url("../images/travertine-preview.png");
+  background-image: url("../images/cream-travertine-tile-material-preview.png");
 }
 
 .material-media--sintered-stone {
-  background-image: url("../images/sintered-stone-preview.jpg");
+  background-image: url("../images/light-grey-sintered-stone-slab-material-preview.jpg");
 }
 
 .material-media--natural-stone {
-  background-image: url("../images/natural-stone-preview.jpg");
+  background-image: url("../images/pink-green-natural-stone-slab-material-preview.jpg");
 }
 
 .material-media--onyx-gemstone {
-  background-image: url("../images/onyx-gemstone-preview.jpg");
+  background-image: url("../images/purple-amethyst-gemstone-slab-material-preview.jpg");
 }
 
 .material-compare {
@@ -1127,7 +1127,7 @@ textarea {
 
 .material-media--sinks {
   background-color: #f3f3f3;
-  background-image: url("../images/sinks-preview.png");
+  background-image: url("../images/black-stainless-steel-kitchen-sink-material-preview.png");
   background-size: contain;
   background-position: center;
   background-repeat: no-repeat;
@@ -1400,27 +1400,27 @@ textarea {
 }
 
 .gallery-media--res-1 {
-  background-image: url("../images/gallery/backgrounds/res-1.jpg");
+  background-image: url("../images/gallery/backgrounds/ferry-boat-on-waterfront-at-sunset.jpg");
 }
 
 .gallery-media--res-2 {
-  background-image: url("../images/gallery/backgrounds/res-2.jpg");
+  background-image: url("../images/gallery/backgrounds/bright-open-plan-living-room-wood-floor-white-sofas.jpg");
 }
 
 .gallery-media--res-3 {
-  background-image: url("../images/gallery/backgrounds/res-3.jpg");
+  background-image: url("../images/gallery/backgrounds/modern-living-room-black-feature-wall-white-gloss-floor.jpg");
 }
 
 .gallery-media--com-1 {
-  background-image: url("../images/gallery/backgrounds/com-1.jpg");
+  background-image: url("../images/gallery/backgrounds/modern-white-kitchen-island-light-wood-cabinets-under-cabinet-lighting.jpg");
 }
 
 .gallery-media--com-2 {
-  background-image: url("../images/gallery/backgrounds/com-2.jpg");
+  background-image: url("../images/gallery/backgrounds/marble-look-porcelain-bathroom-walls-floating-black-vanity.jpg");
 }
 
 .gallery-media--com-3 {
-  background-image: url("../images/gallery/backgrounds/com-3.jpg");
+  background-image: url("../images/gallery/backgrounds/white-quartz-kitchen-island-grey-veining-white-shaker-cabinets.jpg");
 }
 
 /* Marble slab cards (and porcelain slab cards – same layout/size) */

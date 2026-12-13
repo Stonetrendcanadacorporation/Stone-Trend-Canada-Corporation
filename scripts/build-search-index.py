@@ -196,6 +196,8 @@ def main():
     for d, mat in {**MATERIAL_DIRS, "sinks": "Sinks"}.items():
         for f in sorted((ROOT / d).glob("*.html")):
             h = f.read_text(encoding="utf-8")
+            if "<!-- st-redirect-stub -->" in h[:400]:   # redirect stub for a renamed URL
+                continue
             h1, title, desc = meta(h)
             name = short_title(h1) if d != "sinks" else h1
             text = f"{mat} {desc}"

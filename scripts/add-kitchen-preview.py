@@ -55,6 +55,8 @@ def markup(slides, mode="slab"):
 
 def process(path, cat):
     h = open(path, encoding="utf-8").read()
+    if "<!-- st-redirect-stub -->" in h[:400]:
+        return "same"
     if "data-kitchen-preview" in h:
         return "same"
     fmt = re.search(r"<th>Format</th><td>([^<]*)</td>", h)

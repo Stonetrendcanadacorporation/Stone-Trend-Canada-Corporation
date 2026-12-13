@@ -32,45 +32,45 @@ MATERIAL_CONFIG = [
 MISC_DOWNLOADS = [
     (
         "https://images.pexels.com/photos/2079236/pexels-photo-2079236.jpeg?auto=compress&cs=tinysrgb&w=1200",
-        "images/gallery/backgrounds/res-1.jpg",
+        "images/gallery/backgrounds/ferry-boat-on-waterfront-at-sunset.jpg",
     ),
     (
         "https://images.pexels.com/photos/3753436/pexels-photo-3753436.jpeg?auto=compress&cs=tinysrgb&w=1200",
-        "images/gallery/backgrounds/res-2.jpg",
+        "images/gallery/backgrounds/bright-open-plan-living-room-wood-floor-white-sofas.jpg",
     ),
     (
         "https://images.pexels.com/photos/279719/pexels-photo-279719.jpeg?auto=compress&cs=tinysrgb&w=1200",
-        "images/gallery/backgrounds/res-3.jpg",
+        "images/gallery/backgrounds/modern-living-room-black-feature-wall-white-gloss-floor.jpg",
     ),
     (
         "https://images.pexels.com/photos/2802097/pexels-photo-2802097.jpeg?auto=compress&cs=tinysrgb&w=1200",
-        "images/gallery/backgrounds/com-1.jpg",
+        "images/gallery/backgrounds/modern-white-kitchen-island-light-wood-cabinets-under-cabinet-lighting.jpg",
     ),
     (
         "https://images.pexels.com/photos/3735410/pexels-photo-3735410.jpeg?auto=compress&cs=tinysrgb&w=1200",
-        "images/gallery/backgrounds/com-2.jpg",
+        "images/gallery/backgrounds/marble-look-porcelain-bathroom-walls-floating-black-vanity.jpg",
     ),
     (
         "https://images.pexels.com/photos/3735417/pexels-photo-3735417.jpeg?auto=compress&cs=tinysrgb&w=1200",
-        "images/gallery/backgrounds/com-3.jpg",
+        "images/gallery/backgrounds/white-quartz-kitchen-island-grey-veining-white-shaker-cabinets.jpg",
     ),
     (
         "https://mattamy-crhratfjdcd2g9gq.z01.azurefd.net/-/media/feature/content/identity/mattamylogo.svg",
-        "images/logos/mattamy.svg",
+        "images/logos/mattamy-homes-logo.svg",
     ),
     (
         "https://upload.wikimedia.org/wikipedia/commons/e/e7/Marriott_International.svg",
-        "images/logos/marriott.svg",
+        "images/logos/marriott-mississauga-airport-hotel-logo.svg",
     ),
 ]
 
 PEXELS_REPLACEMENTS = {
-    "https://images.pexels.com/photos/2079236/pexels-photo-2079236.jpeg?auto=compress&cs=tinysrgb&w=1200": "../images/gallery/backgrounds/res-1.jpg",
-    "https://images.pexels.com/photos/3753436/pexels-photo-3753436.jpeg?auto=compress&cs=tinysrgb&w=1200": "../images/gallery/backgrounds/res-2.jpg",
-    "https://images.pexels.com/photos/279719/pexels-photo-279719.jpeg?auto=compress&cs=tinysrgb&w=1200": "../images/gallery/backgrounds/res-3.jpg",
-    "https://images.pexels.com/photos/2802097/pexels-photo-2802097.jpeg?auto=compress&cs=tinysrgb&w=1200": "../images/gallery/backgrounds/com-1.jpg",
-    "https://images.pexels.com/photos/3735410/pexels-photo-3735410.jpeg?auto=compress&cs=tinysrgb&w=1200": "../images/gallery/backgrounds/com-2.jpg",
-    "https://images.pexels.com/photos/3735417/pexels-photo-3735417.jpeg?auto=compress&cs=tinysrgb&w=1200": "../images/gallery/backgrounds/com-3.jpg",
+    "https://images.pexels.com/photos/2079236/pexels-photo-2079236.jpeg?auto=compress&cs=tinysrgb&w=1200": "../images/gallery/backgrounds/ferry-boat-on-waterfront-at-sunset.jpg",
+    "https://images.pexels.com/photos/3753436/pexels-photo-3753436.jpeg?auto=compress&cs=tinysrgb&w=1200": "../images/gallery/backgrounds/bright-open-plan-living-room-wood-floor-white-sofas.jpg",
+    "https://images.pexels.com/photos/279719/pexels-photo-279719.jpeg?auto=compress&cs=tinysrgb&w=1200": "../images/gallery/backgrounds/modern-living-room-black-feature-wall-white-gloss-floor.jpg",
+    "https://images.pexels.com/photos/2802097/pexels-photo-2802097.jpeg?auto=compress&cs=tinysrgb&w=1200": "../images/gallery/backgrounds/modern-white-kitchen-island-light-wood-cabinets-under-cabinet-lighting.jpg",
+    "https://images.pexels.com/photos/3735410/pexels-photo-3735410.jpeg?auto=compress&cs=tinysrgb&w=1200": "../images/gallery/backgrounds/marble-look-porcelain-bathroom-walls-floating-black-vanity.jpg",
+    "https://images.pexels.com/photos/3735417/pexels-photo-3735417.jpeg?auto=compress&cs=tinysrgb&w=1200": "../images/gallery/backgrounds/white-quartz-kitchen-island-grey-veining-white-shaker-cabinets.jpg",
 }
 
 
