@@ -216,12 +216,14 @@ main{position:relative;z-index:1}
 .pick .kind{font-size:12.5px;letter-spacing:.18em;color:var(--gold);margin:0 0 8px}
 .pick h2{font-size:clamp(34px,4.6vw,50px)}
 #sdesc{min-height:3.2em}
-.sw{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:20px}
-@media(max-width:520px){.sw{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.sw{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-top:20px}
+@media(min-width:761px){.pick{max-width:700px}.sw button{font-size:11.5px;padding:5px 4px 7px}}
+@media(max-width:760px){.sw{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.sw button{font-size:11.5px;padding:5px 4px 7px;border-radius:12px}.sw img{border-radius:8px}}
 .sw button{display:grid;gap:6px;background:none;border:1px solid var(--line);color:var(--stone);border-radius:14px;padding:6px 6px 8px;cursor:pointer;font-size:12.5px;min-height:44px;transition:border-color .2s}
 .sw img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:9px}
 .sw button[aria-pressed=true]{border-color:var(--gold);color:var(--ivory)}
 .sw button:hover{border-color:var(--gold2)}
+.sw button{text-shadow:0 1px 8px rgba(0,0,0,.85)}
 .prow{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;margin-top:18px;font-size:14px}
 .tlink{color:var(--gold3);text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center;border-bottom:1px solid transparent}
 .tlink:hover{border-bottom-color:var(--gold)}
@@ -240,6 +242,8 @@ main{position:relative;z-index:1}
           <button type="button" aria-pressed="false" data-i="3"><img src="images/redesign/card-porcelain.webp" alt="" width="640" height="480">Porcelain</button>
           <button type="button" aria-pressed="false" data-i="4"><img src="images/redesign/card-granite.webp" alt="" width="640" height="480">Granite</button>
           <button type="button" aria-pressed="false" data-i="5"><img src="images/redesign/card-travertine.webp" alt="" width="640" height="480">Travertine</button>
+          <button type="button" aria-pressed="false" data-i="6"><img src="images/redesign/card-sintered.webp" alt="" width="640" height="480">Sintered</button>
+          <button type="button" aria-pressed="false" data-i="7"><img src="images/redesign/card-onyx.webp" alt="" width="640" height="480">Gemstone</button>
         </div>
         <div class="prow"><a class="tlink" id="slink" href="quartz/carr_gold_j.html">Explore this slab →</a><a class="tlink" id="squote" href="#quote">Quote this slab →</a></div>
         <p class="vnote">Digital visualization using photos of real slabs from our catalogue. Colour and veining vary from slab to slab.</p>
@@ -881,7 +885,9 @@ const SL=[
  {kind:'QUARTZITE',name:'Aust Dream',mat:'Quartzite',desc:'Warm beige quartzite in soft cream, with a crackled network of golden-tan veins and pale white clouding.',url:'quartzite/aust_dream.html',tex:'images/redesign/tex-quartzite.webp',r:.2},
  {kind:'PORCELAIN',name:'Noir Gold',mat:'Porcelain slabs & tiles',desc:'A black marble-look porcelain slab with fine, delicate gold veins.',url:'porcelain/laurent_golden.html',tex:'images/redesign/tex-porcelain.webp',r:.14},
  {kind:'GRANITE',name:'Via Lattea',mat:'Granite',desc:'Black granite with fine white streaks and thin veins running mostly horizontally, keeping the black dominant.',url:'granite/via_lattea.html',tex:'images/redesign/tex-granite.webp',r:.22},
- {kind:'TRAVERTINE',name:'Travertine Navona',mat:'Travertine',desc:'Soft cream-beige travertine with gentle horizontal banding and small natural pores.',url:'travertine/travertine_navona.html',tex:'images/redesign/tex-travertine.webp',r:.45}
+ {kind:'TRAVERTINE',name:'Travertine Navona',mat:'Travertine',desc:'Soft cream-beige travertine with gentle horizontal banding and small natural pores.',url:'travertine/travertine_navona.html',tex:'images/redesign/tex-travertine.webp',r:.45},
+ {kind:'SINTERED STONE',name:'Sapphire G8034',mat:'Sintered stone',desc:'Vivid blue sintered stone with a crystal-like pattern, crossed by charcoal and gold-brown veins.',url:'sintered-stone/sapphire-g8034.html',tex:'images/redesign/tex-sintered.webp',r:.14},
+ {kind:'ONYX & GEMSTONE',name:'Golden Aura',mat:'Onyx & gemstone',desc:'Angular crystal fragments in olive gold, bronze and deep moss green, separated by fine pale lines.',url:'onyx-gemstone/golden-aura.html',tex:'images/redesign/tex-onyx.webp',r:.1}
 ];
 let cur=0;
 function showInfo(i){
