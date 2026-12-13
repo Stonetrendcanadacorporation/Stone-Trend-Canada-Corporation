@@ -324,6 +324,13 @@ def build_waterfall():
             <li><a href="journal/choosing-a-waterfall-kitchen-island.html">Choosing a waterfall kitchen island</a></li>
             <li><a href="edge-profiles.html">Edge profiles</a></li>
           </ul>
+          <h2>Waterfall island questions</h2>
+          <div class="faq-lite">
+            <details><summary>What affects the cost of a waterfall island?</summary><p>The size of the island, your slab selection, the number of waterfall panels, the mitred joints and how the veining is matched across them all play a part, along with the edge profile, cutouts and installation requirements. Each island is quoted individually. See <a href="kitchen-countertops.html#pricing">kitchen countertop pricing</a> for starting prices on the countertop itself.</p></details>
+            <details><summary>Can the veining match around the corner?</summary><p>That is the aim of a mitred waterfall. We plan how the slab is laid out so the veining continues from the top onto the side panels. How closely it matches depends on the slab, and we review the layout with you before fabrication.</p></details>
+            <details><summary>Which materials work for a waterfall island?</summary><p>Quartz, quartzite, marble, granite, porcelain and sintered stone are all used. Each behaves differently, so see <a href="journal/choosing-a-waterfall-kitchen-island.html">choosing a waterfall kitchen island</a> or browse our <a href="materials.html">materials</a>.</p></details>
+            <details><summary>Do you also make the backsplash and the rest of the countertops?</summary><p>Yes. Full-height <a href="kitchen-backsplashes.html">backsplashes</a> and perimeter <a href="kitchen-countertops.html">countertops</a> can be cut from the same slab or chosen to coordinate with the island.</p></details>
+          </div>
 {cta_band(p, "Planning a waterfall island?", "Send us your layout or a photo of the room and we will help you choose the slab and prepare a quote for supply, fabrication and installation.", "Waterfall island")}
         </div>'''
     return page("waterfall-islands.html",
@@ -444,6 +451,13 @@ def build_cabinet_service():
             <li><a href="bathroom-vanities.html">Bathroom vanities</a></li>
             <li><a href="our-process.html">Our process</a></li>
           </ul>
+          <h2>Kitchen cabinet questions</h2>
+          <div class="faq-lite">
+            <details><summary>Can you coordinate kitchen cabinets and countertops?</summary><p>Yes. Stone Trend offers kitchen cabinetry as well as stone surfaces, so cabinets and countertops can be designed to work together and coordinated through one team. See <a href="journal/matching-countertops-with-kitchen-cabinets.html">matching countertops with kitchen cabinets</a>.</p></details>
+            <details><summary>Can I replace my countertops without replacing my cabinets?</summary><p>Often, yes, if your existing cabinets are sound, level and able to support the new stone. We check this when we measure on site. Read <a href="journal/replacing-countertops-without-replacing-cabinets.html">can you replace countertops without replacing your cabinets?</a></p></details>
+            <details><summary>How do I choose a door style and colour?</summary><p>Start with our <a href="kitchen-cabinet-styles.html">cabinet styles</a>, which show digital renders of door style, colour and hardware. Final styles, materials and finishes are confirmed with you during your consultation.</p></details>
+            <details><summary>How do I get a quote for cabinets and countertops together?</summary><p>Send us your layout or a photo of the room through the <a href="index.html#quote">quote form</a>. You can also <a href="kitchen-countertops.html#estimate">estimate your countertop cost online</a> first.</p></details>
+          </div>
 {cta_band(p, "Planning new cabinets?", "Send us a photo of your room or a rough idea. We will talk through door styles, colours, finishes and stone with you.", "Cabinetry", "Request a cabinetry consultation")}
         </div>'''
     return page("kitchen-cabinets.html",
@@ -568,7 +582,7 @@ def build_services():
 {cta_band(p, "Ready to start your project?", "Share your measurements, layouts and project details and our team will get back to you.")}
         </div>'''
     return page("our-services.html",
-                "Our Services | Stone Countertop Fabrication &amp; Installation in Ontario | Stone Trend",
+                "Our Services: Stone Fabrication &amp; Installation, Ontario | Stone Trend",
                 "Residential and commercial stone fabrication and installation across Ontario: countertops, waterfall islands, vanities, backsplashes, slab supply, tenders and more.",
                 body, p, "our-services", "service")
 
@@ -762,6 +776,46 @@ art("caring-for-natural-stone", "Care", "Caring for Natural Stone Countertops",
 <h2>Know the stone you chose</h2>
 <p>Different stones behave differently. Ask us about the specific slab you have chosen, and we will tell you how to look after it.</p>
 <p>See <a href="../marble-slabs.html">marble</a>, <a href="../granite-slabs.html">granite</a>, <a href="../quartzite-slabs.html">quartzite</a> and <a href="../travertine-slabs.html">travertine</a>.</p>''')
+
+
+art("how-to-measure-kitchen-countertops", "Planning", "How to Measure Your Kitchen Countertops for an Estimate",
+    "A simple way to work out your square footage before you ask for a quote, and what to note down for the estimating team.",
+    "How to measure kitchen countertops for an estimate: a simple square-foot method, what to note for sinks and cooktops, and how exact measurements are taken later.",
+    '''<p>You do not need exact measurements to start. A rough layout is enough for an estimate, and exact dimensions are taken on site later at templating. A reasonable square footage figure simply helps you compare materials and plan a budget.</p>
+<h2>Measure each section separately</h2>
+<p>Break the kitchen into rectangles: each run of cabinets, the island or peninsula, and any bar top. For each one, measure the length along the front edge and the depth from the wall to the front edge, in inches. Multiply length by depth, then divide by 144 to convert square inches to square feet. Add the sections together.</p>
+<p>For example, a section 96 inches long and 25 inches deep is 2,400 square inches, or about 16.7 square feet.</p>
+<h2>Do not forget the extras</h2>
+<ul>
+<li><strong>Islands and overhangs.</strong> Measure the full top, including any seating overhang.</li>
+<li><strong>Corners.</strong> For L-shaped runs, measure each leg as its own rectangle so the corner is not counted twice.</li>
+<li><strong>Waterfall sides.</strong> If the stone continues down the sides of an island, note the height of each side panel. These are priced and planned separately from the top.</li>
+<li><strong>Backsplash.</strong> Note the length and the height you want, whether a short splash or a full-height wall.</li>
+</ul>
+<h2>Note what is cut out</h2>
+<p>Write down the sink type (undermount, drop-in or farmhouse), the cooktop, and any faucet or soap dispenser holes. You do not need to subtract these from your square footage. They matter for fabrication, and we confirm them with your fixture specifications.</p>
+<h2>Use the online estimator</h2>
+<p>Our <a href="../kitchen-countertops.html#estimate">countertop cost estimator</a> has a measurement helper: enter each section in inches and it adds up the square footage for you, then shows a starting estimate for each collection. See <a href="../kitchen-countertops.html#pricing">kitchen countertop pricing</a> for how the collections compare.</p>
+<h2>What happens next</h2>
+<p>Your estimate is based on the layout you give us. Once your cabinets are installed, we measure on site and make an accurate template, so the stone fits what is actually there. Read <a href="how-countertop-templating-works.html">how countertop templating works</a>.</p>''')
+
+art("replacing-countertops-without-replacing-cabinets", "Planning", "Replacing Countertops Without Replacing Cabinets",
+    "Often yes. Here is what to check about your existing cabinets first, and what to expect when only the stone changes.",
+    "Can you replace kitchen countertops without replacing the cabinets? What to check, what to expect and when new cabinetry makes sense.",
+    '''<p>In many kitchens, yes. If your cabinets are sound and you like the layout, replacing only the countertops can change the look of the whole room. A few things are worth checking first.</p>
+<h2>What to check before you decide</h2>
+<ul>
+<li><strong>Condition.</strong> The cabinet boxes should be solid, level and securely fastened. A heavier stone surface needs a sound base.</li>
+<li><strong>Layout.</strong> If you are happy with where the sink, cooktop and appliances sit, the cabinets can usually stay. A new layout may mean new cabinetry.</li>
+<li><strong>Style.</strong> Consider how your existing doors and finish will look beside the stone you are choosing. A sample in your own kitchen light helps.</li>
+</ul>
+<h2>What changes when only the stone is replaced</h2>
+<p>The existing countertops are removed, the cabinets are measured on site, and a template is made so the new stone fits what is actually there. Sinks, faucets and cooktops are matched to the new cutouts. Because the cabinets stay in place, plan for how your sink and appliances will be disconnected and reconnected during the install.</p>
+<h2>Backsplash and edges</h2>
+<p>A new countertop is a good moment to reconsider the <a href="full-height-stone-backsplashes.html">backsplash</a> and the <a href="choosing-a-countertop-edge-profile.html">edge profile</a>, since they are planned together with the stone.</p>
+<h2>When new cabinets make sense</h2>
+<p>If the boxes are damaged, the layout does not work for you, or you want a different style, it may be worth coordinating <a href="../kitchen-cabinets.html">new cabinets</a> and countertops as one project. Read about <a href="matching-countertops-with-kitchen-cabinets.html">matching countertops with kitchen cabinets</a>.</p>
+<p>Not sure which applies to you? Send us photos of your kitchen through the <a href="../index.html#quote">quote form</a>, or start with the <a href="../kitchen-countertops.html#estimate">online estimator</a>.</p>''')
 
 
 def build_journal():

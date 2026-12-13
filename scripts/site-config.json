@@ -1,0 +1,58 @@
+{
+  "_README": "ONE place for the numbers the website advertises. Edit here, then run: bash scripts/build-site.sh. The build rewrites every <span data-cfg=\"...\"> in the pages, regenerates js/pricing-config.js (used by the cost estimator) and checks that no other page quotes a different starting price. Nothing here is verified by the owner yet: see the 'owner_to_confirm' list.",
+  "owner_to_confirm": [
+    "stats.installs: '10,000+ Completed Installations' (cumulative team figure, previous and current operations)",
+    "stats.years: '10+ Years of Industry Experience' (cumulative team figure)",
+    "pricing.tiers[signature].rate: $55/sq. ft. is provisional",
+    "pricing.inclusions: what each per-sq.-ft. rate includes (material, fabrication, templating, installation, delivery), plus any minimum project size or mandatory charge",
+    "pricing.tiers[*].image: which real slabs genuinely belong to each collection (previews are illustrative until then)"
+  ],
+  "stats": {
+    "years":       { "value": 10,    "suffix": "+", "label": "Years of Industry Experience", "verified": false },
+    "installs":    { "value": 10000, "suffix": "+", "label": "Completed Installations",      "verified": false },
+    "collections": { "value": 9,     "suffix": "",  "label": "Premium Stone Collections",    "verified": true }
+  },
+  "pricing": {
+    "currency": "CAD",
+    "unit": "sq. ft.",
+    "default_area": 40,
+    "slider": { "min": 5, "max": 150, "step": 0.5 },
+    "max_area": 1000,
+    "tiers": [
+      {
+        "key": "essential",
+        "name": "Essential Collection",
+        "short": "Essential",
+        "rate": 45,
+        "tagline": "Timeless & Practical",
+        "description": "A curated selection of classic colours, understated patterns and versatile finishes, ideal for clean, timeless kitchens and everyday living.",
+        "image": "images/redesign/bright-ivory-quartz-slab-champagne-gold-veining.webp",
+        "image_alt": "Light ivory stone slab with soft champagne veining"
+      },
+      {
+        "key": "signature",
+        "name": "Signature Collection",
+        "short": "Signature",
+        "rate": 55,
+        "tagline": "Refined & Contemporary",
+        "description": "Distinctive veining, sophisticated colour palettes and refined detailing for contemporary kitchens and thoughtfully designed interiors.",
+        "image": "images/redesign/bright-white-marble-slab-bold-grey-gold-veining.webp",
+        "image_alt": "Bright white stone slab with bold grey and gold veining"
+      },
+      {
+        "key": "prestige",
+        "name": "Prestige Collection",
+        "short": "Prestige",
+        "rate": 65,
+        "tagline": "Luxury & Statement",
+        "description": "An exceptional selection of premium surfaces featuring dramatic veining, intricate detailing and designer-inspired patterns for distinctive, high-end interiors.",
+        "image": "images/redesign/dark-quartzite-slab-flowing-silver-bands-gold-veining.webp",
+        "image_alt": "Dark stone slab with flowing silver bands and fine gold veining"
+      }
+    ],
+    "conditions_short": "Estimated starting price = countertop area × the collection's starting rate, in Canadian dollars, before any applicable minimums or mandatory charges.",
+    "inclusions_confirmed": false,
+    "inclusions_text": "Your written quotation itemizes exactly what is included for your project, including any applicable minimum project size.",
+    "features_note": "These items are priced individually in your personalized quotation and are not part of the estimate above."
+  }
+}

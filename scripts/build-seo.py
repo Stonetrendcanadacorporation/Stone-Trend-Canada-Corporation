@@ -7,6 +7,7 @@ Per page (idempotent, content between <!-- st-seo --> and <!-- /st-seo --> is re
   - Open Graph + Twitter card tags, share image (product pages use their own slab photo)
   - favicon / apple-touch-icon / theme colour
   - BreadcrumbList structured data built from the visible breadcrumb
+  - FAQPage structured data on pages with visible FAQ accordions (copied from the visible question and answer text)
   - Service structured data on service pages, Article structured data on Stone Journal articles
   - home page: complete LocalBusiness structured data
 
@@ -138,6 +139,26 @@ def breadcrumb_ld(rel, h):
             "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(clean)]}
 
 
+def faq_ld(h):
+    """FAQPage data built from the page's own visible accordions (homepage <details class="q"> in #faq, and .faq-lite blocks).
+    Question and answer text are copied from the visible markup, never written separately."""
+    blocks = []
+    m = re.search(r'<section[^>]*id="faq".*?</section>', h, re.S)
+    if m:
+        blocks.append(m.group(0))
+    blocks += re.findall(r'<div class="faq-lite[^"]*">(.*?)</div>', h, re.S)
+    items, seen = [], set()
+    for b in blocks:
+        for q in re.finditer(r"<details[^>]*>\s*<summary[^>]*>(.*?)</summary>(.*?)</details>", b, re.S):
+            name, ans = strip_tags(q.group(1)), strip_tags(q.group(2))
+            if name and ans and name not in seen:
+                seen.add(name)
+                items.append({"@type": "Question", "name": name, "acceptedAnswer": {"@type": "Answer", "text": ans}})
+    if not items:
+        return None
+    return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": items}
+
+
 def build_block(rel, h):
     title = strip_tags(re.search(r"<title>(.*?)</title>", h, re.S).group(1))
     dm = re.search(r'<meta name="description" content="(.*?)"\s*/?>', h, re.S)
@@ -178,6 +199,9 @@ def build_block(rel, h):
     bc = breadcrumb_ld(rel, h)
     if bc:
         lines.append(jsonld(bc))
+    fq = faq_ld(h)
+    if fq:
+        lines.append(jsonld(fq))
     if rel in SERVICE_PAGES:
         h1 = strip_tags(re.search(r"<h1[^>]*>(.*?)</h1>", h, re.S).group(1))
         lines.append(jsonld({"@context": "https://schema.org", "@type": "Service", "name": h1, "serviceType": SERVICE_PAGES[rel],

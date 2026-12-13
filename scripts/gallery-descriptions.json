@@ -1,0 +1,149 @@
+{
+  "_README": "Project descriptions for the lead gallery photos. Keyed by the start of the image file name. Written ONLY from what is visible in each photo (the existing alt text); no materials, manufacturers, locations or fabrication methods are stated because none are verified per photo. To enrich a photo, add verified details (material, brand, neighbourhood, edge profile) to its entry and run: python3 -I scripts/add-gallery-descriptions.py",
+  "items": {
+    "polished-white-stone-kitchen-island-veined-backsplash": [
+      "Kitchen island with full-height backsplash",
+      "A polished white stone island with soft grey and gold veining, paired with a full-height veined backsplash that carries the same pattern up the wall. A brass pendant above the island adds a warm accent against the pale surfaces."
+    ],
+    "black-veined-waterfall-island-white-cabinets": [
+      "Black waterfall island",
+      "A black stone island with bold white veining, where the slab continues down the side of the island and a matching black backsplash runs behind it. Glossy white handleless cabinets keep the contrast clean and graphic."
+    ],
+    "tall-slab-fireplace-coffered-ceiling": [
+      "Tall slab fireplace surround",
+      "A tall slab fireplace surround rises toward a coffered ceiling, giving the living room a bold stone feature wall."
+    ],
+    "marble-look-porcelain-shower-black-fixtures": [
+      "Marble-look porcelain shower",
+      "Marble-look porcelain lines the walls of a shower fitted with black fixtures. The soft veining on the wall surfaces plays against the dark hardware."
+    ],
+    "white-grey-veined-island-black-sink": [
+      "Veined island with black undermount sink",
+      "A white countertop island with bold grey veining holds a black undermount sink, set beside white cabinets for a bright, high-contrast kitchen."
+    ],
+    "grey-natural-stone-waterfall-island": [
+      "Natural stone waterfall island",
+      "A grey and white natural stone waterfall island with dramatic veining, a black faucet and a matching backsplash. The pattern flows from the countertop down the side panel of the island."
+    ],
+    "white-veined-island-gold-faucet-white-kitchen": [
+      "White kitchen with gold faucet",
+      "A white veined island with a gold faucet and bar stools anchors an all-white kitchen lit by globe pendants. The gold fixture adds a single warm note to the pale palette."
+    ],
+    "white-black-veined-waterfall-peninsula-navy": [
+      "Waterfall peninsula in a navy kitchen",
+      "A white waterfall peninsula with bold black veins stands out against navy cabinetry, with a herringbone floor adding pattern underfoot."
+    ],
+    "grey-stone-fireplace-floating-bench-wood-floor": [
+      "Grey stone fireplace with floating bench",
+      "A grey stone fireplace with a floating bench along its base, set over a wood floor for a calm, tonal living space."
+    ],
+    "white-grey-veined-waterfall-island-green-kitchen": [
+      "Waterfall island with green-grey cabinets",
+      "A white waterfall island with grey veins sits in a kitchen of dark green-grey cabinets, where the light stone brings contrast to the deep colour."
+    ],
+    "freestanding-tub-marble-look-wall-niche": [
+      "Marble-look bathroom wall with freestanding tub",
+      "A freestanding tub rests against marble-look porcelain walls, with a hexagonal niche set into the wall surface as a quiet design detail."
+    ],
+    "white-island-gold-faucet-bar-stools": [
+      "White island with gold accents",
+      "A white kitchen island with a gold faucet and gold bar stools stands in front of a white range hood, keeping the palette light and warm."
+    ],
+    "farmhouse-sink-brass-faucet-gold-veining": [
+      "Farmhouse sink in a gold-veined countertop",
+      "A farmhouse sink with a brass faucet is set into a white countertop carrying fine gold veining, so the metal finish and the stone pattern work together."
+    ],
+    "white-island-dark-veined-waterfall-side": [
+      "Island with dark veined waterfall side",
+      "A white-topped island finishes in a dark veined waterfall side panel, adding a bold vertical accent in front of a grey tile backsplash."
+    ],
+    "tall-slab-fireplace-lit-niches-coffered-ceiling": [
+      "Slab fireplace wall between lit niches",
+      "A tall polished slab fireplace wall sits between lit niches beneath a coffered ceiling, creating a layered feature wall."
+    ],
+    "handleless-cabinets-wall-ovens-dark-island": [
+      "Large kitchen with dark island",
+      "Handleless cabinetry, wall ovens and a dark island give this large kitchen a streamlined, architectural look."
+    ],
+    "waterfall-island-bar-stools-wood-floor": [
+      "White waterfall island with seating",
+      "A white waterfall island with bar stools on a wood floor, the stone continuing down the side of the island to meet the floor."
+    ],
+    "fluted-white-floating-vanity-two-vessel-sinks": [
+      "Floating vanity with two vessel sinks",
+      "A fluted white floating vanity carries two vessel sinks, set against marble-look wall and floor tile."
+    ],
+    "white-island-black-veining-black-pendants": [
+      "Island with bold black veining",
+      "A white island top with bold black veining sits under black pendant lights, tying the stone pattern to the fixtures above."
+    ],
+    "glossy-white-grey-veined-slab-fireplace-wall": [
+      "Glossy slab fireplace wall",
+      "A glossy white slab with bold grey veining forms the wall around a linear fireplace, so the pattern reads as one continuous surface."
+    ],
+    "white-kitchen-veined-island-glass-pendants": [
+      "White kitchen with veined island",
+      "A white kitchen with a veined island, glass pendants and a farmhouse sink, where the stone adds the main pattern to an otherwise quiet room."
+    ],
+    "black-white-veined-waterfall-island-oak-floor": [
+      "Black and white waterfall island",
+      "A black and white veined waterfall island on a light wood floor, with the dark stone setting a strong line against the pale boards."
+    ],
+    "veined-island-bar-stools-black-faucet": [
+      "Veined island with bar seating",
+      "A veined countertop island with bar stools and a black faucet, the grey movement in the stone balancing the dark metal."
+    ],
+    "dark-cabinets-wood-ceiling-stone-island": [
+      "Dark cabinets with stone island",
+      "Dark cabinets, a wood ceiling and a stone island with bar seating create a warm, enclosed kitchen with a light stone surface at its centre."
+    ],
+    "floating-wood-vanity-vessel-sink-large-marble": [
+      "Floating wood vanity against marble-look tile",
+      "A floating wood vanity with a vessel sink sits against large marble-look wall tile, pairing warm timber with cool stone patterning."
+    ],
+    "white-gold-veined-slab-fireplace-wall-shelves": [
+      "Gold-veined slab fireplace wall",
+      "A floor-to-ceiling white slab with gold veining forms the fireplace wall between built-in shelves."
+    ],
+    "white-kitchen-wood-shelves-stone-island": [
+      "White kitchen with wood shelves",
+      "A white kitchen with wood-toned open shelves, a stone island and a range hood, where the timber softens the clean white surfaces."
+    ],
+    "grey-island-deep-drawers-open-plan": [
+      "Grey island with deep drawers",
+      "A grey island with a stone top and deep drawers sits in an open-plan kitchen, combining storage with a generous work surface."
+    ],
+    "modern-wood-grain-kitchen-white-island": [
+      "Wood-grain cabinets with white island",
+      "A modern kitchen of wood-grain cabinets and light grey upper cabinets, centred on a white countertop island."
+    ],
+    "carved-stone-basin-sink-black-faucet": [
+      "Carved stone basin",
+      "A carved stone basin sink with a black faucet, where the sculpted form of the stone is the focal point of the vanity."
+    ],
+    "white-kitchen-cabinets-black-zebra-quartz": [
+      "Black zebra quartz island",
+      "White high-gloss cabinets frame an island topped in black zebra quartz, a dramatic dark surface against the bright kitchen."
+    ],
+    "floating-vanity-round-lit-mirror": [
+      "Floating vanity with round mirror",
+      "A floating vanity with a stone top and a round backlit mirror above, keeping the bathroom light and uncluttered."
+    ],
+    "black-white-veined-waterfall-island": [
+      "Black waterfall island with silver veining",
+      "A black waterfall island with white and silver veining on a wood floor, the pale veining standing out clearly against the dark stone."
+    ],
+    "stone-sink-brass-faucet-vanity-top": [
+      "Stone sink on a light vanity top",
+      "A stone sink with a brass faucet is set into a light vanity top, the warm metal contrasting with the pale surface."
+    ],
+    "marble-look-fireplace-surround-tv-wall": [
+      "Marble-look fireplace and TV wall",
+      "A marble-look stone fireplace surround and feature wall with a recessed TV niche, giving the living room one continuous stone backdrop."
+    ],
+    "white-gold-veined-countertop-teal-cabinets": [
+      "Gold-veined countertop on teal cabinets",
+      "A white countertop with gold and grey veining and an undermount sink sits on teal cabinets, the veining picking up warm tones against the cool colour."
+    ]
+  }
+}

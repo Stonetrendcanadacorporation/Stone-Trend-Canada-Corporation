@@ -8,6 +8,9 @@ python3 -I scripts/build-new-pages.py
 python3 -I scripts/add-kitchen-preview.py
 python3 -I scripts/add-quote-prefill.py
 python3 -I scripts/add-product-tools.py
+python3 -I scripts/apply-site-config.py
+python3 -I scripts/add-gallery-descriptions.py
+python3 -I scripts/add-related-guides.py
 python3 -I scripts/build-seo.py
 python3 -I scripts/build-search-index.py
 python3 -I scripts/make-redirect-stubs.py
