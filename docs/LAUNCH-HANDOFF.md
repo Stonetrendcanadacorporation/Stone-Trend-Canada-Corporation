@@ -89,6 +89,7 @@ Each quote email now ends with "Where this lead came from" (channel, source, med
 - Quote form: phone or email (one is enough, checked in the browser and on the server); photo and drawing upload is visible; city, product and estimator details still carry through; spam protection kept.
 - Phone action bar (Call, Get a Quote, Materials) on every page on phones.
 - Cost Calculator is its own menu item: in the top bar on wide screens (1366 px and up), at the top of the phone and tablet menu, and always inside the Services dropdown. At widths in between it stays in the dropdown so the header never wraps to two lines.
+- Cost calculator results: the three collections (Essential, Signature, Prestige) show side by side at the visitor's area, each with its total and the exact difference from the lowest rate. Selecting a column, or a card above, chooses the collection carried into the quote request. The same layout is on the kitchen countertops page and the cost page.
 - Homepage figures: 8,000+ completed installations and 10+ years, as you confirmed.
 - New pages: Quartz Countertops (service), Countertop Cost estimator page (same calculator as the kitchen page), Condo countertop installation guide. The quartz slabs page is now the browse-the-collection page.
 - Quote-preparation block (what we handle, how to prepare, in-home consultation, showroom by appointment, slabs from other suppliers) on waterfall, backsplash, vanity, shower wall and cabinet pages.

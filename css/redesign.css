@@ -621,12 +621,7 @@ html[data-theme="light"] .cab-card{background:#FFFFFF}
 .est-out{border-left:1px solid rgba(16,17,17,.12);padding-left:clamp(20px,3.4vw,48px)}
 @media(max-width:780px){.est-out{border-left:0;padding-left:0;border-top:1px solid rgba(16,17,17,.12);padding-top:1.2rem}}
 .est-out .est-k{margin:0;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:#7A6232}
-.est-out .est-big{margin:.4rem 0 0;font-family:var(--serif);font-weight:600;font-size:clamp(1.3rem,2vw,1.6rem);line-height:1.1;color:#57524A}
-.est-out .est-big b{font-size:clamp(2.6rem,5vw,3.7rem);color:#101111;font-weight:600}
-.est-out .est-big small{font-family:var(--sans);font-size:.95rem;font-weight:500}
-.est-out .est-big.is-empty b{color:#57524A}
 .est-out .est-name{margin:.5rem 0 0;font-size:.93rem;color:#3E3A34}
-.est-out .est-up{margin:.9rem 0 0;font-size:.97rem;color:#101111;padding-left:.8rem;border-left:2px solid #AD8D52}
 .est-out .est-cond{margin:.9rem 0 0;font-size:.84rem;line-height:1.55;color:#57524A}
 .est-feat{margin-top:1.4rem;padding-top:1.1rem;border-top:1px solid rgba(16,17,17,.1)}
 .est-feat .est-fl{margin:0;font-weight:600;font-size:.95rem}
@@ -735,3 +730,25 @@ html.vopen .mbar{display:none}
 .main-nav .nc-pre{display:none}
 @media(min-width:1366px){.main-nav .nav-calc{display:list-item}}
 @media(max-width:1080px){.main-nav .nav-calc{display:list-item}.main-nav .nc-pre{display:inline}}
+
+/* Estimator: the three collections side by side at the visitor's area (replaces the one-at-a-time result) */
+.est-out .est-k span{letter-spacing:.06em;text-transform:none;font-weight:500}
+.est-cmp{--g:8px;--ecp:12px;container-type:inline-size;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g);margin-top:.8rem}
+.ec{appearance:none;font:inherit;text-align:left;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;padding:12px var(--ecp) 11px;border:1px solid rgba(16,17,17,.18);border-radius:14px;background:#fff;color:#101111;transition:border-color .15s,box-shadow .15s,background .15s}
+.ec:hover{border-color:#AD8D52}
+.ec:focus-visible{outline:2px solid #7A6232;outline-offset:2px}
+.ec.is-sel{border-color:#AD8D52;background:rgba(201,173,114,.16);box-shadow:0 0 0 1px rgba(173,141,82,.7)}
+.ec-n{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:#7A6232}
+.ec-f{margin-top:.55rem;font-size:.72rem;color:#57524A}
+.ec-p{font-family:var(--serif);font-weight:600;font-size:clamp(1.55rem,2.3vw,2.1rem);line-height:1.05;color:#101111;white-space:nowrap}
+.ec.is-empty .ec-p{color:#57524A}
+.ec-r{font-size:.78rem;color:#57524A}
+.ec-d{align-self:stretch;margin-top:.6rem;padding-top:.5rem;border-top:1px solid rgba(16,17,17,.1);font-size:.78rem;line-height:1.35;min-height:2.8em}
+.ec-d b{display:block;font-weight:600;color:#101111}
+.ec-d i{display:block;font-style:normal;color:#57524A}
+.est-out .est-name{margin-top:.9rem;font-weight:500}
+.ec-hint{margin:.35rem 0 0;font-size:.82rem;color:#57524A}
+@media(max-width:1000px){.est-cmp{--ecp:8px}.ec-n{font-size:.64rem;letter-spacing:.09em}.ec-p{font-size:1.45rem}}
+@media(max-width:480px){.est-cmp{--g:6px}.ec-p{font-size:1.3rem}.ec-r,.ec-d{font-size:.72rem}}
+/* the price shrinks only as far as its longest figure needs (--n = characters, set by the script), so $65,000 or $2,062.50 never clips */
+@supports (width:1cqw){.ec-p{font-size:clamp(1rem,calc(((100cqw - 2 * var(--g)) / 3 - 2 * var(--ecp) - 2px) / (var(--n,6) * .46)),2.1rem)}}

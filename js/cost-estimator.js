@@ -12,10 +12,12 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
   var areaIn = $('#est-area'), range = $('#est-range'), errEl = $('#est-err');
-  var bigEl = $('#est-big'), nameEl = $('#est-name'), upEl = $('#est-up'), condEl = $('#est-cond');
+  var nameEl = $('#est-name'), condEl = $('#est-cond');
   var featNote = $('#est-fn'), cta = $('#est-go');
   var tiers = C.tiers, rateOf = {};
   tiers.forEach(function (t) { rateOf[t.key] = t; });
+  var cols = {};
+  $$('.ec').forEach(function (b) { cols[b.getAttribute('data-tier')] = b; });
   var sel = 'essential';
   var measApplied = false;
 
@@ -123,26 +125,31 @@
       }
     });
 
+    // All three collections side by side, at the same area. Only exact arithmetic is shown: the difference
+    // from the lowest starting rate, never a saving, a discount or urgency.
+    var lowest = tiers.reduce(function (m, x) { return x.rate < m.rate ? x : m; }, tiers[0]);
+    tiers.forEach(function (x) {
+      var col = cols[x.key];
+      if (!col) return;
+      var on = x.key === sel, d = $('.ec-d', col);
+      col.setAttribute('aria-pressed', on ? 'true' : 'false');
+      col.classList.toggle('is-sel', on);
+      col.classList.toggle('is-empty', !valid);
+      setText($('.ec-n', col), x.short);
+      setText($('.ec-r', col), '$' + x.rate + ' / sq. ft.');
+      setText($('.ec-p', col), valid ? money(cents(p.n, x.rate)) : '\u2014');
+      if (valid && x === lowest) { setText($('b', d), 'Lowest'); setText($('i', d), 'starting rate'); }
+      else if (valid) { setText($('b', d), '+' + money(cents(p.n, x.rate) - cents(p.n, lowest.rate))); setText($('i', d), 'more than ' + lowest.short); }
+      else { setText($('b', d), ''); setText($('i', d), ''); }
+    });
+    var cmp = $('.est-cmp');
+    if (cmp) cmp.style.setProperty('--n', String(Math.max.apply(null, [6].concat(tiers.map(function (x) {
+      return valid ? money(cents(p.n, x.rate)).length : 0;
+    })))));
     var t = rateOf[sel];
-    if (valid) {
-      var c = cents(p.n, t.rate);
-      setText(bigEl, money(c));
-      bigEl.parentNode.classList.remove('is-empty');
-      setText(nameEl, t.name + ' · ' + fmtArea(p.n) + ' sq. ft. × $' + t.rate + '/sq. ft.');
-      // Only mathematically exact differences between collections, never savings or urgency
-      var idx = tiers.indexOf(t), parts = [];
-      for (var i = idx + 1; i < tiers.length; i++) {
-        var diff = cents(p.n, tiers[i].rate) - c;
-        parts.push(tiers[i].short + ' for an additional ' + money(diff));
-      }
-      upEl.hidden = !parts.length;
-      setText(upEl, parts.length ? 'Explore ' + parts.join(', or ') + ', based on your selected ' + fmtArea(p.n) + ' sq. ft.' : '');
-    } else {
-      setText(bigEl, '—');
-      bigEl.parentNode.classList.add('is-empty');
-      setText(nameEl, t.name);
-      upEl.hidden = true;
-    }
+    setText(nameEl, valid
+      ? 'Selected for your quote: ' + t.name + ' \u00b7 ' + fmtArea(p.n) + ' sq. ft. \u00d7 $' + t.rate + '/sq. ft.'
+      : 'Selected for your quote: ' + t.name);
     setText(condEl, C.conditions);
 
     var feats = featureList();
@@ -189,6 +196,14 @@
   });
   $$('.pc-in').forEach(function (r) {
     r.addEventListener('change', function () { if (r.checked) { sel = r.value; update(); } });
+  });
+  $$('.ec').forEach(function (b) {
+    b.addEventListener('click', function () {
+      sel = b.getAttribute('data-tier');
+      var r = document.getElementById('tier-' + sel);
+      if (r) r.checked = true;
+      update();
+    });
   });
   $$('.est-feat input').forEach(function (i) { i.addEventListener('change', update); });
 

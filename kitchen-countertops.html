@@ -224,10 +224,14 @@
                   </details>
                 </div>
                 <div class="est-out">
-                  <p class="est-k">Estimated Starting Price</p>
-                  <p class="est-big">From <b id="est-big">&mdash;</b> <small>CAD</small></p>
+                  <p class="est-k">Estimated Starting Price <span>(CAD)</span></p>
+                  <div class="est-cmp" role="group" aria-label="Compare the three collections at your countertop area">
+                    <button type="button" class="ec" data-tier="essential" aria-pressed="true"><span class="ec-n">Essential</span><span class="ec-f">From</span><span class="ec-p">&mdash;</span><span class="ec-r"></span><span class="ec-d"><b></b><i></i></span></button>
+                    <button type="button" class="ec" data-tier="signature" aria-pressed="false"><span class="ec-n">Signature</span><span class="ec-f">From</span><span class="ec-p">&mdash;</span><span class="ec-r"></span><span class="ec-d"><b></b><i></i></span></button>
+                    <button type="button" class="ec" data-tier="prestige" aria-pressed="false"><span class="ec-n">Prestige</span><span class="ec-f">From</span><span class="ec-p">&mdash;</span><span class="ec-r"></span><span class="ec-d"><b></b><i></i></span></button>
+                  </div>
                   <p class="est-name" id="est-name"></p>
-                  <p class="est-up" id="est-up" hidden></p>
+                  <p class="ec-hint">Select a collection to use it for your quote request.</p>
                   <p class="est-cond" id="est-cond">Estimated starting price = countertop area &times; the collection's starting rate, in Canadian dollars, before any applicable minimums or mandatory charges.</p>
                 </div>
               </div>
