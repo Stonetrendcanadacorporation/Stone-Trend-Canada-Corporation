@@ -100,7 +100,7 @@ html[data-theme="light"] .fcol summary,html[data-theme="light"] .fcol summary::a
 .scrollpop.on{opacity:1;transform:translate(-50%,0)}
 .scrollpop svg{width:18px;height:18px;flex:none;fill:none;stroke:var(--gold);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;animation:spnudge 1.4s ease-in-out infinite}
 @keyframes spnudge{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
-@media(max-width:820px){.scrollpop{bottom:calc(76px + env(safe-area-inset-bottom,0px))}}
+@media(max-width:820px){.scrollpop{bottom:calc(76px + env(safe-area-inset-bottom,0px))}.sp-on .hint{opacity:0;transition:opacity .3s}}
 @media(prefers-reduced-motion:reduce){.scrollpop{transition:opacity .2s}.scrollpop svg{animation:none}}
 .mbar{display:none}
 @media(max-width:820px){
@@ -1199,7 +1199,7 @@ try{
   function hide(){
     if(gone) return; gone=true; clearTimeout(t1); clearTimeout(t2);
     ['scroll','wheel','touchmove','keydown'].forEach(function(n){window.removeEventListener(n,onUser)});
-    el.classList.remove('on');
+    el.classList.remove('on'); document.documentElement.classList.remove('sp-on');
     setTimeout(function(){if(el.parentNode) el.parentNode.removeChild(el)},700);
   }
   function onUser(e){ if(!shown) return; if(e.type==='scroll'&&window.scrollY<30) return; hide(); }
@@ -1207,7 +1207,7 @@ try{
     if(window.scrollY>30){ gone=true; return; }        // already scrolled, or arrived on a #link
     shown=true;
     if(!set('localStorage')) set('sessionStorage');     // count it as seen the moment it appears
-    el.classList.add('on');
+    el.classList.add('on'); document.documentElement.classList.add('sp-on');
     t2=setTimeout(hide,6500);
   },1400);
   ['scroll','wheel','touchmove','keydown'].forEach(function(n){window.addEventListener(n,onUser,{passive:true})});
