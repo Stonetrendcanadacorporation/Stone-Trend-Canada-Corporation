@@ -95,12 +95,13 @@ html[data-theme="light"] .fcol summary,html[data-theme="light"] .fcol summary::a
 #fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s}
 .no3d #c{display:none}.no3d #fallback{opacity:.55}
 .stat[hidden]{display:none}
-/* first-visit "Scroll to explore" popup: brief, never blocks a tap, gone on the first scroll */
+/* "Scroll to explore" cue: stays on screen the whole way through the hero scroll-through (all screen sizes), never blocks a tap */
 .scrollpop{position:fixed;z-index:60;left:50%;bottom:calc(28px + env(safe-area-inset-bottom,0px));transform:translate(-50%,12px);display:inline-flex;align-items:center;gap:10px;padding:11px 20px 11px 16px;border-radius:999px;background:rgba(8,9,9,.78);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--goldline);color:var(--ivory);font:600 14px/1 Inter,system-ui,sans-serif;letter-spacing:.04em;white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .5s ease,transform .5s ease}
 .scrollpop.on{opacity:1;transform:translate(-50%,0)}
 .scrollpop svg{width:18px;height:18px;flex:none;fill:none;stroke:var(--gold);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;animation:spnudge 1.4s ease-in-out infinite}
 @keyframes spnudge{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
-@media(max-width:820px){.scrollpop{bottom:calc(76px + env(safe-area-inset-bottom,0px))}.sp-on .hint{opacity:0;transition:opacity .3s}}
+.sp-on .hint{opacity:0;transition:opacity .3s}
+@media(max-width:820px){.scrollpop{bottom:calc(76px + env(safe-area-inset-bottom,0px))}}
 @media(prefers-reduced-motion:reduce){.scrollpop{transition:opacity .2s}.scrollpop svg{animation:none}}
 .mbar{display:none}
 @media(max-width:820px){
@@ -213,10 +214,11 @@ main{position:relative;z-index:1}
 .card{background:rgba(8,9,9,.66);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-top-color:var(--goldline);border-radius:22px;padding:clamp(22px,4vw,38px);max-width:460px}
 .card h2{font-size:clamp(36px,5vw,58px)}
 .card p{margin:14px 0 0;color:#DCD6CC}
-.wcap{position:fixed;left:clamp(16px,5vw,64px);bottom:13svh;z-index:3;max-width:330px;padding:8px 24px 8px 14px;border-left:2px solid var(--goldline);background:linear-gradient(90deg,rgba(8,9,9,.66),rgba(8,9,9,.38) 72%,rgba(8,9,9,0));border-radius:0 12px 12px 0;text-shadow:0 1px 14px rgba(0,0,0,.9),0 0 3px rgba(0,0,0,.6);opacity:0;pointer-events:none;will-change:opacity,transform}
+.wcap{position:fixed;left:clamp(16px,5vw,64px);bottom:max(13svh,86px);z-index:3;max-width:330px;padding:8px 24px 8px 14px;border-left:2px solid var(--goldline);background:linear-gradient(90deg,rgba(8,9,9,.66),rgba(8,9,9,.38) 72%,rgba(8,9,9,0));border-radius:0 12px 12px 0;text-shadow:0 1px 14px rgba(0,0,0,.9),0 0 3px rgba(0,0,0,.6);opacity:0;pointer-events:none;will-change:opacity,transform}
 .wcap h2{font-size:clamp(19px,2.1vw,24px);line-height:1.2}
 .wcap p{margin:6px 0 0;color:#DCD6CC;font-size:13.5px;line-height:1.5}
 @media(min-width:761px){.wcap.r{left:auto;right:clamp(16px,5vw,64px)}}
+@media(max-width:820px){.wcap{bottom:calc(max(13svh,128px) + env(safe-area-inset-bottom,0px))}}
 </style>
 </style>
 <main id="top">
@@ -1188,29 +1190,32 @@ try{
 <!-- st-mbar --><div class="mbar" role="navigation" aria-label="Quick actions"><a class="mb-call" href="tel:+1-905-512-5163">Call</a><a class="mb-quote" href="index.html#quote">Get a Quote</a><a class="mb-mat" href="materials.html">Materials</a></div>
 <div class="scrollpop" id="scrollpop" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v14M6 13l6 6 6-6"/></svg><span>Scroll to explore</span></div>
 <script>
-/* Shows once per visitor, for a few seconds, only while the page is still at the top. Any scroll, swipe or key press dismisses it. */
+/* Keeps the "Scroll to explore" cue on screen from the top of the page to the end of the 3D scroll-through (hero, walk-through, slab picker),
+   then lets it go. When the slab picker card rises into view the cue rides just above the card instead of covering it. */
 (function(){
-  var el=document.getElementById('scrollpop'); if(!el) return;
-  var KEY='st_scroll_hint_v1';
-  function get(st){try{return window[st].getItem(KEY)==='1'}catch(e){return false}}
-  function set(st){try{window[st].setItem(KEY,'1');return true}catch(e){return false}}
-  if(get('localStorage')||get('sessionStorage')) return;
-  var shown=false,gone=false,t1,t2;
-  function hide(){
-    if(gone) return; gone=true; clearTimeout(t1); clearTimeout(t2);
-    ['scroll','wheel','touchmove','keydown'].forEach(function(n){window.removeEventListener(n,onUser)});
-    el.classList.remove('on'); document.documentElement.classList.remove('sp-on');
-    setTimeout(function(){if(el.parentNode) el.parentNode.removeChild(el)},700);
+  var el=document.getElementById('scrollpop'), vis=document.getElementById('visualizer'); if(!el||!vis) return;
+  var root=document.documentElement, pk=document.querySelector('.pick'), hd=document.querySelector('header');
+  var ready=false, on=false, queued=false, lifted=false, H=44;
+  function place(){
+    queued=false;
+    var y=window.scrollY, ih=window.innerHeight, base=window.innerWidth<=820?76:28;
+    var end=vis.offsetTop+vis.offsetHeight-ih-12;
+    var want=ready && y<end;
+    var b=base;
+    if(want && pk){
+      var r=pk.getBoundingClientRect();
+      if(r.top<ih-base+14){ b=Math.round(ih-r.top+14); lifted=true; }   // card is in the way: sit just above it
+      else lifted=false;
+      var hb=hd?hd.getBoundingClientRect().bottom:64;
+      if(ih-b-H<hb+6) want=false;                                        // no room above the card: stay out of the way
+    }
+    if(want) el.style.bottom=lifted?b+'px':'';                         // while fading out it stays where it was
+    if(want!==on){ on=want; el.classList.toggle('on',on); root.classList.toggle('sp-on',on); }
   }
-  function onUser(e){ if(!shown) return; if(e.type==='scroll'&&window.scrollY<30) return; hide(); }
-  t1=setTimeout(function(){
-    if(window.scrollY>30){ gone=true; return; }        // already scrolled, or arrived on a #link
-    shown=true;
-    if(!set('localStorage')) set('sessionStorage');     // count it as seen the moment it appears
-    el.classList.add('on'); document.documentElement.classList.add('sp-on');
-    t2=setTimeout(hide,6500);
-  },1400);
-  ['scroll','wheel','touchmove','keydown'].forEach(function(n){window.addEventListener(n,onUser,{passive:true})});
+  function q(){ if(!queued){ queued=true; window.requestAnimationFrame(place); } }
+  window.addEventListener('scroll',q,{passive:true});
+  window.addEventListener('resize',q);
+  setTimeout(function(){ ready=true; var r=el.getBoundingClientRect(); if(r.height) H=r.height; place(); },1000);
 })();
 </script>
 </body>
