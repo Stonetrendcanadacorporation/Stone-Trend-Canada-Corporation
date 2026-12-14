@@ -20,6 +20,9 @@ var ST_ANALYTICS_ID = ""; /* st-analytics-id: set in scripts/site-config.json (a
   var UTM = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
   var dl = window.dataLayer = window.dataLayer || [];
 
+  // some browsers throw just for touching window.localStorage / sessionStorage when site data is blocked
+  function pick(name) { try { return window[name]; } catch (e) { return null; } }
+  var LS = pick('localStorage'), SS = pick('sessionStorage');
   function get(store, key) { try { return store.getItem(key); } catch (e) { return null; } }
   function set(store, key, val) { try { store.setItem(key, val); } catch (e) { /* storage blocked: attribution just won't persist */ } }
   function clean(v, n) {                       // lowercase, trimmed, no emails, no odd characters
@@ -69,11 +72,11 @@ var ST_ANALYTICS_ID = ""; /* st-analytics-id: set in scripts/site-config.json (a
   }
   var current = visit();
   var first = null, last = null;
-  try { first = JSON.parse(get(localStorage, FIRST) || 'null'); } catch (e) { first = null; }
-  if (!first || !first.at || Date.now() - first.at > TTL) { first = current; set(localStorage, FIRST, JSON.stringify(first)); }
-  try { last = JSON.parse(get(sessionStorage, LAST) || 'null'); } catch (e) { last = null; }
+  try { first = JSON.parse(get(LS, FIRST) || 'null'); } catch (e) { first = null; }
+  if (!first || !first.at || Date.now() - first.at > TTL) { first = current; set(LS, FIRST, JSON.stringify(first)); }
+  try { last = JSON.parse(get(SS, LAST) || 'null'); } catch (e) { last = null; }
   // a new tab/session, or a visit that carries campaign tags / an outside referrer, becomes the current source
-  if (!last || current.tagged || (current.referrer_host && current.channel !== (last && last.channel))) { last = current; set(sessionStorage, LAST, JSON.stringify(last)); }
+  if (!last || current.tagged || (current.referrer_host && current.channel !== (last && last.channel))) { last = current; set(SS, LAST, JSON.stringify(last)); }
 
   function attribution() {
     return {
