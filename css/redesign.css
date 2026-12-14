@@ -752,3 +752,37 @@ html.vopen .mbar{display:none}
 @media(max-width:480px){.est-cmp{--g:6px}.ec-p{font-size:1.3rem}.ec-r,.ec-d{font-size:.72rem}}
 /* the price shrinks only as far as its longest figure needs (--n = characters, set by the script), so $65,000 or $2,062.50 never clips */
 @supports (width:1cqw){.ec-p{font-size:clamp(1rem,calc(((100cqw - 2 * var(--g)) / 3 - 2 * var(--ecp) - 2px) / (var(--n,6) * .46)),2.1rem)}}
+
+/* Collection cards stay three across at every width. On phones they become a compact row: the long description moves
+   to one line under the row (the selected collection's), and the "Illustrative preview" label stays on every photo. */
+.pc-seld{display:none}
+@media(max-width:880px){
+  .pricing .pc-grid{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none;gap:12px}
+  .pricing .pc .pc-b{padding:14px 14px 16px}
+  .pricing .pc .pc-b .pc-k{font-size:.66rem;letter-spacing:.12em}
+  .pricing .pc .pc-b .pc-price{font-size:2.1rem}
+  .pricing .pc .pc-b h3{font-size:1.15rem}
+  .pricing .pc .pc-b .pc-d{font-size:.86rem;line-height:1.5}
+  .pricing .pc .pc-b .pc-est{font-size:.82rem}
+  .pricing .pc .pc-b .pc-est b{font-size:1.15rem}
+}
+@media(max-width:640px){
+  .pricing .pc-grid{gap:8px;margin:1.2rem 0 .9rem}
+  .pricing .pc{border-radius:14px}
+  .pricing .pc img{aspect-ratio:1/1}
+  .pricing .pc figcaption{right:5px;bottom:5px;font-size:.54rem;padding:2px 6px;line-height:1.3}
+  .est-on .pricing .pc.is-sel figure::before{left:5px;top:5px;font-size:.58rem;padding:2px 7px;letter-spacing:0}
+  .pricing .pc .pc-b{padding:10px 9px 12px}
+  .pricing .pc .pc-b .pc-k{font-size:.58rem;letter-spacing:.08em;line-height:1.35}
+  .pricing .pc .pc-b .pc-price{margin-top:.5rem;font-size:1.6rem}
+  .pricing .pc .pc-b .pc-price .pc-from{display:block;font-size:.58rem;margin:0 0 2px}
+  .pricing .pc .pc-b .pc-price small{display:block;font-size:.62rem;margin-top:3px;letter-spacing:0}
+  .pricing .pc .pc-b h3{font-size:.95rem;margin-top:.6rem;line-height:1.2}
+  .est-on .pricing .pc .pc-b .pc-d{display:none}
+  .pricing .pc .pc-b .pc-est{font-size:.68rem;margin-top:.7rem;padding-top:.55rem;line-height:1.4}
+  .pricing .pc .pc-b .pc-est b{display:block;font-size:1.05rem}
+  .est-on .pc-seld{display:block;margin:0 0 1rem;padding:.2rem 0 .2rem .8rem;border-left:2px solid #AD8D52;font-size:.92rem;line-height:1.55;color:#3E3A34}
+  .pc-seld b{color:#101111;font-weight:600}
+}
+@media(max-width:640px){.pricing .pc .pc-b{overflow-wrap:anywhere}}
+@media(max-width:360px){.pricing .pc .pc-b h3{font-size:.82rem}.pricing .pc .pc-b .pc-k{letter-spacing:.05em}}

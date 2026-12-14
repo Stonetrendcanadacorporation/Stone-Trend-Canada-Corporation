@@ -19,6 +19,13 @@
   var cols = {};
   $$('.ec').forEach(function (b) { cols[b.getAttribute('data-tier')] = b; });
   var sel = 'essential';
+  // phones: the cards are a compact row, so the selected collection's description sits on one line beneath it
+  var seld = null, gridEl = $('.pc-grid');
+  if (gridEl) {
+    seld = document.createElement('p');
+    seld.className = 'pc-seld';
+    gridEl.parentNode.insertBefore(seld, gridEl.nextSibling);
+  }
   var measApplied = false;
 
   /* ---------- helpers ---------- */
@@ -142,6 +149,14 @@
       else if (valid) { setText($('b', d), '+' + money(cents(p.n, x.rate) - cents(p.n, lowest.rate))); setText($('i', d), 'more than ' + lowest.short); }
       else { setText($('b', d), ''); setText($('i', d), ''); }
     });
+    if (seld) {
+      var dsrc = $('.pc[data-tier="' + sel + '"] .pc-d');
+      seld.textContent = '';
+      var lb = document.createElement('b');
+      lb.textContent = rateOf[sel].short + ': ';
+      seld.appendChild(lb);
+      seld.appendChild(document.createTextNode(dsrc ? dsrc.textContent : ''));
+    }
     var cmp = $('.est-cmp');
     if (cmp) cmp.style.setProperty('--n', String(Math.max.apply(null, [6].concat(tiers.map(function (x) {
       return valid ? money(cents(p.n, x.rate)).length : 0;
