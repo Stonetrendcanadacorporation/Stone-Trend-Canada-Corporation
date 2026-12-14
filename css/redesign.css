@@ -728,3 +728,10 @@ html.vopen .mbar{display:none}
 .quote-prep .info-card ul{margin:.4em 0 0;padding-left:1.15em}
 .quote-prep .info-card li{margin:.35em 0}
 .quote-prep .btn-small{margin-top:.4em}
+
+/* Cost Calculator as its own menu item: only where the one-row header has room (wide desktop) and in the phone/tablet menu; in between it stays in the Services dropdown so the header never wraps */
+.main-nav .nav-calc{display:none}
+.main-nav .nav-calc a{white-space:nowrap;line-height:normal}
+.main-nav .nc-pre{display:none}
+@media(min-width:1366px){.main-nav .nav-calc{display:list-item}}
+@media(max-width:1080px){.main-nav .nav-calc{display:list-item}.main-nav .nc-pre{display:inline}}

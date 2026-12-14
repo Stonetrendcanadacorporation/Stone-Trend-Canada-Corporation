@@ -36,7 +36,7 @@ runtime = {
     "window.ST_PRICING=" + json.dumps(runtime, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
 
 SPAN = re.compile(r'(<span data-cfg="([\w.]+)">)([^<]*)(</span>)')
-STAT = re.compile(r'<span class="cnt" data-cfg-stat="(\w+)"[^>]*>[^<]*</span>')
+STAT = re.compile(r'<span class="cnt" data-cfg-stat="(\w+)"[^>]*>[^<]*</span>(?:<span class="sr">[^<]*</span>)?')
 
 def span_value(key):
     parts = key.split(".")
@@ -62,7 +62,8 @@ def stat_span(m):
     k = m.group(1)
     s = cfg["stats"][k]
     text = f"{s['value']:,}{s['suffix']}"
-    return (f'<span class="cnt" data-cfg-stat="{k}" data-to="{s["value"]}" data-suf="{s["suffix"]}" aria-hidden="true">{text}</span>')
+    return (f'<span class="cnt" data-cfg-stat="{k}" data-to="{s["value"]}" data-suf="{s["suffix"]}" aria-hidden="true">{text}</span>'
+            f'<span class="sr">{text}</span>')
 
 changed = 0
 price_warn = []

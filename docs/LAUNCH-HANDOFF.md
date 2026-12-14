@@ -9,19 +9,18 @@ Everything below is something only you can do (accounts, credentials, business f
 - `RESEND_FROM_EMAIL` must use a domain verified in Resend. The default test sender only delivers to the Resend account owner's own address.
 - Delivery has NOT been verified. The form was tested with a stand-in for the mail service so no fake lead was sent. After going live, submit one real test quote from your phone and confirm it arrives, with the "Where this lead came from" lines and the attached photo.
 
-## 2. Confirm before launch (business facts I cannot verify)
+## 2. Still to confirm (business facts I cannot verify)
 
-Nothing here was invented. These are existing statements on the site that need your yes, or a change.
+Confirmed by you on 2026-12-14 and now on the site: 8,000+ completed installations, 10+ years of experience, and the residential warranty wording. The homepage testimonials are left as they are. Nothing below was invented: these are existing statements that still need your yes, or a change.
 
-1. **"10,000+ Completed Installations" and "10+ Years"** (homepage statistics band). Not confirmed. To hide both without editing pages, set `"hide_unverified": true` under `stats` in `scripts/site-config.json` and run `bash scripts/build-site.sh`. Do not use the installations number as a headline claim until it is confirmed.
-2. **Pricing.** The Signature rate of $55 per sq. ft. is provisional. Also confirm what each starting rate includes (material, fabrication, templating, installation, delivery) and any minimum project size or mandatory charge. The estimator and cost page say only that the written quotation itemizes this.
-3. **Warranty wording.** The homepage FAQ, the kitchen countertops page and the services page say Stone Trend "offers written warranty agreements for residential projects" and the estimator lists "Residential Warranty Options". Confirm or remove.
-4. **Supplier and brand names.** The homepage brand strip (27 names) and the quartz slabs page list brands "subject to availability". Confirm each is a relationship you can state.
-5. **Homepage testimonials** (initials D.P., A.C., M.K.). Confirm they are real, that the customers gave permission, and how they want to be named.
-6. **Opening hours** in the contact section and structured data: Mon to Fri 10:00 to 18:00, Sat 10:00 to 17:00, Sun closed. Confirm these are the hours you take calls and appointments, since the showroom is by appointment only.
-7. **In-home consultations** "where we bring selected samples" (city pages). Confirm this is what happens.
-8. **Privacy policy.** I added one paragraph about campaign-source tracking and updated the date. Have it reviewed against your own advice on Canadian privacy law and your plan for a cookie or consent notice.
-9. **Condo guide** (The Stone Journal). It lists general questions to ask a building. It states no Stone Trend policy beyond templating on site after cabinets are installed and cutting before delivery. Confirm those two.
+1. **Pricing.** The Signature rate of $55 per sq. ft. is provisional. Also confirm what each starting rate includes (material, fabrication, templating, installation, delivery) and any minimum project size or mandatory charge. The estimator and cost page say only that the written quotation itemizes this.
+2. **Supplier and brand names.** The homepage brand strip (27 names) and the quartz slabs page list brands "subject to availability". Confirm each is a relationship you can state.
+3. **Opening hours** in the contact section and structured data: Mon to Fri 10:00 to 18:00, Sat 10:00 to 17:00, Sun closed. Confirm these are the hours you take calls and appointments, since the showroom is by appointment only.
+4. **In-home consultations** "where we bring selected samples" (city pages). Confirm this is what happens.
+5. **Privacy policy.** I added one paragraph about campaign-source tracking and updated the date. Have it reviewed against your own advice on Canadian privacy law and your plan for a cookie or consent notice.
+6. **Condo guide** (The Stone Journal). It lists general questions to ask a building. It states no Stone Trend policy beyond templating on site after cabinets are installed and cutting before delivery. Confirm those two.
+
+The installations and years figures live in `scripts/site-config.json` (`stats`). The note under them on the homepage says they reflect the team's combined experience, including previous and current operations. Keep or reword that note as you prefer.
 
 ## 3. Domain and search engines
 
@@ -74,12 +73,12 @@ Use identical wording everywhere (Google Business Profile, HomeStars, Houzz, Bin
 
 Account creation, verification (postcards, calls, video), publishing and any paid plans are yours to complete. I have not created or changed any account or listing.
 
-## 7. Photos, credits and reviews to gather
+## 7. Photos and credits to gather
 
-- **Project photos:** `docs/project-photo-facts-needed.csv` lists 24 gallery photos that could become project pages. For each, fill in: stone material, brand and colour name, scope of work, edge, city or neighbourhood (only if the customer agrees), house or condo, year, and permission to publish with a photo credit. A project page is only worth building when those facts are true and confirmed. Until then the photos stay in the gallery with descriptions that say only what is visible.
+- **Project facts:** `docs/project-photo-facts.csv` lists 24 gallery photos with the facts that can be read from each photo (project type, what the surface looks like, what was fabricated, the visible edge, whether work was still in progress). Columns marked OWNER ONLY are what a photo cannot show: city or neighbourhood, house or condo, stone material and brand and colour name, thickness, year, and permission to publish with a photo credit. Photos 3 and 13 look like the same fireplace wall, and photos 7 and 11 look like the same kitchen. I did not build individual project pages: without the owner-only facts they would repeat what the gallery already says.
 - **Partner credits:** names of designers, builders, cabinet makers or suppliers you may credit, in writing.
 - **New photography:** finished kitchens from two angles, a waterfall island close-up showing the vein match, a full-height backsplash, a vanity, the workshop (CNC and waterjet), the team, and the logo and a cover image for each profile.
-- **Reviews:** ask recent customers for a review on Google, HomeStars and Houzz. Use their real words, with their name or initials as they prefer, and never edit or invent a review.
+- **Reviews:** the existing homepage testimonials are left as they are. Reviews on Google, HomeStars and Houzz can be added whenever you are ready; use customers' real words and never edit or invent one.
 
 ## 8. Seeing which sources bring booked jobs
 
@@ -89,6 +88,8 @@ Each quote email now ends with "Where this lead came from" (channel, source, med
 
 - Quote form: phone or email (one is enough, checked in the browser and on the server); photo and drawing upload is visible; city, product and estimator details still carry through; spam protection kept.
 - Phone action bar (Call, Get a Quote, Materials) on every page on phones.
+- Cost Calculator is its own menu item: in the top bar on wide screens (1366 px and up), at the top of the phone and tablet menu, and always inside the Services dropdown. At widths in between it stays in the dropdown so the header never wraps to two lines.
+- Homepage figures: 8,000+ completed installations and 10+ years, as you confirmed.
 - New pages: Quartz Countertops (service), Countertop Cost estimator page (same calculator as the kitchen page), Condo countertop installation guide. The quartz slabs page is now the browse-the-collection page.
 - Quote-preparation block (what we handle, how to prepare, in-home consultation, showroom by appointment, slabs from other suppliers) on waterfall, backsplash, vanity, shower wall and cabinet pages.
 - Journal guides link onward to the relevant service, material, estimator and quote pages.

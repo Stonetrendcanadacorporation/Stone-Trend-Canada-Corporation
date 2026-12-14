@@ -25,6 +25,7 @@ NAV_GROUPS = [
         ("Outdoor Kitchens", "outdoor-kitchens.html"), ("All Services", "our-services.html")]),
     ("Cabinets", [
         ("All Cabinet Styles", "kitchen-cabinet-styles.html")]),
+    ("Cost Calculator", "countertop-cost-toronto.html"),
     ("Projects", [
         ("Project Gallery", "gallery.html"), ("Residential Projects", "gallery.html"),
         ("Commercial Projects", "index.html#commercial")]),
@@ -73,6 +74,10 @@ LOGO_SVG = ('<svg class="logo-svg logo-svg--nav" viewBox="0 0 160 160" aria-hidd
 def nav_html(p):
     out = ['<nav class="main-nav">', "        <ul>"]
     for title, items in NAV_GROUPS:
+        if isinstance(items, str):  # a plain top-level link, no dropdown
+            label = ('<span><span class="nc-pre">Cost </span>' + title[5:] + '</span>') if title.startswith("Cost ") else title
+            out.append(f'          <li class="nav-calc"><a href="{p}{items}">{label}</a></li>')
+            continue
         out.append('          <li class="has-dropdown">')
         out.append(f"            <button>{title}</button>")
         out.append('            <div class="dropdown">')

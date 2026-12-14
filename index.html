@@ -147,6 +147,10 @@ header.sc{background:rgba(8,9,9,.94);backdrop-filter:blur(12px);-webkit-backdrop
 #nav .tl::after{content:"";width:6px;height:6px;border-right:1.5px solid var(--gold);border-bottom:1.5px solid var(--gold);transform:rotate(45deg) translateY(-2px);transition:transform .2s}
 #nav .tl[aria-expanded=true]::after{transform:rotate(-135deg)}
 #nav .tl:hover{color:var(--gold3)}
+#nav .tl-link{color:var(--ink);font-size:15px;padding:12px 12px;min-height:44px;display:none;align-items:center;border-radius:999px;text-decoration:none;white-space:nowrap;line-height:normal}
+#nav .tl-link:hover{color:var(--gold3)}
+@media(min-width:1366px){#nav .tl-link{display:inline-flex}}
+#nav .nc-pre{display:none}
 .dd{display:none;position:absolute;top:100%;left:0;min-width:240px;background:var(--k1);border:1px solid var(--line);border-top:1px solid var(--goldline);border-radius:14px;padding:8px;box-shadow:0 24px 50px rgba(0,0,0,.5)}
 .dd.open{display:grid}
 .dd a{text-decoration:none;color:var(--stone);padding:9px 12px;border-radius:8px;font-size:14.5px}
@@ -160,6 +164,8 @@ header.sc{background:rgba(8,9,9,.94);backdrop-filter:blur(12px);-webkit-backdrop
   #nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--k1);border-top:1px solid var(--goldline);padding:8px clamp(16px,4vw,40px) 20px;max-height:calc(100svh - 70px);overflow:auto}
   #nav.open{display:flex}
   #nav .tl{width:100%;justify-content:space-between;font-size:18px;border-radius:0;border-bottom:1px solid var(--line);padding:16px 4px}
+  #nav .nc-pre{display:inline}
+  #nav .tl-link{display:flex;width:100%;font-size:18px;border-radius:0;border-bottom:1px solid var(--line);padding:16px 4px}
   .dd{position:static;box-shadow:none;border:0;background:none;padding:4px 0 12px 8px;min-width:0}
   .dd a{font-size:16px}
 }
@@ -187,6 +193,7 @@ header.sc{background:rgba(8,9,9,.94);backdrop-filter:blur(12px);-webkit-backdrop
       <div><button class="tl" type="button" aria-expanded="false" aria-controls="d3">Cabinets</button>
         <div class="dd" id="d3">
           <a href="kitchen-cabinet-styles.html">All Cabinet Styles</a></div></div>
+      <a class="tl-link" href="countertop-cost-toronto.html"><span><span class="nc-pre">Cost </span>Calculator</span></a>
       <div><button class="tl" type="button" aria-expanded="false" aria-controls="d4">Projects</button>
         <div class="dd" id="d4">
           <a href="gallery.html">Project Gallery</a><a href="gallery.html">Residential Projects</a><a href="#commercial">Commercial Projects</a>
@@ -344,12 +351,12 @@ main{position:relative}
 .stats-note{margin:clamp(16px,2vw,24px) auto 0;max-width:62ch;text-align:center;font-size:12.5px;line-height:1.5;color:var(--mute)}
 .stats .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
-  <!-- OWNER TO VERIFY BEFORE PUBLISHING: "10,000+ Completed Installations" (and 10+ years). Figures are the team's cumulative experience, including previous and current operations. Edit them in scripts/site-config.json (stats). -->
+  <!-- Figures confirmed by the owner (2026-12-14): 8,000+ completed installations and 10+ years. They are the team's cumulative experience, including previous and current operations. Edit them in scripts/site-config.json (stats). -->
   <section class="stats" id="stats" aria-label="Stone Trend at a glance">
     <div class="wrap">
       <ul class="stats-row">
         <li class="stat"><p class="sn"><span class="cnt" data-cfg-stat="years" data-to="10" data-suf="+" aria-hidden="true">10+</span><span class="sr">10+</span></p><p class="sl">Years of Industry Experience</p></li>
-        <li class="stat"><p class="sn"><span class="cnt" data-cfg-stat="installs" data-to="10000" data-suf="+" aria-hidden="true">10,000+</span><span class="sr">10,000+</span></p><p class="sl">Completed Installations</p></li>
+        <li class="stat"><p class="sn"><span class="cnt" data-cfg-stat="installs" data-to="8000" data-suf="+" aria-hidden="true">8,000+</span><span class="sr">8,000+</span></p><p class="sl">Completed Installations</p></li>
         <li class="stat"><p class="sn"><span class="cnt" data-cfg-stat="collections" data-to="9" data-suf="" aria-hidden="true">9</span><span class="sr">9</span></p><p class="sl">Premium Stone Collections</p></li>
       </ul>
       <p class="stats-note">Based on our team's combined industry experience and installation history, including previous and current operations.</p>
