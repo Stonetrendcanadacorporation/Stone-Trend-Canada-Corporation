@@ -4,7 +4,7 @@ Everything below is something only you can do (accounts, credentials, business f
 
 ## 1. Publishing this work
 
-- Production deploys from `main`. `launch-prep` already contains the hero "View it" square and the ten rewritten city pages, plus the launch work. Merging `launch-prep` into `main` publishes all of it together.
+- Production deploys from `main`. The launch work and the ten rewritten city pages are on `main`. The homepage hero is the original full-screen scroll-through 3D kitchen again (the framed "View it" square was taken out at the owner's request, 2026-12-14); the Dekton removal stays.
 - The quote form sends email through Resend using three variables that exist only in Vercel: `RESEND_API_KEY`, `RESEND_FROM_EMAIL`, `FORM_EMAIL`. They were not touched. Check all three are set for Production. If `FORM_EMAIL` is missing, the code falls back to `owenkoja@stonetrend.ca`, which is not the address on the website (`info@stonetrendcanada.com`).
 - `RESEND_FROM_EMAIL` must use a domain verified in Resend. The default test sender only delivers to the Resend account owner's own address.
 - Delivery has NOT been verified. The form was tested with a stand-in for the mail service so no fake lead was sent. After going live, submit one real test quote from your phone and confirm it arrives, with the "Where this lead came from" lines and the attached photo.
