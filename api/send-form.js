@@ -56,6 +56,33 @@ function oneLine(value) {
   return (value || '').replace(/\s+/g, ' ').trim();
 }
 
+// One reliable way to reach the visitor is enough: a phone number, an email, or both.
+function validateQuote(fields) {
+  const name = oneLine(fields.name);
+  const phone = oneLine(fields.phone);
+  const email = oneLine(fields.email);
+  if (!name) return 'Please add your name.';
+  if (!oneLine(fields.location)) return 'Please add your city or postal code.';
+  if (!phone && !email) return 'Please add a phone number or an email so we can reply.';
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return 'That email address does not look right.';
+  if (phone && phone.replace(/\D/g, '').length < 7) return 'That phone number looks too short.';
+  return '';
+}
+
+// Where the lead came from (campaign tags or referrer), sent by js/track.js. Facts about the visit only, never personal details.
+function sourceLines(fields) {
+  const get = (k) => oneLine(fields['src_' + k]).slice(0, 120);
+  const channel = get('channel');
+  if (!channel) return [];
+  const lines = ['', 'Where this lead came from:', `Channel: ${channel}`];
+  const detail = [['Source', 'source'], ['Medium', 'medium'], ['Campaign', 'campaign'], ['Landing page', 'landing_page'], ['Page when submitted', 'page']];
+  detail.forEach(([label, key]) => { if (get(key)) lines.push(`${label}: ${get(key)}`); });
+  if (get('first_channel')) {
+    lines.push(`First visit: ${get('first_channel')}${get('first_source') ? ' / ' + get('first_source') : ''}${get('first_campaign') ? ' / ' + get('first_campaign') : ''}${get('first_visit') ? ' on ' + get('first_visit') : ''}`);
+  }
+  return lines;
+}
+
 function buildQuoteEmail(fields) {
   const name = oneLine(fields.name);
   const reference = /^ST-\d{6}-[A-Z0-9]{4}$/.test(oneLine(fields.reference)) ? oneLine(fields.reference) : '';
@@ -87,7 +114,8 @@ function buildQuoteEmail(fields) {
   if (oneLine(fields.company)) lines.push(`Company: ${oneLine(fields.company)}`, '');
   if (oneLine(fields.measurements)) lines.push('Measurements & scope:', fields.measurements.trim(), '');
   if (oneLine(fields['materials-preference'])) lines.push('Material preferences:', fields['materials-preference'].trim(), '');
-  lines.push('(If the visitor attached a file, it is included with this email.)');
+  lines.push(...sourceLines(fields));
+  lines.push('', '(If the visitor attached a file, it is included with this email.)');
 
   return {
     subject,
@@ -185,6 +213,10 @@ module.exports = async (req, res) => {
   const formType = (fields.form_type || '').trim();
   let mail;
   if (formType === 'quote') {
+    const problem = validateQuote(fields);
+    if (problem) {
+      return res.status(400).json({ ok: false, error: problem });
+    }
     mail = buildQuoteEmail(fields);
   } else if (formType === 'contact') {
     mail = buildContactEmail(fields);

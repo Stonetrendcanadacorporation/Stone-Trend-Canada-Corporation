@@ -6,6 +6,8 @@ Applies scripts/site-config.json to the site (idempotent):
   * <span data-cfg="rate.essential">45</span>   -> the configured starting rate (essential / signature / prestige)
   * <span data-cfg="rate.diff.signature.essential">10</span> -> difference between two collections' rates
   * <span class="cnt" data-cfg-stat="installs" data-to=".." data-suf="..">..</span> -> stat figure
+  * hides unverified stat figures when stats.hide_unverified is true
+  * writes the GA4 ID into js/track.js and widens the Content-Security-Policy only when analytics.ga4_measurement_id is set
   * warns if any page still quotes a starting price per sq. ft. that is not one of the configured rates
 
 Run by scripts/build-site.sh before the SEO step.  Usage: python3 -I scripts/apply-site-config.py
@@ -48,6 +50,14 @@ def span_value(key):
         return html.escape(P["inclusions_text"], quote=False)
     raise KeyError(key)
 
+STAT_LI = re.compile(r'<li class="stat"( hidden)?>(<p class="sn"><span class="cnt" data-cfg-stat="(\w+)")')
+HIDE_UNVERIFIED = bool(cfg["stats"].get("hide_unverified"))
+
+def stat_li(m):
+    k = m.group(3)
+    hide = HIDE_UNVERIFIED and not cfg["stats"][k].get("verified", False)
+    return '<li class="stat"' + (' hidden' if hide else '') + '>' + m.group(2)
+
 def stat_span(m):
     k = m.group(1)
     s = cfg["stats"][k]
@@ -63,6 +73,7 @@ for p in sorted(ROOT.glob("*.html")):
         continue
     new = SPAN.sub(lambda m: m.group(1) + span_value(m.group(2)) + m.group(4), s)
     new = STAT.sub(stat_span, new)
+    new = STAT_LI.sub(stat_li, new)
     if new != s:
         p.write_text(new, encoding="utf-8")
         changed += 1
@@ -72,6 +83,30 @@ for p in sorted(ROOT.glob("*.html")):
         if int(m.group(1)) not in rates.values():
             price_warn.append((p.name, m.group(0)))
     # "From $45" style mentions in running text are checked against the lowest configured rate
+# ---- analytics: the GA4 ID goes into js/track.js; the Content-Security-Policy only opens up for Google when an ID is set ----------------
+GA_ID = (cfg.get("analytics", {}).get("ga4_measurement_id") or "").strip()
+if GA_ID and not re.fullmatch(r"G-[A-Z0-9]{6,12}", GA_ID):
+    print("WARNING: analytics.ga4_measurement_id is not a GA4 ID (expected G-XXXXXXXXXX); analytics stays off")
+    GA_ID = ""
+trk = ROOT / "js" / "track.js"
+t = trk.read_text(encoding="utf-8")
+t2 = re.sub(r'^var ST_ANALYTICS_ID = "[^"]*";', 'var ST_ANALYTICS_ID = "' + GA_ID + '";', t, count=1)
+if t2 != t:
+    trk.write_text(t2, encoding="utf-8")
+BASE_SCRIPT, BASE_CONNECT = "script-src 'self' 'unsafe-inline';", "connect-src 'self';"
+GA_SCRIPT = "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com;"
+GA_CONNECT = "connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com;"
+for name in ("vercel.json", "scripts/_headers"):
+    f = ROOT / name
+    if not f.exists():
+        continue
+    c = f.read_text(encoding="utf-8")
+    c2 = c.replace(GA_SCRIPT, BASE_SCRIPT).replace(GA_CONNECT, BASE_CONNECT)       # back to base, then widen if needed
+    if GA_ID:
+        c2 = c2.replace(BASE_SCRIPT, GA_SCRIPT).replace(BASE_CONNECT, GA_CONNECT)
+    if c2 != c:
+        f.write_text(c2, encoding="utf-8")
+print({"analytics": "on (" + GA_ID + ")" if GA_ID else "off (no measurement ID set)", "hide_unverified_stats": HIDE_UNVERIFIED})
 print({"files_changed": changed, "pricing_js": "js/pricing-config.js", "rates": rates})
 if price_warn:
     print("WARNING: price text that does not match site-config.json:", price_warn[:8])

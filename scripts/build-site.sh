@@ -6,6 +6,7 @@ cd "$(dirname "$0")/.."
 python3 -I scripts/apply-redesign.py
 python3 -I scripts/build-new-pages.py
 python3 -I scripts/build-city-pages.py
+python3 -I scripts/add-service-quote-prep.py
 python3 -I scripts/add-kitchen-preview.py
 python3 -I scripts/add-quote-prefill.py
 python3 -I scripts/add-product-tools.py

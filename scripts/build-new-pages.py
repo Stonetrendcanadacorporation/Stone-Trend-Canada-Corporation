@@ -12,6 +12,7 @@ Usage:  python3 -I scripts/build-new-pages.py
 """
 import importlib.util
 import pathlib
+import re
 import urllib.parse
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -54,7 +55,8 @@ def page(fname, title, desc, body, p="", section_id="", ptype="page", light_head
   <script>try{{if(localStorage.getItem("st-theme")==="light")document.documentElement.setAttribute("data-theme","light")}}catch(e){{}}</script>
   <script src="{p}js/theme.js" defer></script>
   <script src="{p}js/swipe-nav.js" defer></script>
-  <script src="{p}js/site-search.js" defer></script>{extra_head}
+  <script src="{p}js/site-search.js" defer></script>
+  {shell.track_script(p)}{extra_head}
 </head>
 
 <body>
@@ -239,7 +241,7 @@ def build_edges():
         <div class="section-header" data-animate="fade-up">
           <p class="eyebrow">Edge profiles</p>
           <h1 class="catalogue-title">Countertop Edge Profiles: A Plain-English Guide</h1>
-          <p class="page-lede">The edge changes the whole look. Here are the profiles shown in cross-section, with a straightforward note on what each one looks and feels like.</p>
+          <p class="page-lede">The edge changes the whole look. Here are the profiles shown in cross-section, with a straightforward note on what each one looks and feels like. This page is the visual reference. For help deciding between them, read <a href="journal/choosing-a-countertop-edge-profile.html">Choosing a countertop edge profile</a>.</p>
           <div class="btn-row"><a href="{quote_url(p)}" class="btn btn-cta">Request a quote</a></div>
         </div>
 
@@ -335,8 +337,226 @@ def build_waterfall():
         </div>'''
     return page("waterfall-islands.html",
                 "Custom Waterfall Kitchen Islands in Toronto &amp; the GTA | Stone Trend",
-                "Mitred waterfall islands with veining that flows down the side panels, fabricated and installed in quartz, quartzite, marble, porcelain and sintered stone across Toronto and the GTA.",
+                "Mitred waterfall islands with veining that flows down the side panels, fabricated and installed across Toronto and the GTA in quartz, quartzite, marble and porcelain.",
                 body, p, "waterfall-islands", "service")
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# QUOTE PREPARATION BLOCK (shared by the new service pages and injected into the other service pages by
+# scripts/add-service-quote-prep.py). One source of truth for: what we handle, how to prepare, the complimentary in-home
+# consultation, showroom by appointment, and slabs sourced elsewhere.
+# ---------------------------------------------------------------------------------------------------------------------
+CONSULT_KIND = "Complimentary in-home consultation"
+QP_MARK = "<!-- st-quote-prep -->"
+CITIES = [("Toronto", "toronto"), ("Scarborough", "scarborough"), ("Mississauga", "mississauga"), ("Brampton", "brampton"),
+          ("Vaughan", "vaughan"), ("Markham", "markham"), ("Richmond Hill", "richmond-hill"), ("Pickering", "pickering"),
+          ("Ajax", "ajax"), ("Whitby", "whitby")]
+
+
+def consult_url(p, qtype=None, material=None, kind=CONSULT_KIND):
+    q = []
+    if qtype:
+        q.append("type=" + urllib.parse.quote(qtype))
+    if material:
+        q.append("material=" + urllib.parse.quote(material))
+    q.append("details=" + urllib.parse.quote(f"Request type: {kind}\n"))
+    return f"{p}index.html?" + "&".join(q) + "#quote"
+
+
+def city_links(p):
+    return ", ".join(f'<a href="{p}stone-countertops-{s}.html">{n}</a>' for n, s in CITIES)
+
+
+# service key -> (quote type, what we handle, extra preparation point, mention the estimator, mention other-supplier slabs)
+QP = {
+    "waterfall-islands": ("Waterfall island",
+        "We plan the slab layout, seams and vein direction across the mitred joints, measure on site once your cabinets are installed, fabricate in-house, cut for your sink and cooktop, and install.",
+        "Tell us if the island will have stools, and how far you want the overhang to reach.", True, True),
+    "kitchen-backsplashes": ("Backsplash",
+        "We plan the backsplash together with your countertop selection, measure on site, fabricate in-house and install.",
+        "Note the height you want: a short splash, or the stone carried up the full wall.", True, True),
+    "bathroom-vanities": ("Bathroom vanity",
+        "We help you choose the material and finish, make the sink and faucet cutouts to your fixture specifications, fabricate to fit your vanity and install.",
+        "Send the vanity width, the sink type (undermount, drop-in or vessel) and where the faucet goes.", False, True),
+    "porcelain-shower-walls": ("Shower walls",
+        "We review your layout, help you choose slabs or tiles, measure once the shower area is prepared, then fabricate and install.",
+        "Send a sketch of the shower with rough wall sizes, and tell us where any niche, bench or fixtures go.", False, True),
+    "kitchen-cabinets": ("Cabinetry",
+        "We help you choose the door style, finish and colour, then plan the countertop around them so the cabinets and stone work as one design.",
+        "Photos of your current kitchen and a rough layout of the one you want help us suggest styles that fit.", False, False),
+    "quartz-countertops": ("Kitchen countertops",
+        "We help you choose the slab, plan the layout and seams, measure on site once your cabinets are installed, fabricate in-house, cut for your sink and cooktop, and install.",
+        "If you have a colour in mind, send the name or a photo. If you are not sure yet, tell us the look you want.", True, True),
+}
+
+
+def quote_prep_block(p, key):
+    qtype, handles, extra, est, other = QP[key]
+    mat = "Quartz" if key == "quartz-countertops" else None
+    prep = [
+        "A few photos of the space, taken from two or three angles. You can attach them to the quote form.",
+        f'A rough layout with approximate measurements. A sketch is fine, and exact sizes are taken on site at templating. See <a href="{p}journal/how-to-measure-kitchen-countertops.html">how to measure your kitchen</a>.',
+        "The slab or colour you like, or the supplier name and product reference if you have chosen one elsewhere.",
+        "Sink, cooktop and faucet models if you already have them.",
+        extra,
+        f'For a condo or apartment, the floor, elevator and delivery rules. See <a href="{p}journal/condo-countertop-installation.html">condo countertop installation</a>.',
+    ]
+    prep_html = "\n".join(f"              <li>{x}</li>" for x in prep)
+    est_html = (f'<p>Want a number first? Try the <a href="{p}countertop-cost-toronto.html#pricing">countertop cost estimator</a>, '
+                "then send the estimate with your quote request.</p>") if est else ""
+    other_html = (f'<p>Already chosen a slab from another supplier, showroom or manufacturer? We can fabricate and install it. '
+                  f'See <a href="{p}stone-slab-fabrication-toronto.html">fabricating slabs from other suppliers</a>.</p>') if other else ""
+    return f'''{QP_MARK}
+          <section class="quote-prep" aria-labelledby="qp-h">
+          <h2 id="qp-h">Getting your quote</h2>
+          <div class="services-grid material-guide-grid">
+            <div class="info-card"><h3>What Stone Trend handles</h3><p>{handles}</p></div>
+            <div class="info-card"><h3>Free in-home consultation</h3><p>A complimentary in-home consultation lets us see the space and talk through materials, layout and details with you before you decide on anything.</p>
+            <p><a class="btn btn-cta btn-small" href="{consult_url(p, qtype, mat)}">Book an in-home consultation</a></p></div>
+            <div class="info-card"><h3>How to prepare</h3>
+            <ul>
+{prep_html}
+            </ul></div>
+            <div class="info-card"><h3>Slabs and showroom</h3><p>Private showroom viewings are by appointment only, and the showroom location is shared when you book.</p>
+            {other_html}{est_html}</div>
+          </div>
+          </section>'''
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# QUARTZ COUNTERTOPS (service page). quartz-slabs.html stays the browse-the-collection page.
+# ---------------------------------------------------------------------------------------------------------------------
+def build_quartz_service():
+    p = ""
+    body = f'''        {breadcrumb(p, [("Home", "index.html"), ("Services", "our-services.html"), ("Quartz Countertops", None)])}
+        <div class="section-header" data-animate="fade-up">
+          <p class="eyebrow">Quartz countertops</p>
+          <h1 class="catalogue-title">Quartz Countertops in Toronto and the GTA</h1>
+          <p class="page-lede">Quartz countertops, templated, fabricated and installed by one team for kitchens, islands, bathroom vanities and backsplashes across Toronto and the GTA.</p>
+          <div class="btn-row"><a href="{p}index.html?type=Kitchen%20countertops&amp;material=Quartz#quote" class="btn btn-cta">Request a quote</a><a href="quartz-slabs.html" class="btn btn-ghost">Browse quartz slabs</a></div>
+        </div>
+        <figure class="hero-photo" style="max-width:640px">
+          {img(p, "images/redesign/bright-ivory-quartz-slab-champagne-gold-veining.webp", "Light ivory slab with soft champagne veining", 800, 600, lazy=False)}
+        </figure>
+
+        <div class="material-guide service-guide">
+          <h2>What you can order</h2>
+          <p>Choose a slab and we make it into the pieces your room needs.</p>
+          <ul>
+            <li>Perimeter <a href="kitchen-countertops.html">kitchen countertops</a> for L-shaped, U-shaped and galley kitchens</li>
+            <li>Kitchen islands, including seating overhangs, and <a href="waterfall-islands.html">waterfall islands</a> with side panels</li>
+            <li><a href="kitchen-backsplashes.html">Full-height backsplashes</a> cut from the same slab as the countertop</li>
+            <li><a href="bathroom-vanities.html">Bathroom vanity tops</a>, with sink and faucet cutouts</li>
+            <li>Sink and cooktop cutouts to your fixture specifications, and your choice of <a href="edge-profiles.html">edge profile</a></li>
+          </ul>
+
+          <h2>Why homeowners choose quartz</h2>
+          <p>Quartz is an engineered stone: roughly 90% natural quartz crystals bound with resins and pigments. Because it is made rather than quarried, colour and pattern stay consistent from slab to slab.</p>
+          <ul>
+            <li><strong>Practical.</strong> It is non-porous, resists stains and does not need sealing, which suits busy kitchens and bathrooms.</li>
+            <li><strong>Consistent.</strong> The slab you see is very close to the slab you get, which helps when you are planning an island and backsplash cut from the same pattern.</li>
+            <li><strong>A wide range of looks.</strong> From plain whites and concrete tones to marble-look veining and bold colours.</li>
+            <li><strong>One thing to watch.</strong> Sudden high heat can damage the resin, so use trivets under hot pans.</li>
+          </ul>
+          <p>Weighing quartz against another surface? Read <a href="journal/granite-vs-quartz-countertops.html">granite vs quartz</a> and <a href="journal/quartz-vs-quartzite.html">quartz vs quartzite</a>. They are different materials with different strengths.</p>
+
+          <h2>Choose your slab</h2>
+          <p>Browse the full <a href="quartz-slabs.html">quartz slab collection</a> by colour, collection and thickness, save favourites to your <a href="my-board.html">material board</a> and send them with your quote request. If you have already chosen a slab elsewhere, we can <a href="stone-slab-fabrication-toronto.html">fabricate and install it</a>.</p>
+
+          {quote_prep_block(p, "quartz-countertops")}
+
+          <h2>Where we work</h2>
+          <p>We fabricate and install quartz countertops for homeowners in {city_links(p)} and across the rest of the GTA. See all the <a href="areas-we-service.html">areas we service</a>.</p>
+
+          <h2>Quartz countertop questions</h2>
+          <div class="faq-lite">
+            <details><summary>Is quartz a good choice for a kitchen countertop?</summary><p>Quartz is non-porous, resists stains and does not need sealing, so it suits busy kitchens. It is an engineered stone, so colour and pattern are consistent. Sudden high heat can damage the resin, so use trivets under hot pans.</p></details>
+            <details><summary>Is quartz the same as quartzite?</summary><p>No. Quartz is engineered from ground quartz and resin, while quartzite is a natural stone. They look similar in name only. See <a href="journal/quartz-vs-quartzite.html">quartz vs quartzite</a> for how they differ in look, care and where each works best.</p></details>
+            <details><summary>{SLAB_FAQ_Q}</summary><p>{SLAB_FAQ_A}</p></details>
+            <details><summary>How much do quartz countertops cost?</summary><p>Starting prices depend on the collection you choose and the size of your project. Try the <a href="countertop-cost-toronto.html#pricing">countertop cost estimator</a> for a starting figure. Your final quotation depends on the slab, cutouts, edge profile, any waterfall panels or backsplash, and installation details, and it is itemized in writing.</p></details>
+            <details><summary>Can I see quartz slabs before I decide?</summary><p>Yes. Browse the <a href="quartz-slabs.html">quartz slab collection</a> online. Private showroom viewings are by appointment only, and the showroom location is shared when you book. A complimentary in-home consultation is also available.</p></details>
+          </div>
+{cta_band(p, "Planning quartz countertops?", "Send us your layout or a few photos of the room and we will help you choose the slab and prepare a quote for fabrication and installation.", "Kitchen countertops")}
+        </div>'''
+    return page("quartz-countertops.html",
+                "Quartz Countertops in Toronto &amp; the GTA | Stone Trend",
+                "Quartz countertops templated, fabricated and installed across Toronto and the GTA: kitchens, islands, vanities and backsplashes. Browse slabs, then request a quote.",
+                body, p, "quartz-countertops", "service")
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# COUNTERTOP COST (Toronto and the GTA). Uses the SAME estimator as kitchen-countertops.html: the block is copied from that page at
+# build time, and js/pricing-config.js + js/cost-estimator.js drive it, so rates can never differ between the two pages.
+# ---------------------------------------------------------------------------------------------------------------------
+def _estimator_block():
+    h = (ROOT / "kitchen-countertops.html").read_text(encoding="utf-8")
+    i = h.index('<div class="pricing" id="pricing">')
+    depth = 0
+    for m in re.finditer(r"<div\b|</div>", h[i:]):
+        depth += 1 if m.group(0) == "<div" else -1
+        if depth == 0:
+            return h[i:i + m.end()]
+    raise SystemExit("estimator block not closed in kitchen-countertops.html")
+
+
+def build_cost_page():
+    p = ""
+    est = _estimator_block()
+    body = f'''        {breadcrumb(p, [("Home", "index.html"), ("Services", "our-services.html"), ("Countertop Cost Estimator", None)])}
+        <div class="section-header" data-animate="fade-up">
+          <p class="eyebrow">Countertop cost</p>
+          <h1 class="catalogue-title">Countertop Cost in Toronto and the GTA</h1>
+          <p class="page-lede">Estimate your countertop cost from your square footage and the collection you like, then see what can change the final quote.</p>
+        </div>
+
+        <div class="material-guide service-guide">
+          <h2>The short answer</h2>
+          <p>Our custom countertops start from $<span data-cfg="rate.essential">45</span> per square foot for select materials, with the Signature and Prestige collections starting from $<span data-cfg="rate.signature">55</span> and $<span data-cfg="rate.prestige">65</span>. Prices are in Canadian dollars, before any applicable minimums or mandatory charges. For example, a 40 sq. ft. kitchen starts from $<span data-cfg="calc.40.essential">1,800</span> in the Essential collection. A starting price is not a quote. Your final price depends on the project details below.</p>
+        </div>
+
+        {est}
+
+        <div class="material-guide service-guide">
+          <h2>What the estimate covers</h2>
+          <p>The estimator multiplies your countertop area by the starting rate of the collection you choose, and that is all it calculates. Nothing is sent anywhere until you choose to continue: "Get My Personalized Estimate" only opens our quote form with your numbers filled in, and you can edit them first.</p>
+          <p><span data-cfg="text.inclusions">Your written quotation itemizes exactly what is included for your project, including any applicable minimum project size.</span></p>
+
+          <h2>What changes the final quote</h2>
+          <p>These items are priced individually in your personalized quotation and are not part of the estimate above.</p>
+          <div class="services-grid material-guide-grid">
+            <div class="info-card"><h3>Material and slab</h3><p>The estimate uses a collection's starting rate. The actual slab you choose sets the price, and premium designer slabs can sit above a collection's starting rate. Browse <a href="materials.html">all materials</a> or <a href="quartz-countertops.html">quartz countertops</a>.</p></div>
+            <div class="info-card"><h3>Cutouts</h3><p>Undermount and integrated sinks, extra sink cutouts and cooktop cutouts are planned to your fixture specifications. See the <a href="sinks.html">sink catalogue</a>.</p></div>
+            <div class="info-card"><h3>Edge profiles</h3><p>A simple edge and a decorative edge are not the same job. See the <a href="edge-profiles.html">edge profiles</a> and <a href="journal/choosing-a-countertop-edge-profile.html">how to choose one</a>.</p></div>
+            <div class="info-card"><h3>Waterfall panels</h3><p>Each side panel and mitred joint adds material and fabrication. See <a href="waterfall-islands.html">waterfall islands</a>.</p></div>
+            <div class="info-card"><h3>Full-height backsplash</h3><p>Carrying the stone up the wall adds area and cutouts. See <a href="kitchen-backsplashes.html">kitchen backsplashes</a>.</p></div>
+            <div class="info-card"><h3>Installation details</h3><p>Removing existing countertops, the layout, the number of seams and access to the room all affect the work. For apartments, see <a href="journal/condo-countertop-installation.html">condo countertop installation</a>.</p></div>
+          </div>
+
+          <h2>How to get a more accurate number</h2>
+          <ul>
+            <li><strong>Measure what you have.</strong> The estimator has a measuring helper, and <a href="journal/how-to-measure-kitchen-countertops.html">this guide</a> walks through it. Exact sizes are taken on site at templating.</li>
+            <li><strong>Send photos and a rough layout</strong> with your quote request. A photo or drawing can be attached to the form.</li>
+            <li><strong>Book a complimentary in-home consultation.</strong> <a href="{consult_url(p, "Kitchen countertops")}">Request one here</a>. Private showroom viewings are by appointment only, and the location is shared when you book.</li>
+            <li><strong>Already chosen a slab elsewhere?</strong> We can <a href="stone-slab-fabrication-toronto.html">fabricate and install slabs from other suppliers</a>.</li>
+          </ul>
+
+          <h2>Where we work</h2>
+          <p>Countertop pricing is the same approach across the GTA. See the pages for {city_links(p)}, or all the <a href="areas-we-service.html">areas we service</a>.</p>
+
+          <h2>Countertop cost questions</h2>
+          <div class="faq-lite">
+            <details><summary>How much do kitchen countertops cost in Toronto and the GTA?</summary><p>Custom countertops start from $<span data-cfg="rate.essential">45</span> per square foot for select materials, with the Signature and Prestige collections starting from $<span data-cfg="rate.signature">55</span> and $<span data-cfg="rate.prestige">65</span>, in Canadian dollars. Your final price depends on the slab, cutouts, edges, any waterfall panels or backsplash, and installation details.</p></details>
+            <details><summary>What does the estimate include?</summary><p>The estimator is area times the collection's starting rate, before any applicable minimums or mandatory charges. What each rate includes is itemized in your written quotation, so you can see exactly what you are paying for.</p></details>
+            <details><summary>Why are there no prices on individual slab pages?</summary><p>The price of a countertop depends on the project as well as the stone: its size, cutouts, edges and installation. Choose the slab you like, then request a quote with it and we will price your project.</p></details>
+            <details><summary>{SLAB_FAQ_Q}</summary><p>{SLAB_FAQ_A}</p></details>
+          </div>
+{cta_band(p, "Ready for a personalized quote?", "Send us your layout or a few photos and we will prepare an itemized quotation for your countertops.", "Kitchen countertops")}
+        </div>'''
+    return page("countertop-cost-toronto.html",
+                "Countertop Cost in Toronto &amp; the GTA | Estimator | Stone Trend",
+                "Estimate countertop cost in Toronto and the GTA by size and collection, and see what changes your final quote: cutouts, edges, waterfall panels and installation.",
+                body, p, "countertop-cost", "service",
+                extra_scripts='\n  <script src="js/pricing-config.js" defer></script>\n  <script src="js/cost-estimator.js" defer></script>')
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -554,7 +774,7 @@ def build_cabinet_service():
         </div>'''
     return page("kitchen-cabinets.html",
                 "Kitchen Cabinets in Toronto &amp; the GTA | Stone Trend",
-                "Kitchen cabinets planned together with your countertops: shaker, slab, fluted and glass-front doors in painted and natural wood finishes. Stone Trend, serving Toronto and the GTA.",
+                "Kitchen cabinets planned together with your countertops: shaker, slab, fluted and glass-front doors in painted and wood finishes. Serving Toronto and the GTA.",
                 body, p, "kitchen-cabinets", "service")
 
 
@@ -889,7 +1109,7 @@ art("how-to-measure-kitchen-countertops", "Planning", "How to Measure Your Kitch
 <h2>Note what is cut out</h2>
 <p>Write down the sink type (undermount, drop-in or farmhouse), the cooktop, and any faucet or soap dispenser holes. You do not need to subtract these from your square footage. They matter for fabrication, and we confirm them with your fixture specifications.</p>
 <h2>Use the online estimator</h2>
-<p>Our <a href="../kitchen-countertops.html#estimate">countertop cost estimator</a> has a measurement helper: enter each section in inches and it adds up the square footage for you, then shows a starting estimate for each collection. See <a href="../kitchen-countertops.html#pricing">kitchen countertop pricing</a> for how the collections compare.</p>
+<p>Our <a href="../countertop-cost-toronto.html#pricing">countertop cost estimator</a> has a measurement helper: enter each section in inches and it adds up the square footage for you, then shows a starting estimate for each collection. See <a href="../kitchen-countertops.html#pricing">kitchen countertop pricing</a> for how the collections compare.</p>
 <h2>What happens next</h2>
 <p>Your estimate is based on the layout you give us. Once your cabinets are installed, we measure on site and make an accurate template, so the stone fits what is actually there. Read <a href="how-countertop-templating-works.html">how countertop templating works</a>.</p>''')
 
@@ -909,7 +1129,66 @@ art("replacing-countertops-without-replacing-cabinets", "Planning", "Replacing C
 <p>A new countertop is a good moment to reconsider the <a href="full-height-stone-backsplashes.html">backsplash</a> and the <a href="choosing-a-countertop-edge-profile.html">edge profile</a>, since they are planned together with the stone.</p>
 <h2>When new cabinets make sense</h2>
 <p>If the boxes are damaged, the layout does not work for you, or you want a different style, it may be worth coordinating <a href="../kitchen-cabinets.html">new cabinets</a> and countertops as one project. Read about <a href="matching-countertops-with-kitchen-cabinets.html">matching countertops with kitchen cabinets</a>.</p>
-<p>Not sure which applies to you? Send us photos of your kitchen through the <a href="../index.html#quote">quote form</a>, or start with the <a href="../kitchen-countertops.html#estimate">online estimator</a>.</p>''')
+<p>Not sure which applies to you? Send us photos of your kitchen through the <a href="../index.html#quote">quote form</a>, or start with the <a href="../countertop-cost-toronto.html#pricing">online estimator</a>.</p>''')
+
+
+art("condo-countertop-installation", "Planning", "Condo Countertop Installation: What to Plan First",
+    "Installing stone in a condo or apartment is mostly about access and building rules. Here is what to ask your building and what to tell us up front.",
+    "Condo countertop installation in Toronto and the GTA: what to ask building management about elevators, delivery windows and insurance, and what to tell your installer.",
+    '''<p>Installing countertops in a condo or apartment is the same craft as in a house, with extra logistics. The stone has to travel from a truck to your unit, usually through shared spaces that have their own rules. A few questions asked early prevent delays later.</p>
+<h2>Ask building management first</h2>
+<p>Every building is different, so ask yours rather than assuming. These are the points that most often matter.</p>
+<ul>
+<li><strong>Elevator or loading dock booking.</strong> Many buildings require a booking for the service elevator or loading dock. Ask how far ahead to book, how long a booking lasts and whether a deposit is taken.</li>
+<li><strong>Working hours.</strong> Buildings often limit the days and hours when contractors can work and make noise.</li>
+<li><strong>Insurance and paperwork.</strong> Some buildings ask contractors for proof of insurance or a signed contractor form before work starts. Ask what yours requires, then tell us so we can prepare it.</li>
+<li><strong>Parking and unloading.</strong> Ask where a work vehicle can stop and how close it can get to the entrance.</li>
+<li><strong>Hallway and elevator protection.</strong> Some buildings expect floors and walls to be protected along the route.</li>
+</ul>
+<h2>Tell us about access when you ask for a quote</h2>
+<p>Include your floor, whether there is a service elevator, and anything on the route from the entrance to your unit that could be tight: narrow hallways, sharp turns, stairs or low doorways. Countertop pieces are long and heavy and are carried on edge, so the path matters. Photos of the route help. If access is tight, tell us early so we can talk through the layout and seam options with you.</p>
+<h2>How the work fits around the building</h2>
+<ul>
+<li><strong>Templating comes first.</strong> We measure on site once your cabinets are installed and make the stone to that template. Read <a href="how-countertop-templating-works.html">how countertop templating works</a>.</li>
+<li><strong>Cutting happens before delivery.</strong> Because the stone is cut to your template before it arrives, most of the cutting happens off site rather than in your unit.</li>
+<li><strong>Set the date last.</strong> Elevator and loading dock bookings can fill up, so confirm the booking with the building before you fix an installation date.</li>
+<li><strong>Plumbing and appliances.</strong> Check whether your building requires a licensed tradesperson to disconnect and reconnect the sink, faucet or cooktop.</li>
+</ul>
+<h2>Choosing a material for a condo</h2>
+<p>Any material can be installed in a condo. If you are replacing only the stone, read <a href="replacing-countertops-without-replacing-cabinets.html">replacing countertops without replacing cabinets</a>. If you are comparing materials, see <a href="granite-vs-quartz-countertops.html">granite vs quartz</a> and <a href="porcelain-vs-sintered-stone.html">porcelain vs sintered stone</a>.</p>
+<h2>What to send us</h2>
+<p>When you <a href="../index.html?type=Kitchen%20countertops#quote">request a quote</a>, mention that it is a condo, your floor and the building's rules, and attach photos of the kitchen and the route in. We can also arrange a complimentary in-home consultation to look at the space with you.</p>''')
+
+# What each guide links onward to: service page, material page, estimator and a quote that carries the project type.
+# (label, href from the site root). Guides link to each other through ARTICLE_SEE.
+ARTICLE_NEXT = {
+    "quartz-vs-quartzite": ("Kitchen countertops", [("Quartz countertops, fabricated and installed", "quartz-countertops.html"), ("Browse quartz slabs", "quartz-slabs.html"), ("Browse quartzite slabs", "quartzite-slabs.html"), ("Countertop cost estimator", "countertop-cost-toronto.html#pricing")]),
+    "granite-vs-quartz-countertops": ("Kitchen countertops", [("Quartz countertops, fabricated and installed", "quartz-countertops.html"), ("Browse granite slabs", "granite-slabs.html"), ("Browse quartz slabs", "quartz-slabs.html"), ("Countertop cost estimator", "countertop-cost-toronto.html#pricing")]),
+    "porcelain-vs-sintered-stone": ("Kitchen countertops", [("Browse porcelain slabs and tiles", "porcelain-slabs.html"), ("Browse sintered stone slabs", "sintered-stone-slabs.html"), ("Porcelain shower walls", "porcelain-shower-walls.html"), ("Kitchen countertops", "kitchen-countertops.html")]),
+    "choosing-a-countertop-edge-profile": ("Kitchen countertops", [("See each edge profile drawn in cross-section", "edge-profiles.html"), ("Kitchen countertops", "kitchen-countertops.html"), ("Countertop cost estimator", "countertop-cost-toronto.html#pricing")]),
+    "choosing-a-waterfall-kitchen-island": ("Waterfall island", [("Waterfall islands, fabricated and installed", "waterfall-islands.html"), ("Kitchen countertops", "kitchen-countertops.html"), ("Countertop cost estimator", "countertop-cost-toronto.html#pricing")]),
+    "full-height-stone-backsplashes": ("Backsplash", [("Kitchen backsplashes, fabricated and installed", "kitchen-backsplashes.html"), ("Kitchen countertops", "kitchen-countertops.html"), ("Waterfall islands", "waterfall-islands.html")]),
+    "matching-countertops-with-kitchen-cabinets": ("Cabinetry", [("Kitchen cabinets", "kitchen-cabinets.html"), ("Kitchen cabinet styles and colours", "kitchen-cabinet-styles.html"), ("Kitchen countertops", "kitchen-countertops.html")]),
+    "how-countertop-templating-works": ("Kitchen countertops", [("Our process", "our-process.html"), ("Kitchen countertops", "kitchen-countertops.html"), ("Countertop cost estimator", "countertop-cost-toronto.html#pricing")]),
+    "caring-for-natural-stone": ("Kitchen countertops", [("Browse marble slabs", "marble-slabs.html"), ("Browse granite slabs", "granite-slabs.html"), ("Browse quartzite slabs", "quartzite-slabs.html")]),
+    "how-to-measure-kitchen-countertops": ("Kitchen countertops", [("Countertop cost estimator, with a measuring helper", "countertop-cost-toronto.html#pricing"), ("Kitchen countertops", "kitchen-countertops.html")]),
+    "replacing-countertops-without-replacing-cabinets": ("Kitchen countertops", [("Kitchen countertops", "kitchen-countertops.html"), ("Kitchen cabinets", "kitchen-cabinets.html"), ("Countertop cost estimator", "countertop-cost-toronto.html#pricing")]),
+    "condo-countertop-installation": ("Kitchen countertops", [("Kitchen countertops", "kitchen-countertops.html"), ("Quartz countertops", "quartz-countertops.html"), ("Countertop cost estimator", "countertop-cost-toronto.html#pricing"), ("Our process", "our-process.html")]),
+}
+ARTICLE_SEE = {
+    "quartz-vs-quartzite": ["granite-vs-quartz-countertops", "caring-for-natural-stone", "porcelain-vs-sintered-stone"],
+    "granite-vs-quartz-countertops": ["quartz-vs-quartzite", "caring-for-natural-stone", "matching-countertops-with-kitchen-cabinets"],
+    "porcelain-vs-sintered-stone": ["quartz-vs-quartzite", "full-height-stone-backsplashes", "caring-for-natural-stone"],
+    "choosing-a-countertop-edge-profile": ["choosing-a-waterfall-kitchen-island", "how-countertop-templating-works", "how-to-measure-kitchen-countertops"],
+    "choosing-a-waterfall-kitchen-island": ["choosing-a-countertop-edge-profile", "full-height-stone-backsplashes", "how-countertop-templating-works"],
+    "full-height-stone-backsplashes": ["choosing-a-waterfall-kitchen-island", "porcelain-vs-sintered-stone", "matching-countertops-with-kitchen-cabinets"],
+    "matching-countertops-with-kitchen-cabinets": ["replacing-countertops-without-replacing-cabinets", "granite-vs-quartz-countertops", "full-height-stone-backsplashes"],
+    "how-countertop-templating-works": ["how-to-measure-kitchen-countertops", "condo-countertop-installation", "replacing-countertops-without-replacing-cabinets"],
+    "caring-for-natural-stone": ["quartz-vs-quartzite", "granite-vs-quartz-countertops", "porcelain-vs-sintered-stone"],
+    "how-to-measure-kitchen-countertops": ["how-countertop-templating-works", "replacing-countertops-without-replacing-cabinets", "condo-countertop-installation"],
+    "replacing-countertops-without-replacing-cabinets": ["how-to-measure-kitchen-countertops", "matching-countertops-with-kitchen-cabinets", "condo-countertop-installation"],
+    "condo-countertop-installation": ["how-countertop-templating-works", "how-to-measure-kitchen-countertops", "replacing-countertops-without-replacing-cabinets"],
+}
 
 
 def build_journal():
@@ -939,8 +1218,11 @@ def build_journal():
 
     for i, (slug, cat, title, summary, desc, body) in enumerate(ARTICLES):
         p = "../"
-        others = [a for a in ARTICLES if a[0] != slug][:3]
+        by_slug = {a[0]: a for a in ARTICLES}
+        others = [by_slug[x] for x in ARTICLE_SEE.get(slug, []) if x in by_slug] or [a for a in ARTICLES if a[0] != slug][:3]
         more = "\n".join(f'            <li><a href="{o[0]}.html">{o[2].replace("&", "&amp;")}</a></li>' for o in others)
+        qtype, nxt = ARTICLE_NEXT.get(slug, ("Kitchen countertops", [("Kitchen countertops", "kitchen-countertops.html")]))
+        nxt_html = "\n".join(f'            <li><a href="{p}{h}">{l}</a></li>' for l, h in nxt)
         t = title.replace("&", "&amp;")
         a_body = f'''        {breadcrumb(p, [("Home", "index.html"), ("The Stone Journal", "the-stone-journal.html"), (t, None)])}
         <article class="article">
@@ -950,13 +1232,18 @@ def build_journal():
             <p class="page-lede">{summary}</p>
           </header>
           {body}
+          <h2>Plan your project</h2>
+          <ul class="related-list">
+{nxt_html}
+            <li><a href="{quote_url(p, qtype)}">Request a quote</a></li>
+          </ul>
           <h2>Keep reading</h2>
           <ul class="related-list">
 {more}
             <li><a href="../the-stone-journal.html">All articles in The Stone Journal</a></li>
           </ul>
         </article>
-{cta_band(p, "Planning a project?", "Send us your layout or a photo of the room and we will help you choose the right stone and prepare a quote.")}'''
+{cta_band(p, "Planning a project?", "Send us your layout or a photo of the room and we will help you choose the right stone and prepare a quote.", qtype)}'''
         ex = (f'\n  <meta name="st:article" content="{PUBLISHED}" />')
         page(f"journal/{slug}.html", f"{t} | Stone Trend", desc.replace("&", "&amp;"), a_body, p,
              f"journal-{slug}", "article", extra_head=ex)
@@ -1242,12 +1529,14 @@ def main():
     build_process()
     build_edges()
     build_waterfall()
+    build_quartz_service()
+    build_cost_page()
     build_outdoor()
     build_slab_fabrication()
     build_cabinet_service()
     build_services()
     build_journal()
-    print("built: cabinetry, %d cabinet pages + catalogue, our-process, edge-profiles, waterfall-islands, outdoor-kitchens, the-stone-journal, %d articles" % (len(CABS), len(ARTICLES)))
+    print("built: cabinetry, %d cabinet pages + catalogue, our-process, edge-profiles, waterfall-islands, quartz-countertops, countertop-cost-toronto, outdoor-kitchens, the-stone-journal, %d articles" % (len(CABS), len(ARTICLES)))
 
 
 if __name__ == "__main__":

@@ -8,6 +8,7 @@ What it does (safe to re-run; each step is skipped when already applied):
      and adds the STONE TREND wordmark next to the logo mark.
   3. Renames the header "Start a Project" button to "Get a Quote" and moves Pay Invoice to the footer.
   4. Rebuilds the footer directory from scripts/site_shell.py.
+  5. Adds js/track.js and the phone action bar (Call / Get a Quote / Materials) to every page.
 
 Page content, URLs, titles, descriptions and the footer markup are left alone.
 Usage:  python3 scripts/apply-redesign.py [--dry-run]
@@ -63,6 +64,13 @@ def process(path):
         if n == 0:
             return "NO_SEARCH_HOOK"
 
+    # 1e. lead tracking (campaign source, click-to-call, quote conversions); sends nothing unless a GA4 ID is configured
+    if "js/track.js" not in h:
+        h, n = re.subn(r'(<script src="' + re.escape(p) + r'js/site-search\.js" defer></script>)',
+                       r'\1\n  <script src="' + p + 'js/track.js" defer></script>', h, count=1)
+        if n == 0:
+            return "NO_TRACK_HOOK"
+
     # 2. brand wordmark
     if "brand-text" not in h:
         h, n = re.subn(r'(<a href="[^"]*index\.html" class="brand">.*?</svg>)(\s*</a>)',
@@ -87,6 +95,12 @@ def process(path):
                lambda m: shell.footer_directory_html(p), h, count=1, flags=re.S)
     h = re.sub(r'<div class="footer-links">.*?</div>',
                lambda m: shell.footer_links_html(p), h, count=1, flags=re.S)
+
+    # 6. phone action bar (Call / Get a Quote / Materials), plain links that work before any script loads
+    if "<!-- st-mbar -->" not in h:
+        h, n = re.subn(r'(</footer>)(\s*)', lambda m: m.group(1) + "\n  " + shell.mbar_html(p) + m.group(2), h, count=1)
+        if n == 0:
+            return "NO_FOOTER_FOR_MBAR"
 
     if h != orig and not DRY:
         path.write_text(h, encoding="utf-8")

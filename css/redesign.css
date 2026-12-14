@@ -711,3 +711,20 @@ html[data-theme="light"] .tenders-faq .faq-lite summary::after{color:#7A6232}
 .photo-pending--large{max-width:520px;margin:0 auto}
 .photo-pending-note{margin:.8rem auto 0;max-width:520px;font-size:.9rem;text-align:center;opacity:.8}
 .slab-carousel--pending{width:100%}
+
+/* ---- phone action bar: Call / Get a Quote / Materials (plain links, work before any script loads) ---- */
+.mbar{display:none}
+@media(max-width:820px){
+  .mbar{position:fixed;left:0;right:0;bottom:0;z-index:45;display:flex;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));background:rgba(8,9,9,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--goldline)}
+  .mbar a{flex:1;min-height:46px;display:flex;align-items:center;justify-content:center;border-radius:999px;border:1px solid var(--goldline);color:var(--ivory);font:600 15px/1 var(--sans);text-decoration:none;-webkit-tap-highlight-color:transparent}
+  .mbar .mb-quote{flex:1.5;background:var(--gold);border-color:var(--gold);color:#101111}
+  .site-footer{padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}
+  .board-pill,.cab-back--float{bottom:calc(66px + env(safe-area-inset-bottom,0px))}
+}
+html.vopen .mbar{display:none}
+
+/* "Getting your quote" block on service pages */
+.quote-prep .info-card p+p{margin-top:.75em}
+.quote-prep .info-card ul{margin:.4em 0 0;padding-left:1.15em}
+.quote-prep .info-card li{margin:.35em 0}
+.quote-prep .btn-small{margin-top:.4em}

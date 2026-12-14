@@ -36,7 +36,7 @@ data = _load(HERE / "city_pages_data.py", "city_pages_data")
 
 GALLERY = (ROOT / "gallery.html").read_text(encoding="utf-8")
 
-ESTIMATE = "kitchen-countertops.html#estimate"
+ESTIMATE = "countertop-cost-toronto.html#pricing"
 
 PRICE_BASE = (
     'Starting rates are $<span data-cfg="rate.essential">45</span>, $<span data-cfg="rate.signature">55</span> and '
@@ -145,7 +145,7 @@ def build(c):
 
           <h2>Countertop pricing in {n}</h2>
           <p>{c["pricing"]}</p>
-          <p>{PRICE_BASE} Try the <a href="{ESTIMATE}">cost estimator</a> for a starting figure, then <a href="{quote}">request a personalized quotation</a>.</p>
+          <p>{PRICE_BASE} Try the <a href="{ESTIMATE}">cost estimator</a> for a starting figure, then <a href="{quote}">request a personalized quotation</a>. See also <a href="quartz-countertops.html">quartz countertops</a> and, for apartments, <a href="journal/condo-countertop-installation.html">condo countertop installation</a>.</p>
 
           <h2>Private showroom appointments and in-home consultations</h2>
           <div class="services-grid material-guide-grid">

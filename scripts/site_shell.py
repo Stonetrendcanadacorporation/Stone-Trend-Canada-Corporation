@@ -17,7 +17,8 @@ NAV_GROUPS = [
         ("Natural Stone", "natural-stone-slabs.html"), ("Onyx &amp; Gemstone", "onyx-gemstone-slabs.html"),
         ("Travertine", "travertine-slabs.html"), ("Sinks &amp; Accessories", "sinks.html")]),
     ("Services", [
-        ("Kitchen Countertops", "kitchen-countertops.html"), ("Waterfall Islands", "waterfall-islands.html"),
+        ("Kitchen Countertops", "kitchen-countertops.html"), ("Quartz Countertops", "quartz-countertops.html"),
+        ("Countertop Cost Estimator", "countertop-cost-toronto.html"), ("Waterfall Islands", "waterfall-islands.html"),
         ("Kitchen Cabinets", "kitchen-cabinets.html"), ("Bathroom Vanities", "bathroom-vanities.html"), ("Kitchen Backsplashes", "kitchen-backsplashes.html"),
         ("Porcelain Shower Walls", "porcelain-shower-walls.html"), ("Fireplace Surrounds", "fireplace-surrounds.html"),
         ("Feature Walls &amp; Cladding", "feature-walls.html"), ("Tile Flooring", "tile-flooring.html"),
@@ -45,7 +46,8 @@ FOOT_COLS = [
         ("Natural Stone", "natural-stone-slabs.html"), ("Onyx &amp; Gemstone", "onyx-gemstone-slabs.html"),
         ("Travertine", "travertine-slabs.html"), ("Sinks", "sinks.html"), ("All Materials", "materials.html")]),
     ("Residential Services", [
-        ("Kitchen Countertops", "kitchen-countertops.html"), ("Waterfall Islands", "waterfall-islands.html"),
+        ("Kitchen Countertops", "kitchen-countertops.html"), ("Quartz Countertops", "quartz-countertops.html"),
+        ("Countertop Cost Estimator", "countertop-cost-toronto.html"), ("Waterfall Islands", "waterfall-islands.html"),
         ("Bathroom Vanities", "bathroom-vanities.html"), ("Kitchen Backsplashes", "kitchen-backsplashes.html"),
         ("Porcelain Shower Walls", "porcelain-shower-walls.html"), ("Fireplaces", "fireplace-surrounds.html"),
         ("Feature Walls &amp; Cladding", "feature-walls.html"), ("Tile Flooring", "tile-flooring.html"),
@@ -139,6 +141,21 @@ def header_html(p, light=False):
   </header>'''
 
 
+PHONE_TEL = "tel:+1-905-512-5163"
+
+
+def mbar_html(p):
+    """Phone-only action bar: call, quote, materials. Plain links, so it works before any script, 3D model or animation loads."""
+    return (f'<!-- st-mbar --><div class="mbar" role="navigation" aria-label="Quick actions">'
+            f'<a class="mb-call" href="{PHONE_TEL}">Call</a>'
+            f'<a class="mb-quote" href="{p}index.html#quote">Get a Quote</a>'
+            f'<a class="mb-mat" href="{p}materials.html">Materials</a></div>')
+
+
+def track_script(p):
+    return f'<script src="{p}js/track.js" defer></script>'
+
+
 def footer_html(p):
     return f'''<footer class="site-footer">
     <div class="container">
@@ -153,4 +170,5 @@ def footer_html(p):
         {footer_links_html(p)}
       </div>
     </div>
-  </footer>'''
+  </footer>
+  {mbar_html(p)}'''

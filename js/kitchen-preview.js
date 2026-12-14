@@ -505,9 +505,10 @@
     next.addEventListener("click", function () { show(index + 1); });
     document.addEventListener("visibilitychange", sync);
 
-    /* Build the scene in the background once the picture is on screen and the browser is idle (not on slow or data-saving connections). */
+    /* Build the scene in the background once the picture is on screen and the browser is idle (not on phones, or slow or data-saving connections). */
     var c = navigator.connection || {};
-    var lean = c.saveData || /(^|-)2g$/.test(c.effectiveType || "") || (navigator.deviceMemory && navigator.deviceMemory <= 2);
+    var phone = !!(window.matchMedia && window.matchMedia("(max-width: 820px)").matches);   // on phones the 3D scene (about 600 KB of script) is built only when the visitor opens the kitchen slide
+    var lean = phone || c.saveData || /(^|-)2g$/.test(c.effectiveType || "") || (navigator.deviceMemory && navigator.deviceMemory <= 2);
     if ("IntersectionObserver" in window) {
       var seen = false;
       new IntersectionObserver(function (en) {

@@ -35,6 +35,7 @@ NOT_IN_SITEMAP = {"email-preview.html", "pay-invoice.html"}
 SERVICE_PAGES = {
     "kitchen-countertops.html": "Kitchen countertops",
     "waterfall-islands.html": "Waterfall islands",
+    "quartz-countertops.html": "Quartz countertops",
     "kitchen-cabinets.html": "Kitchen cabinets",
     "bathroom-vanities.html": "Bathroom vanity countertops",
     "kitchen-backsplashes.html": "Kitchen backsplashes",
