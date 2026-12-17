@@ -100,6 +100,8 @@ html[data-theme="light"] .fcol summary,html[data-theme="light"] .fcol summary::a
 .scrollpop.on{opacity:1;transform:translate(-50%,0)}
 .scrollpop svg{width:18px;height:18px;flex:none;fill:none;stroke:var(--gold);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;animation:spnudge 1.4s ease-in-out infinite}
 @keyframes spnudge{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
+@keyframes spnudgeh{0%,100%{transform:translateX(-3px)}50%{transform:translateX(3px)}}
+.scrollpop.sp-h svg{animation-name:spnudgeh}
 .sp-on .hint{opacity:0;transition:opacity .3s}
 @media(max-width:820px){.scrollpop{bottom:calc(76px + env(safe-area-inset-bottom,0px))}}
 @media(prefers-reduced-motion:reduce){.scrollpop{transition:opacity .2s}.scrollpop svg{animation:none}}
@@ -209,7 +211,7 @@ main{position:relative;z-index:1}
 .hint i{width:22px;height:34px;border:1.5px solid var(--gold2);border-radius:12px;position:relative}
 .hint i::after{content:"";position:absolute;left:50%;top:6px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--gold);animation:wheel 1.8s infinite}
 @keyframes wheel{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(10px)}}
-.beat{min-height:180svh;display:flex;align-items:center}
+.beat{min-height:66svh;display:flex;align-items:center}
 .beat.r{justify-content:flex-end}
 .card{background:rgba(8,9,9,.66);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-top-color:var(--goldline);border-radius:22px;padding:clamp(22px,4vw,38px);max-width:460px}
 .card h2{font-size:clamp(36px,5vw,58px)}
@@ -218,6 +220,12 @@ main{position:relative;z-index:1}
 .wcap h2{font-size:clamp(19px,2.1vw,24px);line-height:1.2}
 .wcap p{margin:6px 0 0;color:#DCD6CC;font-size:13.5px;line-height:1.5}
 @media(min-width:761px){.wcap.r{left:auto;right:clamp(16px,5vw,64px)}}
+/* once the slab picker shows, the scene is yours to drag and pinch; vertical swipes still scroll the page */
+.beat,.vis{touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.pick{-webkit-user-select:text;user-select:text;cursor:auto}
+html.stage-live .beat,html.stage-live .stick{cursor:grab}
+html.stage-live .pick{cursor:auto}
+html.stage-drag,html.stage-drag *{cursor:grabbing!important}
 @media(max-width:820px){.wcap{bottom:calc(max(13svh,128px) + env(safe-area-inset-bottom,0px))}}
 </style>
 </style>
@@ -237,7 +245,7 @@ main{position:relative;z-index:1}
 
 
 <style>
-.vis{min-height:436svh;margin-top:-186svh;position:relative}
+.vis{min-height:140svh;position:relative}
 .stick{position:sticky;top:0;min-height:100svh;display:flex;align-items:flex-end;padding-bottom:clamp(20px,5vh,56px)}
 .pick{max-width:580px;width:100%}
 .pick .kind{font-size:12.5px;letter-spacing:.18em;color:var(--gold);margin:0 0 8px}
@@ -1162,26 +1170,58 @@ try{
   const V=(x,y,z)=>new T.Vector3(x,y,z);
   const P=new T.CatmullRomCurve3([V(11,5.2,24),V(5,3,13),V(0,1.75,5),V(0,1.65,-1.4),V(2.3,1.6,-4.4),V(1.25,1.38,-6.1)]);
   const LK=new T.CatmullRomCurve3([V(-7,2.4,-3),V(-2,1.8,-4),V(0,1.5,-7),V(0,1.25,-9),V(0,1,-8.2),V(0,.92,-7.7)]);
-  let tc=0,tg=0,ob=0,obT=0;
-  const onS=()=>{const y=scrollY,mt=parseFloat(getComputedStyle(visEl).marginTop)||0,top=visEl.offsetTop-mt,len=visEl.offsetTop+visEl.offsetHeight-innerHeight-top;tg=Math.min(1,Math.max(0,y/top));obT=Math.min(1,Math.max(0,(y-top)/Math.max(1,len)))};
-  addEventListener('scroll',onS,{passive:true});
+  let tc=0,tg=0,live=false,touched=false,azT=0,elT=0,zmT=1,az=0,el=0,zm=1;
   const heroEl=document.querySelector('.hero'),pkEl=document.querySelector('.pick'),capEls=[...document.querySelectorAll('.wcap')];let CW=null;
-  const calcCaps=()=>{const mt=parseFloat(getComputedStyle(visEl).marginTop)||0,top=visEl.offsetTop-mt,he=heroEl.offsetTop+heroEl.offsetHeight,ps=visEl.offsetTop-pkEl.offsetHeight-20,a0=he+30,a1=ps-30,span=a1-a0;if(span<240||capEls.length<2){CW=null;return}const w=span*.44;CW={top,s:[[a0,a0+w],[a1-w,a1]],f:Math.min(90,w*.2)}};
+  const rootEl=document.documentElement,clampN=(v,a,b)=>Math.min(b,Math.max(a,v));
+  const psY=()=>Math.max(1,visEl.offsetTop-pkEl.offsetHeight-20);   // the scroll position where the slab picker starts to show
+  const pts=new Map();let gs=null;
+  const onS=()=>{const y=scrollY,top=psY();tg=clampN(y/top,0,1);
+    const lv=y>=top-8&&y<visEl.offsetTop+visEl.offsetHeight-innerHeight*.35;
+    if(lv!==live){live=lv;rootEl.classList.toggle('stage-live',lv);if(!lv){pts.clear();gs=null;rootEl.classList.remove('stage-drag')}}
+    if(y<top-8){azT=0;elT=0;zmT=1}};   // back up in the fly-in: the view returns to the start
+  addEventListener('scroll',onS,{passive:true});
+  const calcCaps=()=>{const he=heroEl.offsetTop+heroEl.offsetHeight,ps=visEl.offsetTop-pkEl.offsetHeight-20,a0=he+30,a1=ps-30,span=a1-a0;if(span<240||capEls.length<2){CW=null;return}const w=span*.44;CW={s:[[a0,a0+w],[a1-w,a1]],f:Math.min(90,w*.2)}};
   const capOp=(y,s,e,f)=>y<=s||y>=e?0:y<s+f?(y-s)/f:y>e-f?(e-y)/f:1;
   addEventListener('load',calcCaps);
   const size=()=>{const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=cam.aspect<.8?64:46;cam.updateProjectionMatrix();calcCaps();onS()};
   addEventListener('resize',size);size();
-  const pos=V(0,0,0),look=V(0,0,0),off=V(0,0,0),up=V(0,1,0);let t0=performance.now(),frames=0;
+  const pos=V(0,0,0),look=V(0,0,0),off=V(0,0,0),sph=new T.Spherical();let t0=performance.now(),frames=0;
   const loop=now=>{
-    tc+=(tg-tc)*.07;ob+=(obT-ob)*.07;
+    tc+=(tg-tc)*.07;az+=(azT-az)*.16;el+=(elT-el)*.16;zm+=(zmT-zm)*.16;
     if(CW){const ye=scrollY;capEls.forEach((el,i)=>{const o=Math.round(capOp(ye,CW.s[i][0],CW.s[i][1],CW.f)*100)/100;if(el._o!==o){el._o=o;el.style.opacity=o;el.style.transform='translateY('+((1-o)*12).toFixed(1)+'px)'}})}
     P.getPoint(tc,pos);LK.getPoint(tc,look);
-    if(ob>0){off.copy(pos).sub(look).applyAxisAngle(up,-ob*1.05);pos.copy(look).add(off)}
+    if(Math.abs(az)>1e-4||Math.abs(el)>1e-4||Math.abs(zm-1)>1e-4){off.copy(pos).sub(look);sph.setFromVector3(off);sph.theta+=az;sph.phi=clampN(sph.phi-el,Math.min(.9,sph.phi),Math.max(1.5,sph.phi));sph.radius*=zm;off.setFromSpherical(sph);pos.copy(look).add(off)}
     cam.position.copy(pos);cam.lookAt(look);
     if(!RM){stars.rotation.y=now*.000004;trees.forEach((t,i)=>t.rotation.z=Math.sin(now*.0006+i)*.012)}
     if(scrollY<visEl.offsetTop+visEl.offsetHeight){R.render(S,cam);frames++}
     requestAnimationFrame(loop)};
   requestAnimationFrame(loop);
+  // ---- interactive stage: starts the moment the slab picker shows ----
+  const AZ=[-1.05,1.05],EL=[-.2,.45],ZM=[.6,1.4];
+  const stageOK=t=>t&&t.closest&&t.closest('.beat,.vis')&&!t.closest('.pick,a,button,input,select,textarea,summary,label');
+  const note=()=>{if(!touched){touched=true;dispatchEvent(new Event('stagetouch'))}};
+  const base=()=>{const a=[...pts.values()];if(!a.length){gs=null;return}
+    gs={x:a[0].x,y:a[0].y,az:azT,el:elT,zm:zmT};
+    if(a.length>1){gs.d=Math.max(8,Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y));gs.mx=(a[0].x+a[1].x)/2}};
+  addEventListener('pointerdown',e=>{
+    if(!live||(e.pointerType==='mouse'&&e.button!==0)||!stageOK(e.target))return;
+    pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    try{e.target.setPointerCapture(e.pointerId)}catch(_){}
+    base();if(e.pointerType==='mouse')rootEl.classList.add('stage-drag')});
+  addEventListener('pointermove',e=>{
+    const p=pts.get(e.pointerId);if(!p||!gs)return;p.x=e.clientX;p.y=e.clientY;
+    if(pts.size===1){azT=clampN(gs.az-(p.x-gs.x)*.0058,AZ[0],AZ[1]);
+      if(e.pointerType==='mouse')elT=clampN(gs.el+(p.y-gs.y)*.004,EL[0],EL[1]);
+      if(Math.abs(p.x-gs.x)+Math.abs(p.y-gs.y)>6)note()}
+    else{const a=[...pts.values()];zmT=clampN(gs.zm*gs.d/Math.max(8,Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)),ZM[0],ZM[1]);
+      azT=clampN(gs.az-((a[0].x+a[1].x)/2-gs.mx)*.0058,AZ[0],AZ[1]);note()}});
+  const lift=e=>{if(pts.delete(e.pointerId)){base();if(!pts.size)rootEl.classList.remove('stage-drag')}};
+  addEventListener('pointerup',lift);addEventListener('pointercancel',lift);
+  addEventListener('wheel',e=>{if(!live||!e.ctrlKey||!stageOK(e.target))return;e.preventDefault();zmT=clampN(zmT*Math.exp(e.deltaY*.01),ZM[0],ZM[1]);note()},{passive:false});
+  addEventListener('dblclick',e=>{if(live&&stageOK(e.target)){azT=0;elT=0;zmT=1}});
+  let gz=1;   // Safari trackpad pinch
+  addEventListener('gesturestart',e=>{if(live&&stageOK(e.target)){e.preventDefault();gz=zmT}},{passive:false});
+  addEventListener('gesturechange',e=>{if(live&&stageOK(e.target)){e.preventDefault();if(pts.size<2){zmT=clampN(gz/e.scale,ZM[0],ZM[1]);note()}}},{passive:false});
   ok=true;
   setTimeout(()=>{if(!frames)fail()},6000);
 }catch(e){fail()}
@@ -1195,12 +1235,20 @@ try{
 (function(){
   var el=document.getElementById('scrollpop'), vis=document.getElementById('visualizer'); if(!el||!vis) return;
   var root=document.documentElement, pk=document.querySelector('.pick'), hd=document.querySelector('header');
-  var ready=false, on=false, queued=false, lifted=false, H=44;
+  var ready=false, on=false, queued=false, lifted=false, H=44, used=false, mode='', lbl=el.querySelector('span'), ico=el.querySelector('path');
+  var coarse=window.matchMedia&&window.matchMedia('(pointer:coarse)').matches;
+  var TXT={down:'Scroll to explore',drag:coarse?'Drag or pinch the scene':'Drag to look around',next:'Scroll to continue'};
+  var ARW={down:'M12 4v14M6 13l6 6 6-6',drag:'M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4'};
+  function label(){   // the scene is hands-on from the slab picker on: say so, then point back down the page
+    var m=root.classList.contains('stage-live')?(used?'next':'drag'):'down';
+    if(m===mode) return; mode=m; lbl.textContent=TXT[m]; ico.setAttribute('d',m==='drag'?ARW.drag:ARW.down); el.classList.toggle('sp-h',m==='drag');
+  }
+  window.addEventListener('stagetouch',function(){ used=true; q(); });
   function place(){
     queued=false;
     var y=window.scrollY, ih=window.innerHeight, base=window.innerWidth<=820?76:28;
     var end=vis.offsetTop+vis.offsetHeight-ih-12;
-    var want=ready && y<end;
+    var want=ready && y<end; label();
     var b=base;
     if(want && pk){
       var r=pk.getBoundingClientRect();
