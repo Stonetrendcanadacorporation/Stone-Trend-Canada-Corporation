@@ -1170,34 +1170,49 @@ try{
   const V=(x,y,z)=>new T.Vector3(x,y,z);
   const P=new T.CatmullRomCurve3([V(11,5.2,24),V(5,3,13),V(0,1.75,5),V(0,1.65,-1.4),V(2.3,1.6,-4.4),V(1.25,1.38,-6.1)]);
   const LK=new T.CatmullRomCurve3([V(-7,2.4,-3),V(-2,1.8,-4),V(0,1.5,-7),V(0,1.25,-9),V(0,1,-8.2),V(0,.92,-7.7)]);
+  const END=.6,IC=V(0,.95,-7.5);   // END = the point on the path facing the island straight on; IC = the island's centre
   let tc=0,tg=0,live=false,touched=false,azT=0,elT=0,zmT=1,az=0,el=0,zm=1;
   const heroEl=document.querySelector('.hero'),pkEl=document.querySelector('.pick'),capEls=[...document.querySelectorAll('.wcap')];let CW=null;
   const rootEl=document.documentElement,clampN=(v,a,b)=>Math.min(b,Math.max(a,v));
   const psY=()=>Math.max(1,visEl.offsetTop-pkEl.offsetHeight-20);   // the scroll position where the slab picker starts to show
   const pts=new Map();let gs=null;
-  const onS=()=>{const y=scrollY,top=psY();tg=clampN(y/top,0,1);
+  const onS=()=>{const y=scrollY,top=psY();tg=clampN(y/top,0,1)*END;
     const lv=y>=top-8&&y<visEl.offsetTop+visEl.offsetHeight-innerHeight*.35;
     if(lv!==live){live=lv;rootEl.classList.toggle('stage-live',lv);if(!lv){pts.clear();gs=null;rootEl.classList.remove('stage-drag')}}
     if(y<top-8){azT=0;elT=0;zmT=1}};   // back up in the fly-in: the view returns to the start
   addEventListener('scroll',onS,{passive:true});
   const calcCaps=()=>{const he=heroEl.offsetTop+heroEl.offsetHeight,ps=visEl.offsetTop-pkEl.offsetHeight-20,a0=he+30,a1=ps-30,span=a1-a0;if(span<240||capEls.length<2){CW=null;return}const w=span*.44;CW={s:[[a0,a0+w],[a1-w,a1]],f:Math.min(90,w*.2)}};
   const capOp=(y,s,e,f)=>y<=s||y>=e?0:y<s+f?(y-s)/f:y>e-f?(e-y)/f:1;
-  addEventListener('load',calcCaps);
-  const size=()=>{const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=cam.aspect<.8?64:46;cam.updateProjectionMatrix();calcCaps();onS()};
+  addEventListener('load',()=>{calcCaps();solveLift()});
+  let tilt=0;
+  const tpP=V(0,0,0),tpL=V(0,0,0),tpL2=V(0,0,0),tpI=V(0,0,0);
+  const solveLift=()=>{   // how far to tilt the end view down so the island's centre sits midway between the header and the picker card
+    try{const H=innerHeight,stk=visEl.querySelector('.stick'),pb=stk?parseFloat(getComputedStyle(stk).paddingBottom)||0:0,hd=document.querySelector('header'),hb=hd?hd.getBoundingClientRect().bottom:64;
+      const want=(Math.max(hb,0)+(H-pb-pkEl.offsetHeight-8))/2,ndc=1-2*want/H;
+      P.getPoint(END,tpP);LK.getPoint(END,tpL);
+      const f=y=>{tpL2.copy(tpL);tpL2.y=y;cam.position.copy(tpP);cam.lookAt(tpL2);cam.updateMatrixWorld(true);return tpI.copy(IC).project(cam).y-ndc};
+      let y0=tpL.y,y1=tpL.y-1.5,f0=f(y0),f1=f(y1);
+      for(let i=0;i<5&&Math.abs(f1-f0)>1e-6;i++){const y2=y1-f1*(y1-y0)/(f1-f0);y0=y1;f0=f1;y1=y2;f1=f(y1)}
+      tilt=clampN(tpL.y-y1,0,3.4)}catch(_){tilt=0}};
+  const size=()=>{const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=cam.aspect<.8?64:46;cam.updateProjectionMatrix();calcCaps();solveLift();onS()};
   addEventListener('resize',size);size();
-  const pos=V(0,0,0),look=V(0,0,0),off=V(0,0,0),sph=new T.Spherical();let t0=performance.now(),frames=0;
+  const pos=V(0,0,0),look=V(0,0,0);let t0=performance.now(),frames=0;
   const loop=now=>{
     tc+=(tg-tc)*.07;az+=(azT-az)*.16;el+=(elT-el)*.16;zm+=(zmT-zm)*.16;
     if(CW){const ye=scrollY;capEls.forEach((el,i)=>{const o=Math.round(capOp(ye,CW.s[i][0],CW.s[i][1],CW.f)*100)/100;if(el._o!==o){el._o=o;el.style.opacity=o;el.style.transform='translateY('+((1-o)*12).toFixed(1)+'px)'}})}
     P.getPoint(tc,pos);LK.getPoint(tc,look);
-    if(Math.abs(az)>1e-4||Math.abs(el)>1e-4||Math.abs(zm-1)>1e-4){off.copy(pos).sub(look);sph.setFromVector3(off);sph.theta+=az;sph.phi=clampN(sph.phi-el,Math.min(.9,sph.phi),Math.max(1.5,sph.phi));sph.radius*=zm;off.setFromSpherical(sph);pos.copy(look).add(off)}
+    if(tilt)look.y-=tilt*clampN((tc-.3)/.3,0,1);   // the picker card covers the bottom of the screen: frame the island in the space above it
+    if(Math.abs(az)>1e-4||Math.abs(el)>1e-4||Math.abs(zm-1)>1e-4){
+      pos.sub(IC);look.sub(IC);const ca=Math.cos(az),sa=Math.sin(az);
+      [pos,look].forEach(v=>{const x=v.x*ca+v.z*sa,z=-v.x*sa+v.z*ca;v.x=x;v.z=z});
+      pos.multiplyScalar(zm);pos.y+=el*3;pos.add(IC);look.add(IC)}
     cam.position.copy(pos);cam.lookAt(look);
     if(!RM){stars.rotation.y=now*.000004;trees.forEach((t,i)=>t.rotation.z=Math.sin(now*.0006+i)*.012)}
     if(scrollY<visEl.offsetTop+visEl.offsetHeight){R.render(S,cam);frames++}
     requestAnimationFrame(loop)};
   requestAnimationFrame(loop);
   // ---- interactive stage: starts the moment the slab picker shows ----
-  const AZ=[-1.05,1.05],EL=[-.2,.45],ZM=[.6,1.4];
+  const AZ=[-.95,.95],EL=[-.2,.4],ZM=[.55,1.12];
   const stageOK=t=>t&&t.closest&&t.closest('.beat,.vis')&&!t.closest('.pick,a,button,input,select,textarea,summary,label');
   const note=()=>{if(!touched){touched=true;dispatchEvent(new Event('stagetouch'))}};
   const base=()=>{const a=[...pts.values()];if(!a.length){gs=null;return}
