@@ -1,8 +1,8 @@
 /**
  * Vercel serverless: public site config for the frontend.
- * Set FORM_EMAIL in Vercel to change the displayed/fallback form address.
+ * The displayed/fallback form address is always info@stonetrendcanada.com.
  */
-const DEFAULT_FORM_EMAIL = 'owenkoja@stonetrend.ca';
+const FORM_EMAIL = 'info@stonetrendcanada.com';
 
 module.exports = async (req, res) => {
   res.setHeader('Content-Type', 'application/json');
@@ -14,6 +14,6 @@ module.exports = async (req, res) => {
   }
 
   return res.status(200).json({
-    formEmail: (process.env.FORM_EMAIL || DEFAULT_FORM_EMAIL).trim(),
+    formEmail: FORM_EMAIL,
   });
 };

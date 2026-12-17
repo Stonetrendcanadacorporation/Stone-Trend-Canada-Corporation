@@ -321,7 +321,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const FORM_ENDPOINT = "/api/send-form";
   const CONFIG_ENDPOINT = "/api/get-config";
-  let FORM_EMAIL = "owenkoja@stonetrend.ca";
+  let FORM_EMAIL = "info@stonetrendcanada.com";
 
   fetch(CONFIG_ENDPOINT)
     .then((r) => r.ok ? r.json() : null)

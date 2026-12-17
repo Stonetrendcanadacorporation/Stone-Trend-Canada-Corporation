@@ -4,7 +4,7 @@
  * Vercel environment variables:
  *   RESEND_API_KEY      from resend.com → API Keys
  *   RESEND_FROM_EMAIL   e.g. Stone Trend <noreply@yourdomain.com>
- *   FORM_EMAIL          inbox that receives submissions (default: owenkoja@stonetrend.ca)
+ *   (Submissions always go to info@stonetrendcanada.com; see lib/resend-mail.js.)
  */
 const Busboy = require('busboy');
 const { sendEmail, getFormRecipient } = require('../lib/resend-mail');
