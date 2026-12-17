@@ -7,7 +7,7 @@
   ],
   "analytics": {
     "_README": "Paste the GA4 measurement ID (looks like G-ABC123XYZ9) here, then run: bash scripts/build-site.sh. Left empty, js/track.js records nothing outside the visitor's browser and no Google script loads. Never put a personal email address or phone number in this file.",
-    "ga4_measurement_id": ""
+    "ga4_measurement_id": "G-1C473ZQ1Z3"
   },
   "stats": {
     "_README": "hide_unverified: set to true to hide every figure below whose 'verified' is false (the page keeps working, the band just shows fewer figures). Do this if the owner cannot confirm the numbers before launch.",

@@ -1,4 +1,4 @@
-var ST_ANALYTICS_ID = ""; /* st-analytics-id: set in scripts/site-config.json (analytics.ga4_measurement_id), applied by the build */
+var ST_ANALYTICS_ID = "G-1C473ZQ1Z3"; /* st-analytics-id: set in scripts/site-config.json (analytics.ga4_measurement_id), applied by the build */
 /* Stone Trend lead tracking.
 
    What it does
