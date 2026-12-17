@@ -1176,10 +1176,11 @@ try{
   const rootEl=document.documentElement,clampN=(v,a,b)=>Math.min(b,Math.max(a,v));
   const psY=()=>Math.max(1,visEl.offsetTop-pkEl.offsetHeight-20);   // the scroll position where the slab picker starts to show
   const pts=new Map();let gs=null;
+  const home=()=>{az-=6.2831853*Math.round(az/6.2831853);azT=0;elT=0;zmT=1};   // back to the start the short way round, however many turns were made
   const onS=()=>{const y=scrollY,top=psY();tg=clampN(y/top,0,1)*END;
     const lv=y>=top-8&&y<visEl.offsetTop+visEl.offsetHeight-innerHeight*.35;
     if(lv!==live){live=lv;rootEl.classList.toggle('stage-live',lv);if(!lv){pts.clear();gs=null;rootEl.classList.remove('stage-drag')}}
-    if(y<top-8){azT=0;elT=0;zmT=1}};   // back up in the fly-in: the view returns to the start
+    if(y<top-8)home()};   // back up in the fly-in: the view returns to the start
   addEventListener('scroll',onS,{passive:true});
   const calcCaps=()=>{const he=heroEl.offsetTop+heroEl.offsetHeight,ps=visEl.offsetTop-pkEl.offsetHeight-20,a0=he+30,a1=ps-30,span=a1-a0;if(span<240||capEls.length<2){CW=null;return}const w=span*.44;CW={s:[[a0,a0+w],[a1-w,a1]],f:Math.min(90,w*.2)}};
   const capOp=(y,s,e,f)=>y<=s||y>=e?0:y<s+f?(y-s)/f:y>e-f?(e-y)/f:1;
@@ -1203,16 +1204,23 @@ try{
     P.getPoint(tc,pos);LK.getPoint(tc,look);
     if(tilt)look.y-=tilt*clampN((tc-.3)/.3,0,1);   // the picker card covers the bottom of the screen: frame the island in the space above it
     if(Math.abs(az)>1e-4||Math.abs(el)>1e-4||Math.abs(zm-1)>1e-4){
-      pos.sub(IC);look.sub(IC);const ca=Math.cos(az),sa=Math.sin(az);
-      [pos,look].forEach(v=>{const x=v.x*ca+v.z*sa,z=-v.x*sa+v.z*ca;v.x=x;v.z=z});
-      pos.multiplyScalar(zm);pos.y+=el*3;pos.add(IC);look.add(IC)}
+      const ox=pos.x-IC.x,oz=pos.z-IC.z,a=Math.atan2(ox,oz)+az;let r=Math.hypot(ox,oz)*zm;
+      if(tc>END-.03){   // all the way round, but never through a wall, the cabinets or the island
+        const sn=Math.sin(a),cs=Math.cos(a);
+        if(Math.abs(sn)>1e-3)r=Math.min(r,5.4/Math.abs(sn));
+        if(cs<-1e-3)r=Math.min(r,(IC.z+10.7)/-cs);
+        if(cs>1e-3)r=Math.min(r,(.6-IC.z)/cs);
+        r=Math.max(r,2.3)}
+      pos.x=IC.x+r*Math.sin(a);pos.z=IC.z+r*Math.cos(a);pos.y+=el*3;
+      const lx=look.x-IC.x,lz=look.z-IC.z,c=Math.cos(az),sz=Math.sin(az);   // what it looks at turns with it
+      look.x=IC.x+lx*c+lz*sz;look.z=IC.z-lx*sz+lz*c}
     cam.position.copy(pos);cam.lookAt(look);
     if(!RM){stars.rotation.y=now*.000004;trees.forEach((t,i)=>t.rotation.z=Math.sin(now*.0006+i)*.012)}
     if(scrollY<visEl.offsetTop+visEl.offsetHeight){R.render(S,cam);frames++}
     requestAnimationFrame(loop)};
   requestAnimationFrame(loop);
   // ---- interactive stage: starts the moment the slab picker shows ----
-  const AZ=[-.95,.95],EL=[-.2,.4],ZM=[.55,1.12];
+  const EL=[-.2,.4],ZM=[.55,1.12],SPIN=.0075;   // no limit on the turn: a full 360 is allowed
   const stageOK=t=>t&&t.closest&&t.closest('.beat,.vis')&&!t.closest('.pick,a,button,input,select,textarea,summary,label');
   const note=()=>{if(!touched){touched=true;dispatchEvent(new Event('stagetouch'))}};
   const base=()=>{const a=[...pts.values()];if(!a.length){gs=null;return}
@@ -1225,15 +1233,15 @@ try{
     base();if(e.pointerType==='mouse')rootEl.classList.add('stage-drag')});
   addEventListener('pointermove',e=>{
     const p=pts.get(e.pointerId);if(!p||!gs)return;p.x=e.clientX;p.y=e.clientY;
-    if(pts.size===1){azT=clampN(gs.az-(p.x-gs.x)*.0058,AZ[0],AZ[1]);
+    if(pts.size===1){azT=gs.az-(p.x-gs.x)*SPIN;
       if(e.pointerType==='mouse')elT=clampN(gs.el+(p.y-gs.y)*.004,EL[0],EL[1]);
       if(Math.abs(p.x-gs.x)+Math.abs(p.y-gs.y)>6)note()}
     else{const a=[...pts.values()];zmT=clampN(gs.zm*gs.d/Math.max(8,Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)),ZM[0],ZM[1]);
-      azT=clampN(gs.az-((a[0].x+a[1].x)/2-gs.mx)*.0058,AZ[0],AZ[1]);note()}});
+      azT=gs.az-((a[0].x+a[1].x)/2-gs.mx)*SPIN;note()}});
   const lift=e=>{if(pts.delete(e.pointerId)){base();if(!pts.size)rootEl.classList.remove('stage-drag')}};
   addEventListener('pointerup',lift);addEventListener('pointercancel',lift);
   addEventListener('wheel',e=>{if(!live||!e.ctrlKey||!stageOK(e.target))return;e.preventDefault();zmT=clampN(zmT*Math.exp(e.deltaY*.01),ZM[0],ZM[1]);note()},{passive:false});
-  addEventListener('dblclick',e=>{if(live&&stageOK(e.target)){azT=0;elT=0;zmT=1}});
+  addEventListener('dblclick',e=>{if(live&&stageOK(e.target))home()});
   let gz=1;   // Safari trackpad pinch
   addEventListener('gesturestart',e=>{if(live&&stageOK(e.target)){e.preventDefault();gz=zmT}},{passive:false});
   addEventListener('gesturechange',e=>{if(live&&stageOK(e.target)){e.preventDefault();if(pts.size<2){zmT=clampN(gz/e.scale,ZM[0],ZM[1]);note()}}},{passive:false});
@@ -1252,7 +1260,7 @@ try{
   var root=document.documentElement, pk=document.querySelector('.pick'), hd=document.querySelector('header');
   var ready=false, on=false, queued=false, lifted=false, H=44, used=false, mode='', lbl=el.querySelector('span'), ico=el.querySelector('path');
   var coarse=window.matchMedia&&window.matchMedia('(pointer:coarse)').matches;
-  var TXT={down:'Scroll to explore',drag:coarse?'Drag or pinch the scene':'Drag to look around',next:'Scroll to continue'};
+  var TXT={down:'Scroll to explore',drag:coarse?'Drag to spin · pinch to zoom':'Drag to spin around',next:'Scroll to continue'};
   var ARW={down:'M12 4v14M6 13l6 6 6-6',drag:'M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4'};
   function label(){   // the scene is hands-on from the slab picker on: say so, then point back down the page
     var m=root.classList.contains('stage-live')?(used?'next':'drag'):'down';
