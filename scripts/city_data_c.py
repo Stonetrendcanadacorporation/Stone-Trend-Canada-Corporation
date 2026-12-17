@@ -2,7 +2,7 @@
 
 PICKERING = dict(
     slug="pickering", name="Pickering",
-    title="Countertops Pickering | Seaton, Bay Ridges & City Centre | Stone Trend",
+    title="Countertops Pickering | Seaton & Bay Ridges | Stone Trend",
     desc="Quartz and stone countertop fabrication and installation in Pickering: Seaton, Bay Ridges, Liverpool, Amberlea, Dunbarton, West Shore and Rosebank. In-home consultations.",
     h1="Countertops and Stone Fabrication in Pickering",
     eyebrow="Pickering",
