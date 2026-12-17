@@ -786,3 +786,14 @@ html.vopen .mbar{display:none}
 }
 @media(max-width:640px){.pricing .pc .pc-b{overflow-wrap:anywhere}}
 @media(max-width:360px){.pricing .pc .pc-b h3{font-size:.82rem}.pricing .pc .pc-b .pc-k{letter-spacing:.05em}}
+
+/* Materials page: same preview photos as the home page cards (sinks keep their own product photo) */
+.material-media--quartz{background-image:url("../images/redesign/bright-ivory-quartz-slab-champagne-gold-veining.webp")}
+.material-media--quartzite{background-image:url("../images/redesign/dark-quartzite-slab-flowing-silver-bands-gold-veining.webp")}
+.material-media--marble{background-image:url("../images/redesign/bright-white-marble-slab-bold-grey-gold-veining.webp")}
+.material-media--granite{background-image:url("../images/redesign/black-polished-granite-slab-silver-gold-flecks.webp")}
+.material-media--porcelain{background-image:url("../images/redesign/deep-sapphire-blue-porcelain-slab-gold-veining.webp")}
+.material-media--sintered-stone{background-image:url("../images/redesign/light-grey-sintered-stone-slab-soft-charcoal-veining.webp")}
+.material-media--natural-stone{background-image:url("../images/redesign/charcoal-grey-natural-stone-slab-fine-white-veining.webp")}
+.material-media--onyx-gemstone{background-image:url("../images/redesign/black-onyx-slab-fine-gold-veining.webp")}
+.material-media--travertine{background-image:url("../images/redesign/smoky-light-grey-taupe-travertine-slab-horizontal-banding.webp")}
