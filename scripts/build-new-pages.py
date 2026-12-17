@@ -336,7 +336,7 @@ def build_waterfall():
 {cta_band(p, "Planning a waterfall island?", "Send us your layout or a photo of the room and we will help you choose the slab and prepare a quote for supply, fabrication and installation.", "Waterfall island")}
         </div>'''
     return page("waterfall-islands.html",
-                "Custom Waterfall Kitchen Islands in Toronto &amp; the GTA | Stone Trend",
+                "Custom Waterfall Islands in Toronto &amp; the GTA | Stone Trend",
                 "Mitred waterfall islands with veining that flows down the side panels, fabricated and installed across Toronto and the GTA in quartz, quartzite, marble and porcelain.",
                 body, p, "waterfall-islands", "service")
 
@@ -646,7 +646,7 @@ def build_slab_fabrication():
 {cta_band(p, "Bring us your slab selection", "Send the supplier, the material and the colour or product reference. We will review your project and prepare a personalized quotation.", None, "Request a quotation").replace(quote_url(p, None), prefill)}
         </div>'''
     return page("stone-slab-fabrication-toronto.html",
-                "Stone Slab Fabrication Toronto | Customer-Supplied Slabs | Stone Trend",
+                "Stone Slab Fabrication Toronto | Bring Your Slab | Stone Trend",
                 "Selected a slab elsewhere? Stone Trend offers stone slab fabrication in Toronto and the GTA: sourcing coordination, digital templating, cutting and installation.",
                 body, p, "slab-fabrication", "service")
 
@@ -896,7 +896,7 @@ def build_services():
 {cta_band(p, "Ready to start your project?", "Share your measurements, layouts and project details and our team will get back to you.")}
         </div>'''
     return page("our-services.html",
-                "Our Services: Stone Fabrication &amp; Installation, Ontario | Stone Trend",
+                "Stone Fabrication &amp; Installation Services | Stone Trend",
                 "Residential and commercial stone fabrication and installation across Ontario: countertops, waterfall islands, vanities, backsplashes, slab supply, tenders and more.",
                 body, p, "our-services", "service")
 
