@@ -68,8 +68,14 @@ HOME_LD = {
     "@type": "HomeAndConstructionBusiness",
     "@id": BIZ_ID,
     "name": "Stone Trend Canada Corporation",
-    "alternateName": "Stone Trend",
+    "legalName": "Stone Trend Canada Corporation",
+    "alternateName": ["Stone Trend Canada", "Stone Trend"],
     "url": SITE + "/",
+    # profiles that belong to this business, so search engines can tell it apart from other companies called "Stone Trend"
+    "sameAs": [
+        "https://www.instagram.com/stonetrendcanada/",
+        "https://www.tiktok.com/@stonetrendcorp",
+    ],
     "description": "Natural and engineered stone countertops, waterfall islands, backsplashes and cabinetry, fabricated and installed across Toronto and the GTA.",
     "telephone": "+1-905-512-5163",
     "email": "info@stonetrendcanada.com",
@@ -82,6 +88,22 @@ HOME_LD = {
         {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "10:00", "closes": "17:00"},
     ],
     "areaServed": AREA,
+}
+
+
+# site name for search results: tells Google the site is "Stone Trend Canada" and who publishes it
+WEBSITE_LD = {
+    "@type": "WebSite",
+    "@id": SITE + "/#website",
+    "url": SITE + "/",
+    "name": "Stone Trend Canada",
+    "alternateName": ["Stone Trend Canada Corporation", "Stone Trend"],
+    "inLanguage": "en-CA",
+    "publisher": {"@id": BIZ_ID},
+}
+HOME_GRAPH = {
+    "@context": "https://schema.org",
+    "@graph": [{k: v for k, v in HOME_LD.items() if k != "@context"}, WEBSITE_LD],
 }
 
 
@@ -259,7 +281,7 @@ def process(path):
     h = re.sub(r'\s*<meta name="theme-color"[^>]*>', "", h)
     if rel == "index.html":
         h = re.sub(r'\s*<link rel="icon" href="data:[^>]*>', "", h)
-        h = re.sub(r'<script type="application/ld\+json">.*?</script>', lambda m: jsonld(HOME_LD), h, count=1, flags=re.S)
+        h = re.sub(r'<script type="application/ld\+json">.*?</script>', lambda m: jsonld(HOME_GRAPH), h, count=1, flags=re.S)
     block = build_block(rel, h)
     h = h.replace("</head>", "  " + block + "\n</head>", 1)
     if h != orig:
