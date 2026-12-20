@@ -120,6 +120,8 @@ def footer_links_html(p):
             f'          <a href="{p}index.html#quote">Start a project</a>\n'
             f'          <a href="{p}privacy-policy.html">Privacy policy</a>\n'
             f'          <a href="{p}terms-and-conditions.html">Terms &amp; conditions</a>\n'
+            '          <a href="https://www.instagram.com/stonetrendcanada/" rel="me noopener" target="_blank">Instagram</a>\n'
+            '          <a href="https://www.tiktok.com/@stonetrendcorp" rel="me noopener" target="_blank">TikTok</a>\n'
             "        </div>")
 
 
