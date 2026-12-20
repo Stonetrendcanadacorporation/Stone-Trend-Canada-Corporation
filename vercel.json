@@ -23,6 +23,7 @@
     }
   ],
   "redirects": [
+    { "source": "/:path*", "has": [{ "type": "host", "value": "stone-trend-canada-corporation.vercel.app" }], "destination": "https://stonetrendcanada.com/:path*", "permanent": true },
     { "source": "/pay-invoice.html", "destination": "/index.html#contact", "permanent": true },
     { "source": "/pay-invoice", "destination": "/index.html#contact", "permanent": true },
     { "source": "/email-preview.html", "destination": "/", "permanent": true },
