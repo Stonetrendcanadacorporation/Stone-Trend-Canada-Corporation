@@ -81,8 +81,8 @@ HOME_LD = {
     "email": "info@stonetrendcanada.com",
     "logo": LOGO_URL,
     "image": SITE + "/" + DEFAULT_OG,
-    # showroom is by private appointment: no street address or postal code is published
-    "address": {"@type": "PostalAddress", "addressLocality": "Scarborough", "addressRegion": "ON", "addressCountry": "CA"},
+    "address": {"@type": "PostalAddress", "streetAddress": "Unit 3, 795 Middlefield Rd", "addressLocality": "Scarborough",
+                "addressRegion": "ON", "postalCode": "M1V 2T9", "addressCountry": "CA"},
     "openingHoursSpecification": [
         {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "10:00", "closes": "18:00"},
         {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "10:00", "closes": "17:00"},

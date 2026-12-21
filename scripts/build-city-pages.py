@@ -149,7 +149,7 @@ def build(c):
 
           <h2>Private showroom appointments and in-home consultations</h2>
           <div class="services-grid material-guide-grid">
-            <div class="info-card"><h3>Private showroom appointments</h3><p>Experience our stone collections in person through a personalized showroom appointment. Our team will coordinate your visit and assist with slab selection. Showroom locations and appointment details are provided upon booking.</p><p><a href="{viewing}">Book a Private Viewing →</a></p></div>
+            <div class="info-card"><h3>Private showroom appointments</h3><p>Experience our stone collections in person through a personalized showroom appointment. Our team will coordinate your visit and assist with slab selection. Our office is at Unit 3, 795 Middlefield Rd, Scarborough, in association with Pandora Porcelain and Quartz. Showroom visits are by appointment only. Please contact us in advance to book your visit.</p><p><a href="{viewing}">Book a Private Viewing →</a></p></div>
             <div class="info-card"><h3>Complimentary in-home consultations</h3><p>We bring selected samples to your {n} home, review your space and provide personalized recommendations for your renovation.</p><p><a href="{consult}">Schedule a Consultation →</a></p></div>
           </div>
 

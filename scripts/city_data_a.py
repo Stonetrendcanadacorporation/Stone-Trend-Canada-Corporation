@@ -128,7 +128,7 @@ SCARBOROUGH = dict(
     ],
     pricing="Scarborough pricing follows the same factors as any countertop project: material, square footage, edge profile, cutouts and optional work. Replacing counters on a straight run is a smaller project than an island with waterfall panels and a full-height backsplash, because the amount of stone, the number of seams and the finishing all change.",
     faqs=[
-        ("Are you based in Scarborough?", "Yes. Stone Trend is a Scarborough-based stone fabricator and installer serving Scarborough, Toronto and the wider GTA. Private showroom viewings are arranged by appointment, and the location is shared when you book."),
+        ("Are you based in Scarborough?", "Yes. Stone Trend is a Scarborough-based stone fabricator and installer serving Scarborough, Toronto and the wider GTA. Our office is at Unit 3, 795 Middlefield Rd, Scarborough, in association with Pandora Porcelain and Quartz. Showroom visits are by appointment only. Please contact us in advance to book your visit."),
         ("Do you serve Rouge, Port Union and Highland Creek?", "Yes, along with Agincourt, Malvern, Guildwood and every other part of Scarborough. Tell us your neighbourhood when you request your quote."),
         ("Can you replace my countertops without replacing my cabinets?", "Often, yes, if the cabinets are sound and level. We check on site and tell you if anything needs attention first."),
         ("Can you do my bathroom vanity and shower walls at the same time as the kitchen?", "Yes. List each room in your quote request and we will itemize them. See <a href=\"bathroom-vanities.html\">vanities</a> and <a href=\"porcelain-shower-walls.html\">shower walls</a>."),

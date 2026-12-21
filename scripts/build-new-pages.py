@@ -146,7 +146,7 @@ def build_process():
               <p>Browse the collections, see the actual slab, and tell us what you like. A photo or a rough idea is enough to start. Estimates are free, and a complimentary in-home consultation is available.</p>
               <ul>
                 <li><strong>Material selection.</strong> Compare quartz, quartzite, marble, granite, porcelain, sintered stone, natural stone, onyx and travertine on our <a href="materials.html">materials page</a>. We help you weigh looks, care and where the stone will be used.</li>
-                <li><strong>Slab viewing.</strong> With natural stone we recommend seeing the actual slab, because colour and veining vary from slab to slab. Private showroom viewings are arranged by appointment, and we can also bring selected samples to your home. <a href="index.html?details=Request%20type%3A%20Private%20showroom%20viewing%0A#quote">Book a private viewing</a> or <a href="index.html?details=Request%20type%3A%20Complimentary%20in-home%20consultation%0A#quote">schedule a consultation</a>.</li>
+                <li><strong>Slab viewing.</strong> With natural stone we recommend seeing the actual slab, because colour and veining vary from slab to slab. Our office is at Unit 3, 795 Middlefield Rd in Scarborough, in association with Pandora Porcelain and Quartz. Showroom visits are by appointment only. Please contact us in advance to book your visit. <a href="index.html#contact">Get in touch</a> to arrange a time.</li>
               </ul>
             </li>
             <li>
@@ -417,7 +417,7 @@ def quote_prep_block(p, key):
             <ul>
 {prep_html}
             </ul></div>
-            <div class="info-card"><h3>Slabs and showroom</h3><p>Private showroom viewings are by appointment only, and the showroom location is shared when you book.</p>
+            <div class="info-card"><h3>Slabs and showroom</h3><p>Our office is at Unit 3, 795 Middlefield Rd, Scarborough, in association with Pandora Porcelain and Quartz. Showroom visits are by appointment only. Please contact us in advance to book your visit.</p>
             {other_html}{est_html}</div>
           </div>
           </section>'''
@@ -474,7 +474,7 @@ def build_quartz_service():
             <details><summary>Is quartz the same as quartzite?</summary><p>No. Quartz is engineered from ground quartz and resin, while quartzite is a natural stone. They look similar in name only. See <a href="journal/quartz-vs-quartzite.html">quartz vs quartzite</a> for how they differ in look, care and where each works best.</p></details>
             <details><summary>{SLAB_FAQ_Q}</summary><p>{SLAB_FAQ_A}</p></details>
             <details><summary>How much do quartz countertops cost?</summary><p>Starting prices depend on the collection you choose and the size of your project. Try the <a href="countertop-cost-toronto.html#pricing">countertop cost estimator</a> for a starting figure. Your final quotation depends on the slab, cutouts, edge profile, any waterfall panels or backsplash, and installation details, and it is itemized in writing.</p></details>
-            <details><summary>Can I see quartz slabs before I decide?</summary><p>Yes. Browse the <a href="quartz-slabs.html">quartz slab collection</a> online. Private showroom viewings are by appointment only, and the showroom location is shared when you book. A complimentary in-home consultation is also available.</p></details>
+            <details><summary>Can I see quartz slabs before I decide?</summary><p>Yes. Browse the <a href="quartz-slabs.html">quartz slab collection</a> online. Our office is at Unit 3, 795 Middlefield Rd, Scarborough, in association with Pandora Porcelain and Quartz. Showroom visits are by appointment only. Please contact us in advance to book your visit. A complimentary in-home consultation is also available.</p></details>
           </div>
 {cta_band(p, "Planning quartz countertops?", "Send us your layout or a few photos of the room and we will help you choose the slab and prepare a quote for fabrication and installation.", "Kitchen countertops")}
         </div>'''
@@ -536,7 +536,7 @@ def build_cost_page():
           <ul>
             <li><strong>Measure what you have.</strong> The estimator has a measuring helper, and <a href="journal/how-to-measure-kitchen-countertops.html">this guide</a> walks through it. Exact sizes are taken on site at templating.</li>
             <li><strong>Send photos and a rough layout</strong> with your quote request. A photo or drawing can be attached to the form.</li>
-            <li><strong>Book a complimentary in-home consultation.</strong> <a href="{consult_url(p, "Kitchen countertops")}">Request one here</a>. Private showroom viewings are by appointment only, and the location is shared when you book.</li>
+            <li><strong>Book a complimentary in-home consultation.</strong> <a href="{consult_url(p, "Kitchen countertops")}">Request one here</a>. Our office is at Unit 3, 795 Middlefield Rd, Scarborough, in association with Pandora Porcelain and Quartz. Showroom visits are by appointment only. Please contact us in advance to book your visit.</li>
             <li><strong>Already chosen a slab elsewhere?</strong> We can <a href="stone-slab-fabrication-toronto.html">fabricate and install slabs from other suppliers</a>.</li>
           </ul>
 
@@ -889,8 +889,7 @@ def build_services():
           <p>Share upcoming work, request material information, or schedule a project review with our team.</p>
           <div class="services-grid material-guide-grid">
             <div class="info-card"><h3>General Inquiries</h3><p>Email: <a href="mailto:info@stonetrendcanada.com">info@stonetrendcanada.com</a><br>Phone: <a href="tel:+1-905-512-5163">+1 (905) 512-5163</a></p></div>
-            <div class="info-card"><h3>Private Showroom Appointments</h3><p>Experience our stone collections in person through a personalized showroom appointment. Our team will coordinate your visit, assist with slab selection and help you explore materials suited to your project.</p><p>Showroom locations and appointment details are provided upon booking.</p><p><a href="index.html?details=Request%20type%3A%20Private%20showroom%20viewing%0A#quote">Book a Private Viewing &rarr;</a></p></div>
-            <div class="info-card"><h3>Complimentary In-Home Consultations</h3><p>Explore our materials from the comfort of your home. We bring selected samples directly to you, review your space and provide personalized recommendations for your renovation.</p><p><a href="index.html?details=Request%20type%3A%20Complimentary%20in-home%20consultation%0A#quote">Schedule a Consultation &rarr;</a></p></div>
+            <div class="info-card"><h3>Office</h3><p>Stone Trend Canada Corporation<br>In association with Pandora Porcelain and Quartz<br>Unit 3, 795 Middlefield Rd<br>Scarborough, ON M1V 2T9</p><p>Showroom visits are by appointment only. Please contact us in advance to book your visit.</p></div>
             <div class="info-card"><h3>Store Hours</h3><p>Monday: 10 am - 6 pm<br>Tuesday: 10 am - 6 pm<br>Wednesday: 10 am - 6 pm<br>Thursday: 10 am - 6 pm<br>Friday: 10 am - 6 pm<br>Saturday: 10 am - 5 pm<br>Sunday: Closed</p></div>
           </div>
 {cta_band(p, "Ready to start your project?", "Share your measurements, layouts and project details and our team will get back to you.")}
@@ -1507,7 +1506,7 @@ def build_cabinet_catalogue():
             <details><summary>Can I get a style or colour that is not shown?</summary><p>These {n} are a starting point. Tell us what you have in mind through the quote form and we will confirm what is available for your kitchen.</p></details>
             <details><summary>Do you do cabinets for bathrooms, pantries and laundry rooms?</summary><p>The collection includes vanity, pantry and laundry room styles. Choose Cabinetry in the quote form and tell us which room you are planning.</p></details>
             <details><summary>How much do kitchen cabinets cost?</summary><p>Every kitchen is different, so we quote each project individually. We review your layout and send a proposal.</p></details>
-            <details><summary>Where do you work, and can I see slabs in person?</summary><p>We serve Toronto, Scarborough, the rest of the GTA and communities across Ontario. See <a href="areas-we-service.html">areas we service</a>. Private showroom viewings and complimentary in-home consultations are arranged by appointment, and the showroom location is shared when you book. <a href="index.html?details=Request%20type%3A%20Private%20showroom%20viewing%0A#quote">Book a private viewing</a>.</p></details>
+            <details><summary>Where do you work?</summary><p>Our office is at Unit 3, 795 Middlefield Rd, Scarborough. Showroom visits are by appointment only. Please contact us in advance to book your visit. We serve Toronto and the GTA, including Markham. See <a href="areas-we-service.html">areas we service</a>.</p></details>
           </div>
 {band}
         </div>'''
