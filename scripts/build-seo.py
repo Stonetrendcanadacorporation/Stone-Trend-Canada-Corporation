@@ -155,7 +155,11 @@ def breadcrumb_ld(rel, h):
             href, label = part.group(1), strip_tags(part.group(2))
             if href.startswith(("http", "#")):
                 continue
-            t = posixpath.normpath(posixpath.join(posixpath.dirname(rel), href.split("#")[0] or rel))
+            base = href.split("#")[0]
+            if base.startswith("/"):       # root-relative link, e.g. the homepage "/"
+                t = base.lstrip("/") or "index.html"
+            else:
+                t = posixpath.normpath(posixpath.join(posixpath.dirname(rel), base or rel))
             url = page_url(t)
             items.append((label, url))
         else:
