@@ -73,7 +73,7 @@ TORONTO = dict(
         ("Can you supply cabinets as well as countertops?", "Yes. <a href=\"kitchen-cabinets.html\">Kitchen cabinets</a> can be coordinated with your stone selection, and your countertops are templated once the cabinets are in."),
     ],
     trade_heading="Designers, builders and commercial projects",
-    trade="Designers, general contractors and builders working on Toronto condominiums and custom homes can ask about <a href=\"trade-partners.html\">trade partnerships</a> and read <a href=\"why-builders-work-with-us.html\">why builders work with us</a>. Restaurants, lobbies, reception desks and retail fit-outs are covered on our <a href=\"commercial-tenders.html\">commercial page</a>.",
+    trade="Designers, general contractors and builders working on Toronto condominiums and custom homes can ask about trade partnerships and read <a href=\"why-builders-work-with-us.html\">why builders work with us</a>. Restaurants, lobbies, reception desks and retail fit-outs are covered on our <a href=\"commercial-tenders.html\">commercial page</a>.",
     nearby=["scarborough", "mississauga", "vaughan", "markham"],
 )
 
@@ -135,7 +135,7 @@ SCARBOROUGH = dict(
         ("Do you offer in-home consultations in Scarborough?", "Yes. Our complimentary in-home consultation includes selected samples, a review of your space and personalized recommendations."),
     ],
     trade_heading="Builders, contractors and commercial work",
-    trade="Builders and general contractors working in Scarborough can ask about <a href=\"trade-partners.html\">trade partnerships</a> and <a href=\"why-builders-work-with-us.html\">what working with us involves</a>. Offices, restaurants and retail fit-outs are covered on our <a href=\"commercial-tenders.html\">commercial page</a>.",
+    trade="Builders and general contractors working in Scarborough can ask about trade partnerships and <a href=\"why-builders-work-with-us.html\">what working with us involves</a>. Offices, restaurants and retail fit-outs are covered on our <a href=\"commercial-tenders.html\">commercial page</a>.",
     nearby=["toronto", "markham", "pickering", "ajax"],
 )
 
@@ -197,7 +197,7 @@ MARKHAM = dict(
         ("What should I know about permits?", "Replacing countertops like for like usually does not need a building permit in Ontario, but moving plumbing, gas or electrical lines may. Rules vary by municipality, so check with the City of Markham if you are doing more than replacement."),
     ],
     trade_heading="Builders, designers and commercial projects",
-    trade="Builders, designers and contractors working in Markham can ask about <a href=\"trade-partners.html\">trade partnerships</a> and <a href=\"why-builders-work-with-us.html\">why builders work with us</a>. Offices, retail and hospitality projects are covered on our <a href=\"commercial-tenders.html\">commercial page</a>.",
+    trade="Builders, designers and contractors working in Markham can ask about trade partnerships and <a href=\"why-builders-work-with-us.html\">why builders work with us</a>. Offices, retail and hospitality projects are covered on our <a href=\"commercial-tenders.html\">commercial page</a>.",
     nearby=["richmond-hill", "vaughan", "scarborough", "toronto"],
 )
 
@@ -259,7 +259,7 @@ RICHMOND_HILL = dict(
         ("How do I get started?", "Use the <a href=\"kitchen-countertops.html#estimate\">cost estimator</a> for a starting figure, then request a quote or a complimentary in-home consultation."),
     ],
     trade_heading="Builders, designers and commercial projects",
-    trade="Builders, designers and renovation contractors working in Richmond Hill can ask about <a href=\"trade-partners.html\">trade partnerships</a>, and condominium projects near Langstaff are planned around elevator and delivery rules. Offices, medical suites and retail are covered on our <a href=\"commercial-tenders.html\">commercial page</a>.",
+    trade="Builders, designers and renovation contractors working in Richmond Hill can ask about trade partnerships, and condominium projects near Langstaff are planned around elevator and delivery rules. Offices, medical suites and retail are covered on our <a href=\"commercial-tenders.html\">commercial page</a>.",
     nearby=["markham", "vaughan", "toronto", "scarborough"],
 )
 

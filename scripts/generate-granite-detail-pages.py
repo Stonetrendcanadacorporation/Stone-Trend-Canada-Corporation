@@ -54,7 +54,6 @@ NAV = '''      <nav class="main-nav">
           <li class="has-dropdown">
             <button>Partners</button>
             <div class="dropdown">
-              <a href="../trade-partners.html">Preferred Trade Partners</a>
               <a href="../why-builders-work-with-us.html">Why builders work with us</a>
               <a href="../partner-apply.html">Become a Partner</a>
             </div>

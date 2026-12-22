@@ -58,7 +58,7 @@ VAUGHAN = dict(
         ("Can you install countertops in a Vaughan Metropolitan Centre condominium?", "Yes. Send the building's elevator, loading and access rules with your quote request so installation can be planned around them."),
     ],
     trade_heading="Custom homes, builders and commercial projects",
-    trade="Builders, designers and contractors working on custom homes and condominium projects in Vaughan can ask about <a href=\"trade-partners.html\">trade partnerships</a> and <a href=\"why-builders-work-with-us.html\">why builders work with us</a>. Offices, restaurants and retail around the Highway 7 corridor are covered on our <a href=\"commercial-tenders.html\">commercial page</a>.",
+    trade="Builders, designers and contractors working on custom homes and condominium projects in Vaughan can ask about trade partnerships and <a href=\"why-builders-work-with-us.html\">why builders work with us</a>. Offices, restaurants and retail around the Highway 7 corridor are covered on our <a href=\"commercial-tenders.html\">commercial page</a>.",
     nearby=["richmond-hill", "markham", "brampton", "toronto"],
 )
 
@@ -120,7 +120,7 @@ MISSISSAUGA = dict(
         ("How do I see slabs?", "We offer private showroom viewings by appointment and complimentary in-home consultations with samples brought to you."),
     ],
     trade_heading="Condominiums, builders and commercial work",
-    trade="Contractors, designers and builders working on Mississauga houses, condominium suites and commercial fit-outs can ask about <a href=\"trade-partners.html\">trade partnerships</a> and <a href=\"why-builders-work-with-us.html\">why builders work with us</a>. Offices, restaurants and retail are covered on our <a href=\"commercial-tenders.html\">commercial page</a>.",
+    trade="Contractors, designers and builders working on Mississauga houses, condominium suites and commercial fit-outs can ask about trade partnerships and <a href=\"why-builders-work-with-us.html\">why builders work with us</a>. Offices, restaurants and retail are covered on our <a href=\"commercial-tenders.html\">commercial page</a>.",
     nearby=["toronto", "brampton", "vaughan"],
 )
 
@@ -182,7 +182,7 @@ BRAMPTON = dict(
         ("What about permits?", "Replacing countertops like for like usually does not need a building permit in Ontario, but moving plumbing, gas or electrical lines may. Rules vary, so confirm with the City of Brampton if your project involves more than replacement."),
     ],
     trade_heading="Builders, renovators and commercial work",
-    trade="Builders, renovators and designers working in Brampton can ask about <a href=\"trade-partners.html\">trade partnerships</a> and <a href=\"why-builders-work-with-us.html\">why builders work with us</a>. Offices, retail and restaurants are covered on our <a href=\"commercial-tenders.html\">commercial page</a>.",
+    trade="Builders, renovators and designers working in Brampton can ask about trade partnerships and <a href=\"why-builders-work-with-us.html\">why builders work with us</a>. Offices, retail and restaurants are covered on our <a href=\"commercial-tenders.html\">commercial page</a>.",
     nearby=["mississauga", "vaughan", "toronto"],
 )
 

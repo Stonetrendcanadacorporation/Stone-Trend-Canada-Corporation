@@ -35,7 +35,7 @@ NAV_GROUPS = [
         ("Educational Resources", "the-stone-journal.html"), ("Contact", "index.html#contact")]),
     ("Commercial", [
         ("Commercial Division", "index.html#commercial"), ("Commercial Tenders", "commercial-tenders.html"),
-        ("Trade Partners", "trade-partners.html"), ("Why Builders Work With Us", "why-builders-work-with-us.html"),
+        ("Why Builders Work With Us", "why-builders-work-with-us.html"),
         ("Become a Partner", "partner-apply.html")]),
 ]
 
@@ -59,7 +59,7 @@ FOOT_COLS = [
         ("Edge Profile Guide", "edge-profiles.html"), ("The Stone Journal", "the-stone-journal.html"),
         ("My Material Board", "my-board.html"),
         ("Project Gallery", "gallery.html"), ("Commercial Division", "index.html#commercial"),
-        ("Commercial Tenders", "commercial-tenders.html"), ("Trade Partners", "trade-partners.html"),
+        ("Commercial Tenders", "commercial-tenders.html"),
         ("Contact Us", "index.html#contact")]),
 ]
 

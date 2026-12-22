@@ -58,7 +58,7 @@ PICKERING = dict(
         ("Do you offer in-home consultations in Pickering?", "Yes. We bring selected samples to your home, review your space and make recommendations at no charge."),
     ],
     trade_heading="Builders, custom homes and condominiums",
-    trade="Builders, designers and contractors working in Pickering can ask about <a href=\"trade-partners.html\">trade partnerships</a>, and we can coordinate slab supply and installation with your project schedule. See <a href=\"why-builders-work-with-us.html\">why builders work with us</a>. Commercial stone fabrication is covered on our <a href=\"commercial-tenders.html\">commercial page</a>.",
+    trade="Builders, designers and contractors working in Pickering can ask about trade partnerships, and we can coordinate slab supply and installation with your project schedule. See <a href=\"why-builders-work-with-us.html\">why builders work with us</a>. Commercial stone fabrication is covered on our <a href=\"commercial-tenders.html\">commercial page</a>.",
     nearby=["ajax", "scarborough", "whitby", "markham"],
 )
 
@@ -120,7 +120,7 @@ WHITBY = dict(
         ("Can I see finished work?", "Browse the <a href=\"gallery.html\">project gallery</a> and arrange a private showroom viewing if you would like to see slabs in person."),
     ],
     trade_heading="Builders, contractors and commercial work",
-    trade="Builders, renovators and contractors in Whitby can work with us on slab supply, templating and installation. See <a href=\"trade-partners.html\">trade partners</a> and <a href=\"why-builders-work-with-us.html\">why builders work with us</a>. For commercial stone fabrication, see our <a href=\"commercial-tenders.html\">commercial page</a>.",
+    trade="Builders, renovators and contractors in Whitby can work with us on slab supply, templating and installation. See <a href=\"why-builders-work-with-us.html\">why builders work with us</a>. For commercial stone fabrication, see our <a href=\"commercial-tenders.html\">commercial page</a>.",
     nearby=["ajax", "pickering", "scarborough"],
 )
 
@@ -182,7 +182,7 @@ AJAX = dict(
         ("Where can I see slabs?", "By private showroom appointment, or at home during your consultation."),
     ],
     trade_heading="Builders, renovators and commercial work",
-    trade="Renovators and builders working in Ajax can ask about <a href=\"trade-partners.html\">trade partnerships</a>. See <a href=\"why-builders-work-with-us.html\">why builders work with us</a>. Commercial stone fabrication, including offices and retail, is on our <a href=\"commercial-tenders.html\">commercial page</a>.",
+    trade="Renovators and builders working in Ajax can ask about trade partnerships. See <a href=\"why-builders-work-with-us.html\">why builders work with us</a>. Commercial stone fabrication, including offices and retail, is on our <a href=\"commercial-tenders.html\">commercial page</a>.",
     nearby=["pickering", "whitby", "scarborough"],
 )
 

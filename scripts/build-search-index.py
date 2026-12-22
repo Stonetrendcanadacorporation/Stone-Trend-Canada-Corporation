@@ -54,7 +54,6 @@ PAGE_KEYWORDS = {
     "gallery.html": "project gallery photos pictures installations before after kitchens bathrooms fireplaces",
     "areas-we-service.html": "areas we service toronto gta richmond hill markham vaughan mississauga where service area",
     "commercial-tenders.html": "commercial tenders contractors builders bids",
-    "trade-partners.html": "trade partners designers contractors builders pricing partner",
     "why-builders-work-with-us.html": "builders developers condos contractors why us",
     "partner-apply.html": "become a partner trade application apply",
     "the-stone-journal.html": "blog articles guides advice journal learn",
@@ -178,7 +177,7 @@ def main():
                 "bathroom-vanities.html": "Bathroom vanities", "kitchen-backsplashes.html": "Kitchen backsplashes",
                 "porcelain-shower-walls.html": "Porcelain shower walls", "fireplace-surrounds.html": "Fireplace surrounds",
                 "feature-walls.html": "Feature walls and cladding", "tile-flooring.html": "Tile flooring",
-                "outdoor-kitchens.html": "Outdoor kitchens", "trade-partners.html": "Trade partners",
+                "outdoor-kitchens.html": "Outdoor kitchens",
                 "commercial-tenders.html": "Commercial tenders", "why-builders-work-with-us.html": "Why builders work with us",
                 "partner-apply.html": "Become a partner"}.get(f.name, h1)
         entries.append([kind, name, f.name, desc, "", PAGE_KEYWORDS.get(f.name, "")])
