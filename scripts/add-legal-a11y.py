@@ -3,17 +3,16 @@
 Site-wide legal links and accessibility hooks. Safe to run any number of times.
 
 On every real page (redirect stubs are skipped):
-  - footer: adds "Cookie policy" and a "Cookie settings" button after "Terms & conditions"
+  - footer: adds "Refund policy", "Cookie policy" and a "Cookie settings" button after "Terms & conditions"
   - inner pages: adds a "Skip to main content" link right after <body> and makes <main> its target
 
-The cookie notice itself lives in js/track.js. When the refund policy text is final, set REFUND_LINK = True and run this again
-(and take refund-policy.html out of NOINDEX in scripts/build-seo.py).
+The cookie notice itself lives in js/track.js.
 """
 import pathlib
 import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-REFUND_LINK = False
+REFUND_LINK = True
 SKIP_DIRS = {"node_modules", "docs", ".git", "scripts"}
 
 TERMS = re.compile(r'([ \t]*)<a href="((?:\.\./)*)terms-and-conditions\.html">Terms &amp; conditions</a>[ \t]*\n'

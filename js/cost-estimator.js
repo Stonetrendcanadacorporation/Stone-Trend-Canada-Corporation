@@ -184,7 +184,7 @@
     L.push('Collection: ' + t.name + ' (from $' + t.rate + '/sq. ft. CAD)');
     if (area) {
       L.push('Countertop area: ' + fmtArea(area) + ' sq. ft.');
-      L.push('Estimated starting price: From ' + money(cents(area, t.rate)) + ' CAD, before any applicable minimums or mandatory charges');
+      L.push('Estimated starting price: From ' + money(cents(area, t.rate)) + ' CAD (may change until the final invoice)');
     }
     if (feats.length) L.push('Also interested in (not included in the estimate): ' + feats.join(', '));
     var list = sections();

@@ -511,7 +511,7 @@ def build_cost_page():
 
         <div class="material-guide service-guide">
           <h2>The short answer</h2>
-          <p>Our custom countertops start from $<span data-cfg="rate.essential">45</span> per square foot for select materials, with the Signature and Prestige collections starting from $<span data-cfg="rate.signature">55</span> and $<span data-cfg="rate.prestige">65</span>. Prices are in Canadian dollars, before any applicable minimums or mandatory charges. For example, a 40 sq. ft. kitchen starts from $<span data-cfg="calc.40.essential">1,800</span> in the Essential collection. A starting price is not a quote. Your final price depends on the project details below.</p>
+          <p>Our custom countertops start from $<span data-cfg="rate.essential">45</span> per square foot for select materials, with the Signature and Prestige collections starting from $<span data-cfg="rate.signature">55</span> and $<span data-cfg="rate.prestige">65</span>. Prices are in Canadian dollars and may change until your final invoice. For example, a 40 sq. ft. kitchen starts from $<span data-cfg="calc.40.essential">1,800</span> in the Essential collection. A starting price is not a quote. Your final price depends on the project details below.</p>
         </div>
 
         {est}
@@ -546,7 +546,7 @@ def build_cost_page():
           <h2>Countertop cost questions</h2>
           <div class="faq-lite">
             <details><summary>How much do kitchen countertops cost in Toronto and the GTA?</summary><p>Custom countertops start from $<span data-cfg="rate.essential">45</span> per square foot for select materials, with the Signature and Prestige collections starting from $<span data-cfg="rate.signature">55</span> and $<span data-cfg="rate.prestige">65</span>, in Canadian dollars. Your final price depends on the slab, cutouts, edges, any waterfall panels or backsplash, and installation details.</p></details>
-            <details><summary>What does the estimate include?</summary><p>The estimator is area times the collection's starting rate, before any applicable minimums or mandatory charges. What each rate includes is itemized in your written quotation, so you can see exactly what you are paying for.</p></details>
+            <details><summary>What does the estimate include?</summary><p>The estimator is area times the collection's starting rate. Prices may change until your final invoice. What each rate includes is itemized in your written quotation, so you can see exactly what you are paying for.</p></details>
             <details><summary>Why are there no prices on individual slab pages?</summary><p>The price of a countertop depends on the project as well as the stone: its size, cutouts, edges and installation. Choose the slab you like, then request a quote with it and we will price your project.</p></details>
             <details><summary>{SLAB_FAQ_Q}</summary><p>{SLAB_FAQ_A}</p></details>
           </div>

@@ -30,7 +30,7 @@ CFG = json.loads((pathlib.Path(__file__).with_name("seo.config.json")).read_text
 SITE = os.environ.get("SITE_URL", CFG["site_url"]).rstrip("/")
 PUBLISHED = CFG["journal_published"]
 DEFAULT_OG = "images/stone-trend-canada-stone-countertops-toronto-share-image.jpg"
-NOINDEX = {"email-preview.html", "my-board.html", "refund-policy.html"}   # internal / personal pages; refund policy until its text is final
+NOINDEX = {"email-preview.html", "my-board.html"}   # internal / personal pages
 NOT_IN_SITEMAP = {"email-preview.html", "pay-invoice.html"}
 SERVICE_PAGES = {
     "kitchen-countertops.html": "Kitchen countertops",
