@@ -15,6 +15,8 @@ python3 -I scripts/apply-site-config.py
 python3 -I scripts/add-supplier-notes.py
 python3 -I scripts/add-gallery-descriptions.py
 python3 -I scripts/add-related-guides.py
+python3 -I scripts/add-legal-a11y.py
+python3 -I scripts/clean-home-links.py
 python3 -I scripts/build-seo.py
 python3 -I scripts/build-search-index.py
 python3 -I scripts/make-redirect-stubs.py

@@ -22,7 +22,7 @@ MATERIAL_DIRS = {
     "marble": "Marble", "porcelain": "Porcelain", "sintered-stone": "Sintered Stone",
     "natural-stone": "Natural Stone", "onyx-gemstone": "Onyx and Gemstone", "travertine": "Travertine",
 }
-SKIP_ROOT = {"email-preview.html", "privacy-policy.html", "terms-and-conditions.html", "pay-invoice.html", "my-board.html"}
+SKIP_ROOT = {"email-preview.html", "privacy-policy.html", "terms-and-conditions.html", "cookie-policy.html", "refund-policy.html", "pay-invoice.html", "my-board.html"}
 
 # What each page is good for, in the words a homeowner would type.
 PAGE_KEYWORDS = {

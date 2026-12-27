@@ -797,3 +797,23 @@ html.vopen .mbar{display:none}
 .material-media--natural-stone{background-image:url("../images/redesign/charcoal-grey-natural-stone-slab-fine-white-veining.webp")}
 .material-media--onyx-gemstone{background-image:url("../images/redesign/black-onyx-slab-fine-gold-veining.webp")}
 .material-media--travertine{background-image:url("../images/redesign/smoky-light-grey-taupe-travertine-slab-horizontal-banding.webp")}
+
+/* ---- accessibility and legal links ---- */
+.skip-link{position:fixed;left:12px;top:-80px;z-index:200;background:#F5F2EB;color:#101111;padding:12px 20px;border-radius:999px;font:600 15px/1.2 var(--sans);text-decoration:none}
+.skip-link:focus{top:10px}
+main:focus{outline:none}
+/* gold on cream is too faint to see: use the darker bronze for the keyboard focus ring on light backgrounds */
+.section-light :focus-visible,html[data-theme="light"] :focus-visible{outline-color:#7A6232}
+.section-dark input:focus-visible,.section-dark select:focus-visible,.section-dark textarea:focus-visible,.quote-form input:focus-visible,.quote-form select:focus-visible,.quote-form textarea:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.section-light input:focus-visible,.section-light select:focus-visible,.section-light textarea:focus-visible,html[data-theme="light"] input:focus-visible,html[data-theme="light"] select:focus-visible,html[data-theme="light"] textarea:focus-visible{outline:2px solid #7A6232;outline-offset:1px}
+@media (min-width:1081px){.main-nav .has-dropdown.is-dismissed .dropdown{opacity:0;visibility:hidden;pointer-events:none}}
+.footer-links button{background:none;border:0;padding:0;margin:0;font:inherit;color:var(--stone);text-decoration:underline;text-decoration-color:var(--goldline);text-underline-offset:3px;cursor:pointer}
+.footer-links button:hover{color:var(--gold3)}
+html[data-theme="light"] .footer-links button{color:#3E3A34}
+html[data-theme="light"] .footer-links button:hover{color:#7A6232}
+.hp-field{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.form-note{margin:0 0 1rem;font-size:.9rem}
+.consent-row{display:flex;gap:12px;align-items:flex-start;margin:0 0 1.25rem;font-size:.95rem;line-height:1.5;cursor:pointer}
+.quote-form .consent-row input[type="checkbox"]{width:22px;height:22px;min-height:0;flex:none;margin:1px 0 0;padding:0;accent-color:#AD8D52}
+.quote-form .consent-row a{text-decoration:underline;text-underline-offset:3px}
+.prose.prose--policy h2{font-size:clamp(1.4rem,1.2rem + .7vw,1.75rem);line-height:1.15;margin-top:1.6rem}

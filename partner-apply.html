@@ -33,6 +33,7 @@
 </head>
 
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
   <!-- Header / Sticky Navigation -->
   <header class="site-header">
     <div class="container header-inner">
@@ -131,7 +132,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main" tabindex="-1">
     <section class="section section-dark">
       <div class="container" style="max-width: 720px;">
         <div class="section-header" data-animate="fade-up">
@@ -143,31 +144,32 @@
         </div>
 
         <form id="partner-form" class="quote-form" data-animate="fade-up">
+          <p class="form-note">Fields marked * are required.</p>
           <div class="form-row">
             <div class="form-group">
-              <label for="partner-company">Company name</label>
-              <input type="text" id="partner-company" name="partner-company" placeholder="Company name" />
+              <label for="partner-company">Company name *</label>
+              <input type="text" id="partner-company" name="partner-company" autocomplete="organization" required />
             </div>
             <div class="form-group">
-              <label for="partner-contact-name">Primary contact</label>
-              <input type="text" id="partner-contact-name" name="partner-contact-name" placeholder="Contact name" />
+              <label for="partner-contact-name">Your name *</label>
+              <input type="text" id="partner-contact-name" name="partner-contact-name" autocomplete="name" required />
             </div>
           </div>
 
           <div class="form-row">
             <div class="form-group">
-              <label for="partner-email">Email</label>
-              <input type="email" id="partner-email" name="partner-email" placeholder="name@company.com" />
+              <label for="partner-email">Email *</label>
+              <input type="email" id="partner-email" name="partner-email" placeholder="name@company.com" autocomplete="email" required />
             </div>
             <div class="form-group">
-              <label for="partner-phone">Phone</label>
-              <input type="tel" id="partner-phone" name="partner-phone" placeholder="+1 (___) ___-____" />
+              <label for="partner-phone">Phone (optional)</label>
+              <input type="tel" id="partner-phone" name="partner-phone" autocomplete="tel" />
             </div>
           </div>
 
           <div class="form-row">
             <div class="form-group">
-              <label for="partner-trade-type">Trade / service category</label>
+              <label for="partner-trade-type">Trade or service category (optional)</label>
               <select id="partner-trade-type" name="partner-trade-type">
                 <option value="">Select a category</option>
                 <option value="builders-developers">Builders &amp; developers</option>
@@ -180,27 +182,31 @@
               </select>
             </div>
             <div class="form-group">
-              <label for="partner-service-area">Service area</label>
+              <label for="partner-service-area">Service area (optional)</label>
               <input type="text" id="partner-service-area" name="partner-service-area" placeholder="Cities / regions served" />
             </div>
           </div>
 
           <div class="form-group">
-            <label for="partner-website">Website / social links (optional)</label>
+            <label for="partner-website">Website or social links (optional)</label>
             <input type="text" id="partner-website" name="partner-website" placeholder="Website, Instagram, LinkedIn, etc." />
           </div>
 
           <div class="form-group">
-            <label for="partner-notes">Notes about your company</label>
+            <label for="partner-notes">Notes about your company (optional)</label>
             <textarea id="partner-notes" name="partner-notes" rows="4"
               placeholder="Typical project types, years in business, capacity, and any relevant experience."></textarea>
           </div>
+
+          <div class="hp-field" aria-hidden="true"><label>Leave this field empty<input name="website" tabindex="-1" autocomplete="off" /></label></div>
+
+          <label class="consent-row"><input type="checkbox" name="consent" value="yes" required /><span>I agree that Stone Trend may use these details to review my application and contact me about it. * See our <a href="privacy-policy.html" target="_blank" rel="noopener">privacy policy (opens in a new tab)</a>.</span></label>
 
           <button type="submit" class="btn btn-cta btn-full">Submit partner application</button>
         </form>
 
         <p class="small" style="margin-top: 1.5rem;">
-          <a href="/#partners">← Back to Trade Partners</a>
+          <a href="commercial-tenders.html">← Back to Commercial Tenders</a>
         </p>
       </div>
     </section>
@@ -282,6 +288,8 @@
           <a href="/#quote">Start a project</a>
           <a href="privacy-policy.html">Privacy policy</a>
           <a href="terms-and-conditions.html">Terms &amp; conditions</a>
+          <a href="cookie-policy.html">Cookie policy</a>
+          <button type="button" data-cookie-settings>Cookie settings</button>
           <a href="https://www.instagram.com/stonetrendcanada/" rel="me noopener" target="_blank">Instagram</a>
           <a href="https://www.tiktok.com/@stonetrendcorp" rel="me noopener" target="_blank">TikTok</a>
         </div>

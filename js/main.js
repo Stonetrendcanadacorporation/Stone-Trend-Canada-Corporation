@@ -207,13 +207,41 @@ document.addEventListener("DOMContentLoaded", () => {
         li.classList.toggle("is-expanded", open);
         btn.setAttribute("aria-expanded", open ? "true" : "false");
       });
+
+      // Desktop: the menu opens on hover or keyboard focus, so say so to screen readers and let Escape close it.
+      const li = btn.parentElement;
+      const announce = (open) => {
+        if (!phoneNav.matches) btn.setAttribute("aria-expanded", open ? "true" : "false");
+      };
+      li.addEventListener("focusin", () => announce(!li.classList.contains("is-dismissed")));
+      li.addEventListener("focusout", (e) => {
+        if (li.contains(e.relatedTarget)) return;
+        li.classList.remove("is-dismissed");
+        announce(false);
+      });
+      li.addEventListener("mouseenter", () => announce(true));
+      li.addEventListener("mouseleave", () => {
+        li.classList.remove("is-dismissed");
+        if (!li.contains(document.activeElement)) announce(false);
+      });
+      li.addEventListener("keydown", (e) => {
+        if (e.key !== "Escape" || phoneNav.matches) return;
+        li.classList.add("is-dismissed");
+        announce(false);
+        btn.focus();
+      });
+      btn.addEventListener("click", () => {
+        if (phoneNav.matches) return;
+        li.classList.remove("is-dismissed");
+        announce(true);
+      });
     });
   }
 
   // Smooth scroll for internal links (enhanced)
   document.body.addEventListener("click", (e) => {
     const target = e.target.closest('a[href^="#"]');
-    if (!target) return;
+    if (!target || target.classList.contains("skip-link")) return; // the skip link needs the browser's own jump, which also moves focus
     const hash = target.getAttribute("href");
     if (!hash || hash === "#") return;
     const section = document.querySelector(hash);
@@ -222,7 +250,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const headerOffset = document.querySelector(".site-header")?.offsetHeight || 0;
     const elementPos = section.getBoundingClientRect().top + window.scrollY;
     const offsetPos = elementPos - headerOffset + 4;
-    window.scrollTo({ top: offsetPos, behavior: "smooth" });
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: offsetPos, behavior: calm ? "auto" : "smooth" });
   });
 
   // IntersectionObserver for fade-up animations

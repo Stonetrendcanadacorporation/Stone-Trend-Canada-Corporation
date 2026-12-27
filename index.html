@@ -110,6 +110,7 @@ html[data-theme="light"] .fcol summary,html[data-theme="light"] .fcol summary::a
 .mbar{position:fixed;left:0;right:0;bottom:0;z-index:45;display:flex;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));background:rgba(8,9,9,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--goldline)}
 .mbar a{flex:1;min-height:46px;display:flex;align-items:center;justify-content:center;border-radius:999px;border:1px solid var(--goldline);color:var(--ivory);font:600 15px/1 Inter,system-ui,sans-serif;text-decoration:none;-webkit-tap-highlight-color:transparent}
 .mbar .mb-quote{flex:1.5;background:var(--gold);border-color:var(--gold);color:#101111}
+  html[data-theme="light"] .mbar .mb-quote{background:#C9AD72;border-color:#C9AD72}
 footer{padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}
 .vis .stick{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
 }
@@ -716,6 +717,13 @@ form{display:grid;gap:16px}
 label,legend{display:grid;gap:7px;font-size:14px;color:var(--mute)}
 input,select,textarea{font-size:16px;color:var(--ivory);background:rgba(245,242,235,.05);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px;width:100%}
 input:focus,select:focus,textarea:focus{border-color:var(--gold);outline:none}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+[aria-invalid="true"]{border-color:#E08A76}
+.ferr{color:#F2B8A8;font-size:13.5px}
+html[data-theme="light"] [aria-invalid="true"]{border-color:#A3331F}
+html[data-theme="light"] .ferr{color:#8A2817}
+.ck a{color:var(--gold3);text-decoration:underline;text-underline-offset:3px}
+.ck .ferr{display:block}
 select option{background:var(--k1)}
 textarea{min-height:110px;resize:vertical}
 fieldset{border:0;padding:0;margin:0}
@@ -799,7 +807,7 @@ details.opt .row,details.opt label{margin-top:10px}
         </details>
         <label class="cap"><span>Quick check to confirm you are human: what is <b id="capq">3 + 4</b>? *</span><input id="cap" name="human-check" inputmode="numeric" autocomplete="off" maxlength="3" required></label>
         <div class="hp" aria-hidden="true"><label>Leave this field empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
-        <label class="ck"><input type="checkbox" name="consent" required>I agree to be contacted about my project. *</label>
+        <label class="ck"><input type="checkbox" name="consent" value="yes" required><span>I agree that Stone Trend may use these details to prepare my estimate and contact me about my project. * See our <a href="privacy-policy.html" target="_blank" rel="noopener">privacy policy (opens in a new tab)</a>.</span></label>
         <input type="hidden" name="reference" id="qref" value="">
         <button class="go" type="submit">Get my free estimate</button>
         <p id="msg" role="status"></p>
@@ -820,6 +828,7 @@ details.opt .row,details.opt label{margin-top:10px}
 .mapbox::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px;opacity:.5;-webkit-mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%)}
 .mapbox .pin{position:relative;width:34px;height:34px;fill:none;stroke:var(--gold);stroke-width:1.8;margin:0 auto 10px}
 .mapbox .fb{position:relative}
+.mapbox .mapgo{background:none;border-width:0 0 1px;font:inherit;cursor:pointer;margin-top:12px;padding:6px 0}
 .mapbox .fb p{margin:0 0 4px;color:var(--stone)}
 .visit .appt{margin:14px 0 0;max-width:38ch;font-size:14.5px;line-height:1.55;color:var(--stone)}
 .mapbox .fb p.appt{margin:6px auto 10px;max-width:34ch;font-size:13.5px;line-height:1.5}
@@ -878,7 +887,8 @@ footer{position:relative;z-index:1;background:var(--k0);color:var(--stone);overf
 .fleg{font-size:13.5px;color:var(--mute);margin:10px 0 0}
 .flinks{display:flex;flex-wrap:wrap;gap:6px 24px}
 .flinks a{color:var(--stone);text-decoration:none;font-size:14px;padding:6px 0}
-.flinks a:hover{color:var(--gold3)}
+.flinks a:hover,.flinks button:hover{color:var(--gold3)}
+.flinks button{background:none;border:0;margin:0;font:inherit;font-size:14px;color:var(--stone);padding:6px 0;cursor:pointer}
 .flinks a.sp{color:var(--gold3)}
 </style>
 <footer>
@@ -945,6 +955,8 @@ footer{position:relative;z-index:1;background:var(--k0);color:var(--stone);overf
         <a class="sp" href="#quote">Start a project</a>
         <a href="privacy-policy.html">Privacy policy</a>
         <a href="terms-and-conditions.html">Terms &amp; conditions</a>
+        <a href="cookie-policy.html">Cookie policy</a>
+        <button type="button" data-cookie-settings>Cookie settings</button>
         <a href="https://www.instagram.com/stonetrendcanada/" rel="me noopener" target="_blank">Instagram</a>
         <a href="https://www.tiktok.com/@stonetrendcorp" rel="me noopener" target="_blank">TikTok</a>
       </div>
@@ -1006,19 +1018,26 @@ const mailto=()=>{const v=n=>(f.elements[n]?f.elements[n].value:'').trim();
   const body=['Project submission from Stone Trend website','','Name: '+v('name'),'Phone: '+v('phone'),'Email: '+v('email'),'City or postal code: '+v('location'),'Project type: '+[...new Set(new FormData(f).getAll('project-type'))].filter(Boolean).join(', '),'Preferred material: '+v('material'),'Selected product: '+v('product'),'Timeline: '+v('timeline'),'','Project details:',cfold(v('details'))].join('\n');
   return 'mailto:'+EMAIL+'?subject='+encodeURIComponent('Stone Trend – Project submission'+(v('name')?' from '+v('name'):''))+'&body='+encodeURIComponent(body)};
 const say=(t,html)=>{msg.className=t||'';if(html)msg.innerHTML=html;else msg.textContent=''};
+// point at the field that needs fixing: the message shows under it, the field is marked invalid, and screen readers hear why
+const NEED={name:'Please add your full name.',location:'Please add your city or postal code.','project-type':'Please choose a project type.','human-check':'Please answer the quick check.',consent:'Please tick this box so we can contact you about your project.'};
+const clearBad=()=>{f.querySelectorAll('[aria-invalid]').forEach(i=>{i.removeAttribute('aria-invalid');i.removeAttribute('aria-describedby')});f.querySelectorAll('.ferr').forEach(s=>s.remove());say()};
+const flag=(el,text)=>{clearBad();say('err',text);el.setAttribute('aria-invalid','true');el.setAttribute('aria-describedby','msg');
+  const s=document.createElement('span');s.className='ferr';s.setAttribute('aria-hidden','true');s.textContent=text;const lab=el.closest('label');(lab.querySelector('span:not(.ferr) a')?lab.querySelector('span'):lab).appendChild(s);el.focus()};
+f.addEventListener('input',e=>{if(e.target.getAttribute('aria-invalid'))clearBad()});
 f.addEventListener('submit',e=>{
   e.preventDefault();
   if(f.website.value){say('ok','Thank you. Your project has been submitted.');return}
   if(Date.now()-T0<4000){say('err','Please take a moment to fill in the form, then submit again.');return}
   const bad=[...f.querySelectorAll('[required]')].find(i=>i.type==='checkbox'?!i.checked:!i.value.trim()||(i.type==='email'&&!/^\S+@\S+\.\S+$/.test(i.value)));
-  if(bad){msg.textContent='Please fill in the required fields marked *.';bad.focus();return}
+  clearBad();
+  if(bad){flag(bad,NEED[bad.name]||'Please fill in the required fields marked *.');return}
   {const ph=f.phone.value.trim(),em=f.email.value.trim();
-   if(!ph&&!em){msg.textContent='Please add a phone number or an email so we can reply.';f.phone.focus();return}
-   if(em&&!/^\S+@\S+\.\S+$/.test(em)){msg.textContent='That email address doesn’t look right. Please check it, or leave it blank and add a phone number.';f.email.focus();return}
-   if(ph&&ph.replace(/\D/g,'').length<7){msg.textContent='That phone number looks too short. Please check it, or leave it blank and add an email.';f.phone.focus();return}}
-  if(cap.value.trim()!==String(capAns)){msg.textContent='That answer isn’t right. Here is a new question to try.';newCap();cap.value='';cap.focus();return}
+   if(!ph&&!em){flag(f.phone,'Please add a phone number or an email so we can reply.');return}
+   if(em&&!/^\S+@\S+\.\S+$/.test(em)){flag(f.email,'That email address doesn’t look right. Please check it, or leave it blank and add a phone number.');return}
+   if(ph&&ph.replace(/\D/g,'').length<7){flag(f.phone,'That phone number looks too short. Please check it, or leave it blank and add an email.');return}}
+  if(cap.value.trim()!==String(capAns)){newCap();cap.value='';flag(cap,'That answer isn’t right. Here is a new question to try.');return}
   const att=$('#attachment');
-  if(att&&att.files.length&&att.files[0].size>4194304){msg.textContent='That file is over the 4 MB limit. Please choose a smaller file, or email it to us after you submit.';return}
+  if(att&&att.files.length&&att.files[0].size>4194304){flag(att,'That file is over the 4 MB limit. Please choose a smaller file, or email it to us after you submit.');return}
   const ref=quoteRef();$('#qref').value=ref;
   const fd=new FormData(f);fd.delete('human-check');fd.set('form_type','quote');{const pts=[...new Set(fd.getAll('project-type'))].filter(Boolean);fd.delete('project-type');pts.forEach(t=>fd.append('project-type',t))}
   const info={details:String(fd.get('details')||''),projectType:[...new Set(fd.getAll('project-type'))].filter(Boolean).join(', '),material:String(fd.get('material')||''),contactMethod:(f.phone.value.trim()&&f.email.value.trim())?'both':f.phone.value.trim()?'phone':'email',hasAttachment:!!(att&&att.files.length)};
@@ -1033,7 +1052,10 @@ f.addEventListener('submit',e=>{
 
 // office map (same Google Maps embed as the original site), loaded when it scrolls near the viewport
 {const box=$('#mapbox');let done=false;
-const load=()=>{if(done)return;done=true;
+const load=asked=>{if(done)return;
+  // visitors who declined cookies keep the address card and load the Google map only if they ask for it
+  if(asked!==true&&window.stTrack&&window.stTrack.consent()==='no'){const fb=box.querySelector('.fb');if(!fb.querySelector('button')){const b=document.createElement('button');b.type='button';b.className='tlink mapgo';b.textContent='Show the Google map';b.addEventListener('click',()=>load(true));fb.appendChild(document.createElement('br'));fb.appendChild(b)}return}
+  done=true;
   const fr=document.createElement('iframe');
   fr.title='Office location map';fr.loading='lazy';fr.allowFullscreen=true;fr.referrerPolicy='no-referrer-when-downgrade';
   fr.src='https://www.google.com/maps?q=Pandora+Porcelain+and+Quartz,+795+Middlefield+Rd,+Scarborough,+ON+M1V+2T9&output=embed';

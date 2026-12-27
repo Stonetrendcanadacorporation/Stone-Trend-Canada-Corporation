@@ -66,6 +66,16 @@ function validateQuote(fields) {
   if (!phone && !email) return 'Please add a phone number or an email so we can reply.';
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return 'That email address does not look right.';
   if (phone && phone.replace(/\D/g, '').length < 7) return 'That phone number looks too short.';
+  if (!oneLine(fields.consent)) return 'Please tick the box to agree to be contacted about your project.';
+  return '';
+}
+
+function validatePartner(fields) {
+  const email = oneLine(fields['partner-email']);
+  if (!oneLine(fields['partner-company'])) return 'Please add your company name.';
+  if (!oneLine(fields['partner-contact-name'])) return 'Please add your name.';
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return 'Please add a valid email address.';
+  if (!oneLine(fields.consent)) return 'Please tick the box to agree to be contacted about your application.';
   return '';
 }
 
@@ -160,6 +170,7 @@ function buildPartnerEmail(fields) {
     `Phone: ${dash(fields['partner-phone'])}`,
     `Trade / service category: ${dash(fields['partner-trade-type'])}`,
     `Service area: ${dash(fields['partner-service-area'])}`,
+    `Agreed to be contacted: ${fields.consent ? 'Yes' : 'No'}`,
     '',
     'Website / social links:',
     dash(fields['partner-website']),
@@ -221,6 +232,10 @@ module.exports = async (req, res) => {
   } else if (formType === 'contact') {
     mail = buildContactEmail(fields);
   } else if (formType === 'partner') {
+    const problem = validatePartner(fields);
+    if (problem) {
+      return res.status(400).json({ ok: false, error: problem });
+    }
     mail = buildPartnerEmail(fields);
   } else {
     return res.status(400).json({ ok: false, error: 'Unknown form type' });
