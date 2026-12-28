@@ -48,6 +48,9 @@ SERVICE_PAGES = {
 }
 
 
+SAME_STONE = json.loads((ROOT / "scripts" / "same-stone.json").read_text(encoding="utf-8"))
+
+
 def _city_pages():
     """stone-countertops-<city>.html -> city name (from scripts/city_pages_data.py)."""
     import importlib.util
@@ -205,6 +208,7 @@ def build_block(rel, h):
     dm = re.search(r'<meta name="description" content="(.*?)"\s*/?>', h, re.S)
     desc = html.unescape(dm.group(1)).strip() if dm else ""
     url = page_url(rel)
+    canonical = page_url(SAME_STONE.get(rel, rel))   # a second page for the same stone points Google to the main one
     p = "../" * (len(rel.split("/")) - 1)
     is_article = rel.startswith("journal/")
     img = first_main_image(h) if rel != "index.html" and "slab-carousel--pending" not in h else None   # no photo yet: never borrow another product's image
@@ -217,7 +221,7 @@ def build_block(rel, h):
     e = lambda s: html.escape(s, quote=True)
     lines = [
         "<!-- st-seo -->",
-        f'<link rel="canonical" href="{e(url)}">',
+        f'<link rel="canonical" href="{e(canonical)}">',
         '<meta property="og:site_name" content="Stone Trend Canada">',
         '<meta property="og:locale" content="en_CA">',
         f'<meta property="og:type" content="{"article" if is_article else "website"}">',
@@ -308,7 +312,7 @@ def sitemaps():
     groups = {}
     for p in all_pages():
         rel = str(p.relative_to(ROOT))
-        if rel in NOT_IN_SITEMAP or rel in NOINDEX:
+        if rel in NOT_IN_SITEMAP or rel in NOINDEX or rel in SAME_STONE:
             continue
         top = rel.split("/")[0] if "/" in rel else "pages"
         groups.setdefault(top, []).append(rel)
