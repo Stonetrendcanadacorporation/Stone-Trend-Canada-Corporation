@@ -6,7 +6,7 @@ const MAX_FILE = 4 * 1024 * 1024; // the page promises "one file, up to 4 MB"
 const MAX_BODY = MAX_FILE + 400 * 1024;
 
 const WINDOW_MS = 10 * 60 * 1000;
-const MAX_PER_WINDOW = 8;
+const MAX_PER_WINDOW = 3;
 const hits = new Map();
 
 // Only our own pages may post here. Previews work too, because the page and the endpoint share one host.

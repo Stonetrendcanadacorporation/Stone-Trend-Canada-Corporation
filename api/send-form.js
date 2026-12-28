@@ -132,7 +132,7 @@ module.exports = async (req, res) => {
   if (!sameSite(req)) return fail(403, 'Please send this from the form on our website.');
   if (tooMany(req)) {
     res.setHeader('Retry-After', '600');
-    return fail(429, 'You have sent several requests in a few minutes. Please wait ten minutes, or call us.');
+    return fail(429, 'You have sent a few requests already. Please wait ten minutes and try again, or call us at +1 (905) 512-5163.');
   }
 
   try {

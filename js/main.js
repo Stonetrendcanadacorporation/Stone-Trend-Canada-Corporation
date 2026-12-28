@@ -319,7 +319,7 @@ document.addEventListener("DOMContentLoaded", () => {
       formData.set("form_type", "partner");
       setSubmitButton(partnerForm, true);
       fetch(FORM_ENDPOINT, { method: "POST", body: formData })
-        .then((r) => r.json().then((d) => {
+        .then((r) => r.status === 429 ? { ok: false, error: "You have sent a few requests already. Please wait ten minutes and try again, or call us at +1 (905) 512-5163." } : r.json().then((d) => {
           if (r.status >= 500) throw new Error("Server error");
           return d;
         }))

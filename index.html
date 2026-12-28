@@ -1032,7 +1032,7 @@ f.addEventListener('submit',e=>{
   const info={details:String(fd.get('details')||''),projectType:[...new Set(fd.getAll('project-type'))].filter(Boolean).join(', '),material:String(fd.get('material')||''),contactMethod:(f.phone.value.trim()&&f.email.value.trim())?'both':f.phone.value.trim()?'phone':'email',hasAttachment:!!(att&&att.files.length)};
   const btn=f.querySelector('button[type=submit]'),label=btn.textContent;btn.disabled=true;btn.textContent='Sending…';
   fetch('/api/send-form',{method:'POST',body:fd})
-    .then(r=>r.json().then(d=>{if(r.status>=500)throw new Error('server');return d}))
+    .then(r=>r.status===429?{ok:false,error:'You have sent a few requests already. Please wait ten minutes and try again, or call us at +1 (905) 512-5163.'}:r.json().then(d=>{if(r.status>=500)throw new Error('server');return d}))
     .then(d=>{btn.disabled=false;btn.textContent=label;
       if(d&&d.ok){try{window.stTrack&&window.stTrack.quoteSubmitted(info)}catch(_){}say('ok','Thank you. Your project has been submitted. Your reference number is '+ref+'. We’ll review it and get back to you shortly.');f.reset();newCap()}
       else{try{window.stTrack&&window.stTrack.quoteFailed('server')}catch(_){}say('err',(d&&d.error?d.error:'Something went wrong.')+' <a href="'+mailto()+'">Send it from your email app instead</a>')}})
