@@ -132,6 +132,7 @@ def jsonld(obj):
 
 
 def strip_tags(s):
+    s = re.sub(r"</?(?:a|b|strong|em|i|span|small|time|abbr|sup|sub)\b[^>]*>", "", s)      # words joined by inline tags stay joined
     return html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", s))).strip()
 
 

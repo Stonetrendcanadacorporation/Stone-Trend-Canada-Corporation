@@ -140,6 +140,7 @@ def build_process():
         </div>
 
         <div class="material-guide service-guide">
+          <h2 class="visually-hidden">The four steps</h2>
           <ol class="process-list">
             <li>
               <h3>Pick your stone</h3>
@@ -1456,6 +1457,7 @@ def build_cabinet_catalogue():
         </div>
         <p class="note-small">These are digital renders to show style, colour and hardware, not photos of finished kitchens. Final styles, materials and finishes are confirmed with you during your consultation.</p>
 
+        <h2 class="visually-hidden">Cabinet styles</h2>
         <ul class="cab-grid" id="cab-grid" role="list">
           {cards}
         </ul>

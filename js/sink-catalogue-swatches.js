@@ -18,6 +18,7 @@
       var spans = box.querySelectorAll(".sink-finish-swatch");
       if (spans.length < 2) return;
 
+      var smallSet = img.getAttribute("srcset"), smallFor = img.getAttribute("src");   // the right-sized copies belong to the first photo only
       var explicit = {};
       ["gold", "silver", "black"].forEach(function (f) {
         var src = img.getAttribute("data-src-" + f);
@@ -81,6 +82,7 @@
           var previous = img.getAttribute("src");
           var test = new Image();
           test.onload = function () {
+            if (smallSet && first === smallFor) img.setAttribute("srcset", smallSet); else img.removeAttribute("srcset");
             img.setAttribute("src", test.src);
             img.alt = altFor(finish);
             mark(finish);

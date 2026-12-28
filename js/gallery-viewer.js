@@ -35,7 +35,7 @@
     var cats = (item.getAttribute('data-category') || '').split(/\s+/);
     var svc = null;
     for (var i = 0; i < cats.length && !svc; i++) svc = SERVICE[cats[i]] || null;
-    img.src = pic.currentSrc || pic.src;
+    img.src = pic.src;
     img.alt = pic.alt;
     tEl.textContent = item.getAttribute('data-title') || (svc ? svc.label.charAt(0).toUpperCase() + svc.label.slice(1) + ' project' : 'Project photo');
     dEl.textContent = descEl ? descEl.textContent : pic.alt;

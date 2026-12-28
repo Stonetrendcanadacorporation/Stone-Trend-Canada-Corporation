@@ -132,7 +132,8 @@ COLOURS = "white black grey gray beige cream gold brown blue green red pink purp
 
 
 def clean(s):
-    s = re.sub(r"<[^>]+>", " ", s or "")
+    s = re.sub(r"</?(?:a|b|strong|em|i|small|time|abbr|sup|sub)\b[^>]*>", "", s or "")
+    s = re.sub(r"<[^>]+>", " ", s)
     return re.sub(r"\s+", " ", html.unescape(s)).strip()
 
 

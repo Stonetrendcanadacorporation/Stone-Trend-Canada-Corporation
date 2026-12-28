@@ -144,9 +144,9 @@
 
         <div class="slab-detail">
           <div class="slab-detail-media slab-detail-media--carousel slab-detail-media--sink">
-            <div class="slab-carousel" data-slab-carousel>
+            <div class="slab-carousel" data-slab-carousel data-start="2" data-slides="[{&quot;src&quot;: &quot;../images/sinks/gold-double-bowl-stainless-steel-undermount-sink-64.png&quot;, &quot;alt&quot;: &quot;Gold double-bowl stainless steel undermount sink, model #64&quot;}, {&quot;src&quot;: &quot;../images/sinks/double-bowl-stainless-steel-undermount-sink-64.png&quot;, &quot;alt&quot;: &quot;Double-bowl stainless steel undermount sink, model #64&quot;}, {&quot;src&quot;: &quot;../images/sinks/black-double-bowl-stainless-steel-undermount-sink-64.png&quot;, &quot;alt&quot;: &quot;Black double-bowl stainless steel undermount sink, model #64&quot;}]">
               <div class="slab-carousel-viewport">
-                <img class="slab-carousel-image slab-detail-image--sink" src="../images/sinks/black-double-bowl-stainless-steel-undermount-sink-64.png" alt="Black double-bowl stainless steel undermount sink, model #64" width="800" height="800">
+                <img class="slab-carousel-image slab-detail-image--sink" src="../images/sinks/black-double-bowl-stainless-steel-undermount-sink-64.png" alt="Black double-bowl stainless steel undermount sink, model #64" width="800" height="800" srcset="../images/w320/sinks/black-double-bowl-stainless-steel-undermount-sink-64.webp 320w, ../images/w640/sinks/black-double-bowl-stainless-steel-undermount-sink-64.webp 600w" sizes="(max-width: 640px) 550px, 1060px">
               </div>
               <div class="slab-carousel-controls">
                 <button type="button" class="slab-carousel-btn slab-carousel-btn--prev" aria-label="Previous image">&#8249;</button>
@@ -253,25 +253,25 @@
           <ul class="related-products-grid">
             <li>
               <a href="../sinks/gold-double-bowl-stainless-steel-farmhouse-sink-36x19-66.html" class="related-product">
-                <img src="../images/sinks/gold-double-bowl-stainless-steel-farmhouse-sink-36x19-66.png" alt="Gold double-bowl stainless steel farmhouse sink, model #66" width="400" height="400" loading="lazy">
+                <img src="../images/sinks/gold-double-bowl-stainless-steel-farmhouse-sink-36x19-66.png" alt="Gold double-bowl stainless steel farmhouse sink, model #66" width="400" height="400" loading="lazy" srcset="../images/w320/sinks/gold-double-bowl-stainless-steel-farmhouse-sink-36x19-66.webp 320w, ../images/w640/sinks/gold-double-bowl-stainless-steel-farmhouse-sink-36x19-66.webp 600w" sizes="(max-width: 640px) 129px, 210px">
                 <span>#66 Stainless Steel Double-Bowl Farmhouse Sink</span>
               </a>
             </li>
             <li>
               <a href="../sinks/gold-double-bowl-stainless-steel-undermount-sink-40x19-55.html" class="related-product">
-                <img src="../images/sinks/gold-double-bowl-stainless-steel-undermount-sink-40x19-55.png" alt="Gold double-bowl stainless steel undermount sink, model #55" width="400" height="400" loading="lazy">
+                <img src="../images/sinks/gold-double-bowl-stainless-steel-undermount-sink-40x19-55.png" alt="Gold double-bowl stainless steel undermount sink, model #55" width="400" height="400" loading="lazy" srcset="../images/w320/sinks/gold-double-bowl-stainless-steel-undermount-sink-40x19-55.webp 320w, ../images/w640/sinks/gold-double-bowl-stainless-steel-undermount-sink-40x19-55.webp 600w" sizes="(max-width: 640px) 129px, 210px">
                 <span>#55 Stainless Steel Double-Bowl Undermount Sink</span>
               </a>
             </li>
             <li>
               <a href="../sinks/black-double-bowl-stainless-steel-undermount-sink-53.html" class="related-product">
-                <img src="../images/sinks/black-double-bowl-stainless-steel-undermount-sink-53.png" alt="Black double-bowl stainless steel undermount sink, model #53" width="400" height="400" loading="lazy">
+                <img src="../images/sinks/black-double-bowl-stainless-steel-undermount-sink-53.png" alt="Black double-bowl stainless steel undermount sink, model #53" width="400" height="400" loading="lazy" srcset="../images/w320/sinks/black-double-bowl-stainless-steel-undermount-sink-53.webp 320w, ../images/w640/sinks/black-double-bowl-stainless-steel-undermount-sink-53.webp 600w" sizes="(max-width: 640px) 129px, 210px">
                 <span>#53 Stainless Steel Double-Bowl Undermount Sink</span>
               </a>
             </li>
             <li>
               <a href="../sinks/gold-double-bowl-stainless-steel-undermount-sink-36x18-50.html" class="related-product">
-                <img src="../images/sinks/gold-double-bowl-stainless-steel-undermount-sink-36x18-50.png" alt="Gold double-bowl stainless steel undermount sink, model #50" width="400" height="400" loading="lazy">
+                <img src="../images/sinks/gold-double-bowl-stainless-steel-undermount-sink-36x18-50.png" alt="Gold double-bowl stainless steel undermount sink, model #50" width="400" height="400" loading="lazy" srcset="../images/w320/sinks/gold-double-bowl-stainless-steel-undermount-sink-36x18-50.webp 320w, ../images/w640/sinks/gold-double-bowl-stainless-steel-undermount-sink-36x18-50.webp 600w" sizes="(max-width: 640px) 129px, 210px">
                 <span>#50 Stainless Steel Double-Bowl Undermount Sink</span>
               </a>
             </li>
@@ -396,42 +396,7 @@
 
   <script src="../js/main.js"></script>
   <script src="../js/product-tools.js" defer></script>
-  <script>
-    (function () {
-      var root = document.querySelector("[data-slab-carousel]");
-      if (!root) return;
-      var slides = [
-        { src: "../images/sinks/gold-double-bowl-stainless-steel-undermount-sink-64.png", alt: "Gold double-bowl stainless steel undermount sink, model #64" },
-        { src: "../images/sinks/double-bowl-stainless-steel-undermount-sink-64.png", alt: "Double-bowl stainless steel undermount sink, model #64" },
-        { src: "../images/sinks/black-double-bowl-stainless-steel-undermount-sink-64.png", alt: "Black double-bowl stainless steel undermount sink, model #64" }
-      ];
-      var image = root.querySelector(".slab-carousel-image");
-      var count = root.querySelector(".slab-carousel-count");
-      var prev = root.querySelector(".slab-carousel-btn--prev");
-      var next = root.querySelector(".slab-carousel-btn--next");
-      var swatches = document.querySelectorAll("[data-sink-finish-swatches] .sink-finish-swatch");
-      var index = 2;
-      function show(i) {
-        index = (i + slides.length) % slides.length;
-        image.src = slides[index].src;
-        image.alt = slides[index].alt;
-        count.textContent = (index + 1) + " / " + slides.length;
-        swatches.forEach(function (btn, n) {
-          var active = n === index;
-          btn.classList.toggle("is-active", active);
-          btn.setAttribute("aria-pressed", active ? "true" : "false");
-        });
-      }
-      show(index);
-      prev.addEventListener("click", function () { show(index - 1); });
-      next.addEventListener("click", function () { show(index + 1); });
-      swatches.forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          show(parseInt(btn.getAttribute("data-finish-index"), 10));
-        });
-      });
-    })();
-  </script>
+  <script src="../js/sink-carousel.js"></script>
 </body>
 
 </html>

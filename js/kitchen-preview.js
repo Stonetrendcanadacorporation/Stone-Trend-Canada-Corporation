@@ -446,18 +446,25 @@
       wait.hidden = !(isK && state === "busy");
     }
 
+    /* The right-sized copies (srcset) belong to the first photo only. */
+    var small = image.getAttribute("srcset");
+    function photo(i) {
+      if (small && i === 0) image.setAttribute("srcset", small); else image.removeAttribute("srcset");
+      image.src = slides[i].src; image.alt = slides[i].alt || "";
+    }
+
     function show(i) {
       var n = total();
       index = (i + n) % n;
       if (onKitchen()) {
         if (state === "idle") start();
         if (state === "done") {
-          image.src = kitchen.poster; image.alt = floorMode ? "3D kitchen preview with " + title + " on the floor" : "3D kitchen preview with " + title + " on the island, backsplash and counters";
+          image.removeAttribute("srcset"); image.src = kitchen.poster; image.alt = floorMode ? "3D kitchen preview with " + title + " on the floor" : "3D kitchen preview with " + title + " on the island, backsplash and counters";
           if (kitchen.canvas.parentNode !== viewport) mount();
           kitchen.setSize(viewport.clientWidth, viewport.clientHeight);
         }
       } else {
-        image.src = slides[index].src; image.alt = slides[index].alt || "";
+        photo(index);
       }
       count.textContent = (index + 1) + " / " + n;
       sync();
@@ -479,7 +486,7 @@
       state = "failed";
       if (onKitchen()) index = 0;
       if (slides.length < 2) controls.style.display = "none";
-      image.src = slides[0].src; image.alt = slides[0].alt || "";
+      photo(0);
       count.textContent = (index + 1) + " / " + total();
       sync();
     }

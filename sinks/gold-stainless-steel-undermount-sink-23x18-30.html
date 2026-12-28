@@ -144,9 +144,9 @@
 
         <div class="slab-detail">
           <div class="slab-detail-media slab-detail-media--carousel slab-detail-media--sink">
-            <div class="slab-carousel" data-slab-carousel>
+            <div class="slab-carousel" data-slab-carousel data-start="0" data-slides="[{&quot;src&quot;: &quot;../images/sinks/gold-stainless-steel-undermount-sink-23x18-30.png&quot;, &quot;alt&quot;: &quot;Gold stainless steel undermount sink, model #30&quot;}, {&quot;src&quot;: &quot;../images/sinks/stainless-steel-undermount-sink-23x18-30.png&quot;, &quot;alt&quot;: &quot;Stainless steel undermount sink, model #30&quot;}, {&quot;src&quot;: &quot;../images/sinks/black-stainless-steel-undermount-sink-23x18-30.png&quot;, &quot;alt&quot;: &quot;Black stainless steel undermount sink, model #30&quot;}]">
               <div class="slab-carousel-viewport">
-                <img class="slab-carousel-image slab-detail-image--sink" src="../images/sinks/gold-stainless-steel-undermount-sink-23x18-30.png" alt="Gold stainless steel undermount sink, model #30" width="800" height="800">
+                <img class="slab-carousel-image slab-detail-image--sink" src="../images/sinks/gold-stainless-steel-undermount-sink-23x18-30.png" alt="Gold stainless steel undermount sink, model #30" width="800" height="800" srcset="../images/w320/sinks/gold-stainless-steel-undermount-sink-23x18-30.webp 320w, ../images/w640/sinks/gold-stainless-steel-undermount-sink-23x18-30.webp 600w" sizes="(max-width: 640px) 550px, 1060px">
               </div>
               <div class="slab-carousel-controls">
                 <button type="button" class="slab-carousel-btn slab-carousel-btn--prev" aria-label="Previous image">&#8249;</button>
@@ -248,25 +248,25 @@
           <ul class="related-products-grid">
             <li>
               <a href="../sinks/stainless-steel-workstation-sink-25x18-70.html" class="related-product">
-                <img src="../images/sinks/stainless-steel-workstation-sink-25x18-70.png" alt="Stainless steel workstation sink, model #70" width="400" height="400" loading="lazy">
+                <img src="../images/sinks/stainless-steel-workstation-sink-25x18-70.png" alt="Stainless steel workstation sink, model #70" width="400" height="400" loading="lazy" srcset="../images/w320/sinks/stainless-steel-workstation-sink-25x18-70.webp 320w, ../images/w640/sinks/stainless-steel-workstation-sink-25x18-70.webp 600w" sizes="(max-width: 640px) 129px, 210px">
                 <span>#70 Stainless Steel Workstation Sink</span>
               </a>
             </li>
             <li>
               <a href="../sinks/stainless-steel-undermount-sink-26x18-56.html" class="related-product">
-                <img src="../images/sinks/stainless-steel-undermount-sink-26x18-56.png" alt="Stainless steel undermount sink, model #56" width="400" height="400" loading="lazy">
+                <img src="../images/sinks/stainless-steel-undermount-sink-26x18-56.png" alt="Stainless steel undermount sink, model #56" width="400" height="400" loading="lazy" srcset="../images/w320/sinks/stainless-steel-undermount-sink-26x18-56.webp 320w, ../images/w640/sinks/stainless-steel-undermount-sink-26x18-56.webp 600w" sizes="(max-width: 640px) 129px, 210px">
                 <span>#56 Stainless Steel Undermount Sink</span>
               </a>
             </li>
             <li>
               <a href="../sinks/stainless-steel-undermount-sink-256.html" class="related-product">
-                <img src="../images/sinks/stainless-steel-undermount-sink-256.png" alt="Stainless steel undermount sink, model #256" width="400" height="400" loading="lazy">
+                <img src="../images/sinks/stainless-steel-undermount-sink-256.png" alt="Stainless steel undermount sink, model #256" width="400" height="400" loading="lazy" srcset="../images/w320/sinks/stainless-steel-undermount-sink-256.webp 320w, ../images/w640/sinks/stainless-steel-undermount-sink-256.webp 600w" sizes="(max-width: 640px) 129px, 210px">
                 <span>#256 Stainless Steel Undermount Sink</span>
               </a>
             </li>
             <li>
               <a href="../sinks/stainless-steel-undermount-sink-25x18-111.html" class="related-product">
-                <img src="../images/sinks/stainless-steel-undermount-sink-25x18-111.png" alt="Stainless steel undermount sink, model #111" width="400" height="400" loading="lazy">
+                <img src="../images/sinks/stainless-steel-undermount-sink-25x18-111.png" alt="Stainless steel undermount sink, model #111" width="400" height="400" loading="lazy" srcset="../images/w320/sinks/stainless-steel-undermount-sink-25x18-111.webp 320w, ../images/w640/sinks/stainless-steel-undermount-sink-25x18-111.webp 600w" sizes="(max-width: 640px) 129px, 210px">
                 <span>#111 Stainless Steel Undermount Sink</span>
               </a>
             </li>
@@ -391,42 +391,7 @@
 
   <script src="../js/main.js"></script>
   <script src="../js/product-tools.js" defer></script>
-  <script>
-    (function () {
-      var root = document.querySelector("[data-slab-carousel]");
-      if (!root) return;
-      var slides = [
-        { src: "../images/sinks/gold-stainless-steel-undermount-sink-23x18-30.png", alt: "Gold stainless steel undermount sink, model #30" },
-        { src: "../images/sinks/stainless-steel-undermount-sink-23x18-30.png", alt: "Stainless steel undermount sink, model #30" },
-        { src: "../images/sinks/black-stainless-steel-undermount-sink-23x18-30.png", alt: "Black stainless steel undermount sink, model #30" }
-      ];
-      var image = root.querySelector(".slab-carousel-image");
-      var count = root.querySelector(".slab-carousel-count");
-      var prev = root.querySelector(".slab-carousel-btn--prev");
-      var next = root.querySelector(".slab-carousel-btn--next");
-      var swatches = document.querySelectorAll("[data-sink-finish-swatches] .sink-finish-swatch");
-      var index = 0;
-      function show(i) {
-        index = (i + slides.length) % slides.length;
-        image.src = slides[index].src;
-        image.alt = slides[index].alt;
-        count.textContent = (index + 1) + " / " + slides.length;
-        swatches.forEach(function (btn, n) {
-          var active = n === index;
-          btn.classList.toggle("is-active", active);
-          btn.setAttribute("aria-pressed", active ? "true" : "false");
-        });
-      }
-      show(index);
-      prev.addEventListener("click", function () { show(index - 1); });
-      next.addEventListener("click", function () { show(index + 1); });
-      swatches.forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          show(parseInt(btn.getAttribute("data-finish-index"), 10));
-        });
-      });
-    })();
-  </script>
+  <script src="../js/sink-carousel.js"></script>
 </body>
 
 </html>

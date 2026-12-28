@@ -1,0 +1,5 @@
+# How to report a security problem with stonetrendcanada.com
+Contact: mailto:info@stonetrendcanada.com
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://stonetrendcanada.com/.well-known/security.txt

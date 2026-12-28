@@ -38,7 +38,7 @@
       b.addEventListener("click", function (e) {
         e.stopPropagation();
         var im = vp.querySelector("img.slab-carousel-image, img");
-        if (im) openZoom(im.currentSrc || im.src, im.alt);
+        if (im) openZoom(im.src, im.alt);
       });
       vp.appendChild(b);
     });
