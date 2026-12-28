@@ -1,51 +1,9 @@
 /**
- * Vercel serverless: quote, contact, and partner form submissions via Resend.
- *
- * Vercel environment variables:
- *   RESEND_API_KEY      from resend.com → API Keys
- *   RESEND_FROM_EMAIL   e.g. Stone Trend <noreply@yourdomain.com>
- *   (Submissions always go to info@stonetrendcanada.com; see lib/resend-mail.js.)
+ * Vercel serverless: quote and partner form submissions, emailed to info@stonetrendcanada.com through Resend.
+ * Checks on the sender, size, rate and attached file live in _lib/form-guard.js; settings in _lib/resend-mail.js.
  */
-const Busboy = require('busboy');
-const { sendEmail, getFormRecipient } = require('../lib/resend-mail');
-
-module.exports.config = {
-  api: {
-    bodyParser: false,
-  },
-};
-
-function parseMultipart(req) {
-  return new Promise((resolve, reject) => {
-    const fields = {};
-    const files = {};
-
-    const busboy = Busboy({ headers: req.headers });
-
-    busboy.on('file', (name, file, info) => {
-      const chunks = [];
-      file.on('data', (chunk) => chunks.push(chunk));
-      file.on('end', () => {
-        files[name] = {
-          filename: info.filename || 'attachment',
-          buffer: Buffer.concat(chunks),
-          mimeType: info.mimeType || 'application/octet-stream',
-        };
-      });
-    });
-
-    busboy.on('field', (name, value) => {
-      // Checkbox groups (e.g. project-type) send one field per ticked box: keep them all.
-      const previous = Object.prototype.hasOwnProperty.call(fields, name) ? fields[name] : '';
-      fields[name] = previous && value ? `${previous}, ${value}` : value || previous;
-    });
-
-    busboy.on('finish', () => resolve({ fields, files }));
-    busboy.on('error', reject);
-
-    req.pipe(busboy);
-  });
-}
+const { sendEmail, getFormRecipient, isConfigured } = require('./_lib/resend-mail');
+const { sameSite, tooMany, readForm, safeAttachment, isEmail, FormError } = require('./_lib/form-guard');
 
 function dash(value) {
   const text = (value || '').trim();
@@ -64,7 +22,7 @@ function validateQuote(fields) {
   if (!name) return 'Please add your name.';
   if (!oneLine(fields.location)) return 'Please add your city or postal code.';
   if (!phone && !email) return 'Please add a phone number or an email so we can reply.';
-  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return 'That email address does not look right.';
+  if (email && !isEmail(email)) return 'That email address does not look right.';
   if (phone && phone.replace(/\D/g, '').length < 7) return 'That phone number looks too short.';
   if (!oneLine(fields.consent)) return 'Please tick the box to agree to be contacted about your project.';
   return '';
@@ -74,7 +32,7 @@ function validatePartner(fields) {
   const email = oneLine(fields['partner-email']);
   if (!oneLine(fields['partner-company'])) return 'Please add your company name.';
   if (!oneLine(fields['partner-contact-name'])) return 'Please add your name.';
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return 'Please add a valid email address.';
+  if (!isEmail(email)) return 'Please add a valid email address.';
   if (!oneLine(fields.consent)) return 'Please tick the box to agree to be contacted about your application.';
   return '';
 }
@@ -125,41 +83,18 @@ function buildQuoteEmail(fields) {
   if (oneLine(fields.measurements)) lines.push('Measurements & scope:', fields.measurements.trim(), '');
   if (oneLine(fields['materials-preference'])) lines.push('Material preferences:', fields['materials-preference'].trim(), '');
   lines.push(...sourceLines(fields));
-  lines.push('', '(If the visitor attached a file, it is included with this email.)');
+  lines.push('', '(If the visitor attached a file, it is included with this email. Open files from people you do not know with care.)');
 
   return {
     subject,
     text: lines.filter((line) => line !== null).join('\n'),
-    replyTo: (fields.email || '').trim() || undefined,
-  };
-}
-
-function buildContactEmail(fields) {
-  const name = dash(fields['contact-name']);
-  const topic = dash(fields['contact-topic']);
-  const subject = `Stone Trend – Contact${topic !== '—' ? ` [${topic}]` : ''}${fields['contact-name'] ? ` from ${fields['contact-name'].trim()}` : ''}`;
-  const text = [
-    'Contact form submission from Stone Trend website',
-    '',
-    `Name: ${name}`,
-    `Email: ${dash(fields['contact-email'])}`,
-    `Company: ${dash(fields['contact-company'])}`,
-    `Topic: ${topic}`,
-    '',
-    'Message:',
-    dash(fields['contact-message']),
-  ].join('\n');
-
-  return {
-    subject,
-    text,
-    replyTo: (fields['contact-email'] || '').trim() || undefined,
+    replyTo: oneLine(fields.email) || undefined,
   };
 }
 
 function buildPartnerEmail(fields) {
-  const company = dash(fields['partner-company']);
-  const contactName = dash(fields['partner-contact-name']);
+  const company = dash(oneLine(fields['partner-company']));
+  const contactName = dash(oneLine(fields['partner-contact-name']));
   const subject = `Stone Trend – Partner inquiry${company !== '—' ? ` from ${company}` : contactName !== '—' ? ` from ${contactName}` : ''}`;
   const text = [
     'Partner inquiry from Stone Trend website',
@@ -182,91 +117,49 @@ function buildPartnerEmail(fields) {
   return {
     subject,
     text,
-    replyTo: (fields['partner-email'] || '').trim() || undefined,
+    replyTo: oneLine(fields['partner-email']) || undefined,
   };
 }
 
 module.exports = async (req, res) => {
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
-
-  if (req.method === 'OPTIONS') {
-    return res.status(204).end();
-  }
+  res.setHeader('Cache-Control', 'no-store');
+  const fail = (status, error) => res.status(status).json({ ok: false, error });
 
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
-    return res.status(405).json({ ok: false, error: 'Method not allowed' });
+    return fail(405, 'Method not allowed');
   }
-
-  if (!process.env.RESEND_API_KEY) {
-    return res.status(500).json({
-      ok: false,
-      error: 'Email not configured. Set RESEND_API_KEY in Vercel.',
-    });
-  }
-
-  let fields;
-  let files;
-  try {
-    ({ fields, files } = await parseMultipart(req));
-  } catch (err) {
-    console.error('Form parse error:', err);
-    return res.status(400).json({ ok: false, error: 'Invalid form data' });
-  }
-
-  // Spam trap: people never see the "website" box on the quote form, so only bots fill it in.
-  if ((fields.website || '').trim()) {
-    return res.status(200).json({ ok: true, message: 'Thank you. Your submission has been sent.' });
-  }
-
-  const formType = (fields.form_type || '').trim();
-  let mail;
-  if (formType === 'quote') {
-    const problem = validateQuote(fields);
-    if (problem) {
-      return res.status(400).json({ ok: false, error: problem });
-    }
-    mail = buildQuoteEmail(fields);
-  } else if (formType === 'contact') {
-    mail = buildContactEmail(fields);
-  } else if (formType === 'partner') {
-    const problem = validatePartner(fields);
-    if (problem) {
-      return res.status(400).json({ ok: false, error: problem });
-    }
-    mail = buildPartnerEmail(fields);
-  } else {
-    return res.status(400).json({ ok: false, error: 'Unknown form type' });
-  }
-
-  const attachments = [];
-  if (formType === 'quote' && files.attachment && files.attachment.buffer.length > 0) {
-    attachments.push({
-      filename: files.attachment.filename,
-      content: files.attachment.buffer,
-    });
+  if (!sameSite(req)) return fail(403, 'Please send this from the form on our website.');
+  if (tooMany(req)) {
+    res.setHeader('Retry-After', '600');
+    return fail(429, 'You have sent several requests in a few minutes. Please wait ten minutes, or call us.');
   }
 
   try {
-    await sendEmail({
-      to: getFormRecipient(),
-      subject: mail.subject,
-      text: mail.text,
-      replyTo: mail.replyTo,
-      attachments,
-    });
+    const { fields, file } = await readForm(req);
+    const done = () => res.status(200).json({ ok: true, message: 'Thank you. Your submission has been sent.' });
 
-    return res.status(200).json({
-      ok: true,
-      message: 'Thank you. Your submission has been sent.',
-    });
+    // Spam trap: people never see the "website" box on the forms, so only bots fill it in.
+    if (oneLine(fields.website)) return done();
+
+    const kinds = { quote: [validateQuote, buildQuoteEmail], partner: [validatePartner, buildPartnerEmail] };
+    const kind = Object.prototype.hasOwnProperty.call(kinds, oneLine(fields.form_type)) ? kinds[oneLine(fields.form_type)] : null;
+    if (!kind) return fail(400, 'Unknown form type');
+    const problem = kind[0](fields);
+    if (problem) return fail(400, problem);
+
+    const mail = kind[1](fields);
+    const attachments = file && fields.form_type === 'quote' ? [safeAttachment(file)] : [];
+    if (!isConfigured()) {
+      console.error('send-form: RESEND_API_KEY is not set in Vercel, so this submission could not be emailed.');
+      return fail(503, 'Our form cannot send right now. Please email or call us.');
+    }
+    await sendEmail({ to: getFormRecipient(), subject: mail.subject.slice(0, 200), text: mail.text, replyTo: mail.replyTo, attachments });
+    return done();
   } catch (err) {
-    console.error('Send form error:', err);
-    return res.status(500).json({
-      ok: false,
-      error: 'Could not send email. Please try again or email us directly.',
-    });
+    if (err instanceof FormError) return fail(err.status, err.message);
+    // Say what broke, never who was writing: addresses are stripped before anything reaches the log.
+    console.error('send-form:', String((err && err.message) || err).replace(/\S+@\S+/g, '[address]').slice(0, 300));
+    return fail(500, 'Could not send email. Please try again or email us directly.');
   }
 };

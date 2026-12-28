@@ -631,18 +631,6 @@ label[hidden]{display:none}
     </div>
   </section>
 
-  <section class="sec dark" id="testimonials" aria-labelledby="testi-h">
-    <div class="wrap">
-      <p class="lab">CLIENT FEEDBACK</p>
-      <h2 id="testi-h">Trusted by builders, designers, and owners.</h2>
-      <div class="tgrid">
-        <figure class="tcard"><blockquote>From the first consultation to final installation, the entire process was straightforward. Communication was clear and the craftsmanship speaks for itself.</blockquote><figcaption>D.P., Residential Client</figcaption></figure>
-        <figure class="tcard"><blockquote>We've worked with several stone suppliers over the years, but Stone Trend stands out for their attention to detail and willingness to collaborate with the project team.</blockquote><figcaption>A.C., Architect</figcaption></figure>
-        <figure class="tcard"><blockquote>Stone Trend handled the stone work on several of our custom homes. The fabrication quality is consistent, and their installation crews are efficient and respectful on site.</blockquote><figcaption>M.K., Developer Client</figcaption></figure>
-      </div>
-    </div>
-  </section>
-
   <section class="sec dark2" id="commercial"><span id="partners"></span>
     <div class="wrap com">
       <div>
@@ -797,7 +785,7 @@ details.opt .row,details.opt label{margin-top:10px}
           <label>Anticipated installation schedule<input data-c="Anticipated installation schedule" placeholder="e.g. phased, starting in spring"></label>
           <span class="small">Put the scope of work and material specifications in Project details above, and attach drawings in the photos and drawings box below.</span>
         </details>
-        <label>Photos or a drawing (optional, helps us quote faster)<input type="file" name="attachment" id="attachment" data-max-size="4194304" accept="image/*,.pdf,.doc,.docx"></label>
+        <label>Photos or a drawing (optional, helps us quote faster)<input type="file" name="attachment" id="attachment" data-max-size="4194304" accept="image/*,.pdf,.docx"></label>
   <span class="small">A few photos of the space, a sketch with rough measurements, a floor plan or a PDF. One file, up to 4 MB.</span>
   <details class="opt"><summary>Add a budget or timeline (optional)</summary>
           <label>Budget<select name="budget" id="bud"><option value="">Choose (optional)</option><option>Under $3,000</option><option>$3,000 – $5,000</option><option>$5,000 – $10,000</option><option>$10,000 – $20,000</option><option>$20,000+</option><option>Not sure yet</option><option>Custom amount</option></select></label>
@@ -1006,8 +994,7 @@ cd.addEventListener('input',e=>{if(!$('#pt').value&&e.target.value)setPT('Commer
 // footer stars
 {const c=$('#fstars'),x=c.getContext('2d');const draw=()=>{c.width=c.clientWidth;c.height=c.clientHeight;let s=11;const r=()=>(s=(s*16807)%2147483647)/2147483647;for(let i=0;i<Math.round(c.width/7);i++){const a=.15+r()*.55;x.fillStyle=`rgba(245,242,235,${a})`;const z=r()<.06?1.6:.9;x.fillRect(r()*c.width,r()*c.height,z,z)}};draw();addEventListener('resize',draw)}
 
-// form. Simple human check: a random sum plus a hidden honeypot field and a minimum fill time.
-// This only filters basic bots in the browser; when the form is wired to a server, verify the answer there too.
+// form. A quick sum, a hidden trap field and a minimum fill time filter basic bots here; api/send-form.js does the real checking.
 const f=$('#f'),msg=$('#msg'),cap=$('#cap'),T0=Date.now();let capAns=0;
 const rnd=n=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n};
 const newCap=()=>{const x=2+rnd(8),y=2+rnd(8);if(rnd(2)){capAns=x+y;$('#capq').textContent=x+' + '+y}else{const hi=Math.max(x,y),lo=Math.min(x,y);capAns=hi-lo;$('#capq').textContent=hi+' − '+lo}};newCap();
@@ -1039,12 +1026,13 @@ f.addEventListener('submit',e=>{
   if(cap.value.trim()!==String(capAns)){newCap();cap.value='';flag(cap,'That answer isn’t right. Here is a new question to try.');return}
   const att=$('#attachment');
   if(att&&att.files.length&&att.files[0].size>4194304){flag(att,'That file is over the 4 MB limit. Please choose a smaller file, or email it to us after you submit.');return}
+  if(att&&att.files.length&&!/\.(jpe?g|png|webp|hei[cf]|gif|avif|tiff?|bmp|pdf|docx)$/i.test(att.files[0].name)){flag(att,'Please choose a photo, a PDF or a Word .docx file. Anything else you can email to us after you submit.');return}
   const ref=quoteRef();$('#qref').value=ref;
   const fd=new FormData(f);fd.delete('human-check');fd.set('form_type','quote');{const pts=[...new Set(fd.getAll('project-type'))].filter(Boolean);fd.delete('project-type');pts.forEach(t=>fd.append('project-type',t))}
   const info={details:String(fd.get('details')||''),projectType:[...new Set(fd.getAll('project-type'))].filter(Boolean).join(', '),material:String(fd.get('material')||''),contactMethod:(f.phone.value.trim()&&f.email.value.trim())?'both':f.phone.value.trim()?'phone':'email',hasAttachment:!!(att&&att.files.length)};
   const btn=f.querySelector('button[type=submit]'),label=btn.textContent;btn.disabled=true;btn.textContent='Sending…';
   fetch('/api/send-form',{method:'POST',body:fd})
-    .then(r=>{if(!r.ok)throw new Error('server');return r.json()})
+    .then(r=>r.json().then(d=>{if(r.status>=500)throw new Error('server');return d}))
     .then(d=>{btn.disabled=false;btn.textContent=label;
       if(d&&d.ok){try{window.stTrack&&window.stTrack.quoteSubmitted(info)}catch(_){}say('ok','Thank you. Your project has been submitted. Your reference number is '+ref+'. We’ll review it and get back to you shortly.');f.reset();newCap()}
       else{try{window.stTrack&&window.stTrack.quoteFailed('server')}catch(_){}say('err',(d&&d.error?d.error:'Something went wrong.')+' <a href="'+mailto()+'">Send it from your email app instead</a>')}})

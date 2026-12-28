@@ -1,8 +1,4 @@
 {
   "name": "stonetrend",
-  "private": true,
-  "dependencies": {
-    "busboy": "^1.6.0",
-    "resend": "^4.0.0"
-  }
+  "private": true
 }

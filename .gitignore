@@ -1,0 +1,13 @@
+# secrets never go in this repository (it is public)
+.env*
+*.pem
+*.key
+*.p12
+*credentials*.json
+*service-account*.json
+
+node_modules/
+.vercel/
+__pycache__/
+*.pyc
+.DS_Store
